@@ -45,14 +45,15 @@ def shared_repository_state(root: Path) -> dict[str, str | None]:
     result = {name: hash_file(path) if path.is_file() else None for name, path in paths.items()}
     commands = {
         "refs": (root, ("for-each-ref", "--format=%(refname) %(objectname)")),
-        "primaryDiff": (primary, ("diff", "--binary", "HEAD")),
-        "primaryStatus": (primary, ("status", "--porcelain")),
-        "globalConfig": (root, ("config", "--global", "--list", "--show-origin")),
+        "primaryDiff": (primary, ("--no-optional-locks", "diff", "--binary", "HEAD")),
+        "primaryStatus": (primary, ("--no-optional-locks", "status", "--porcelain")),
+        "globalConfig": (root, ("config", "--list", "--show-scope", "--show-origin")),
     }
     for name, (cwd, arguments) in commands.items():
-        result[name] = hashlib.sha256(
-            "\n".join(repository_git(cwd, *arguments)).encode()
-        ).hexdigest()
+        lines = repository_git(cwd, *arguments)
+        if name == "globalConfig":
+            lines = [line for line in lines if line.split("\t", 1)[0] == "global"]
+        result[name] = hashlib.sha256("\n".join(lines).encode()).hexdigest()
     return result
 
 
@@ -169,6 +170,21 @@ class LocalValidationTests(unittest.TestCase):
             )
 
         self.assertEqual(shared_repository_state(ROOT), shared_before)
+
+    def test_absent_global_configuration_is_a_valid_read_only_state(self) -> None:
+        from unittest.mock import patch
+
+        from harness.jw_harness.files import ROOT
+
+        original = shared_repository_state(ROOT)
+        with tempfile.TemporaryDirectory() as directory:
+            missing = str(Path(directory) / "nonexistent-global.conf")
+            with patch.dict(os.environ, {"GIT_CONFIG_GLOBAL": missing, "GIT_CONFIG_NOSYSTEM": "1"}):
+                snapshot = shared_repository_state(ROOT)
+                self.assertEqual(snapshot["globalConfig"], hashlib.sha256(b"").hexdigest())
+                self.assertEqual(snapshot, shared_repository_state(ROOT))
+            self.assertFalse(Path(missing).exists())
+        self.assertEqual(original, shared_repository_state(ROOT))
 
     def test_bootstrap_and_npm_install_register_hooks(self) -> None:
         from harness.jw_harness.files import ROOT, object_value, read_object
