@@ -1,3 +1,4 @@
+import hashlib
 import os
 import shlex
 import subprocess
@@ -6,6 +7,9 @@ import unittest
 from pathlib import Path
 
 from harness.jw_harness.local_validation import (
+    git as repository_git,
+)
+from harness.jw_harness.local_validation import (
     hook_directory,
     install,
     verify,
@@ -13,6 +17,43 @@ from harness.jw_harness.local_validation import (
     workflows,
 )
 from harness.jw_harness.process import run
+
+
+def shared_repository_state(root: Path) -> dict[str, str | None]:
+    from harness.jw_harness.files import hash_file
+
+    listing = repository_git(root, "worktree", "list", "--porcelain")
+    primary = Path(
+        next(line.removeprefix("worktree ") for line in listing if line.startswith("worktree "))
+    )
+    if repository_git(primary, "rev-parse", "--is-bare-repository", "--is-inside-work-tree") != [
+        "false",
+        "true",
+    ]:
+        raise ValueError("Primary checkout must remain a non-bare worktree")
+    common = (root / repository_git(root, "rev-parse", "--git-common-dir")[0]).resolve()
+    primary_git = Path(repository_git(primary, "rev-parse", "--absolute-git-dir")[0])
+    paths = {
+        "config": common / "config",
+        "primaryHead": primary_git / "HEAD",
+        "primaryIndex": primary_git / "index",
+        "primaryConfig": primary_git / "config.worktree",
+    }
+    paths.update(
+        {f"hook/{path.name}": path for path in (common / "hooks").iterdir() if path.is_file()}
+    )
+    result = {name: hash_file(path) if path.is_file() else None for name, path in paths.items()}
+    commands = {
+        "refs": (root, ("for-each-ref", "--format=%(refname) %(objectname)")),
+        "primaryDiff": (primary, ("diff", "--binary", "HEAD")),
+        "primaryStatus": (primary, ("status", "--porcelain")),
+        "globalConfig": (root, ("config", "--global", "--list", "--show-origin")),
+    }
+    for name, (cwd, arguments) in commands.items():
+        result[name] = hashlib.sha256(
+            "\n".join(repository_git(cwd, *arguments)).encode()
+        ).hexdigest()
+    return result
 
 
 class LocalValidationTests(unittest.TestCase):
@@ -81,6 +122,7 @@ class LocalValidationTests(unittest.TestCase):
     def test_real_commit_hook_isolates_foreign_repository_indexes(self) -> None:
         from harness.jw_harness.files import ROOT
 
+        shared_before = shared_repository_state(ROOT)
         with tempfile.TemporaryDirectory() as directory:
             base = Path(directory)
             outer, inner = base / "outer", base / "inner"
@@ -125,6 +167,8 @@ class LocalValidationTests(unittest.TestCase):
             self.assertEqual(
                 run(["git", "diff", "--cached", "--name-only"], inner, capture=True), "inner.txt"
             )
+
+        self.assertEqual(shared_repository_state(ROOT), shared_before)
 
     def test_bootstrap_and_npm_install_register_hooks(self) -> None:
         from harness.jw_harness.files import ROOT, object_value, read_object
