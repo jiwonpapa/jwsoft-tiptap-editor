@@ -123,9 +123,10 @@ def check(root: Path) -> None:
     policy = read_object(root / "harness/governance/debt.json")
     errors = debt_errors(object_value(policy["files"]), date.today())
     errors.extend(debt_errors(object_value(policy["functions"]), date.today(), lambda _: 80))
-    migration = object_value(policy["migration"])
-    if date.fromisoformat(string_value(migration["expires"])) <= date.today():
-        errors.append("Legacy Node harness migration has expired")
+    if object_value(policy["legacyNode"]):
+        migration = object_value(policy.get("migration"))
+        if date.fromisoformat(string_value(migration["expires"])) <= date.today():
+            errors.append("Legacy Node harness migration has expired")
     inputs = tracked_inputs(root)
     for relative in inputs:
         if relative in GENERATED:
@@ -135,4 +136,4 @@ def check(root: Path) -> None:
             errors.extend(inspect_source(relative, path.read_text(encoding="utf-8"), policy))
     if errors:
         raise ValueError("\n".join(errors))
-    print("[jwsoft] source governance passed; recorded legacy debt is NOT completed refactoring")
+    print("[jwsoft] source governance passed")

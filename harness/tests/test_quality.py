@@ -20,6 +20,8 @@ class QualityTests(unittest.TestCase):
 
     def test_version_policy_blocks_before_general_checks(self) -> None:
         with (
+            patch("harness.jw_harness.quality.verify"),
+            patch("harness.jw_harness.quality.workflows"),
             patch("harness.jw_harness.quality.validate_ci_tag"),
             patch(
                 "harness.jw_harness.quality.validate_version_policy",
@@ -32,4 +34,15 @@ class QualityTests(unittest.TestCase):
                 execute_checks(Path("example"), owner)
             version_policy.assert_called_once()
             governance.assert_not_called()
+            owner.run.assert_not_called()
+
+    def test_missing_hook_stops_before_version_policy_and_commands(self) -> None:
+        with (
+            patch("harness.jw_harness.quality.verify", side_effect=ValueError("hook missing")),
+            patch("harness.jw_harness.quality.validate_version_policy") as version,
+        ):
+            owner = Mock()
+            with self.assertRaisesRegex(ValueError, "hook missing"):
+                execute_checks(Path("example"), owner)
+            version.assert_not_called()
             owner.run.assert_not_called()

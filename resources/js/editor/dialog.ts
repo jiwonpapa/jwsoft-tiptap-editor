@@ -12,31 +12,17 @@ export interface DialogHandle {
 let sequence = 0;
 
 /** Native top-layer dialogs do not reflow the editor or inherit host clipping. */
-export function createDialog(options: {
+interface DialogOptions {
   title: string;
   trigger: HTMLButtonElement;
   content: HTMLElement;
   locale: string;
   editor: Editor;
   compact?: boolean;
-}): DialogHandle {
-  const dialog = document.createElement("dialog");
-  dialog.setAttribute("role", "dialog");
-  dialog.className = `jwsoft-tiptap-dialog${options.compact ? " jwsoft-dialog-compact" : ""}`;
-  dialog.setAttribute("aria-modal", "true");
-  const heading = document.createElement("h2");
-  heading.id = `jwsoft-dialog-title-${++sequence}`;
-  heading.textContent = options.title;
-  dialog.setAttribute("aria-labelledby", heading.id);
-  const header = document.createElement("header");
-  header.className = "jwsoft-tiptap-dialog-header";
-  const closeButton = document.createElement("button");
-  closeButton.type = "button";
-  closeButton.className = "jwsoft-tiptap-dialog-close";
-  closeButton.setAttribute("aria-label", editorText(options.locale, "닫기"));
-  closeButton.append(editorIcon("close"));
-  header.append(heading, closeButton);
-  dialog.append(header, options.content);
+}
+
+export function createDialog(options: DialogOptions): DialogHandle {
+  const { dialog, closeButton } = dialogElements(options);
   const callbacks = new Set<() => void>();
   let bookmark = options.editor.state.selection.getBookmark();
   let scrollTop = "";
@@ -48,17 +34,7 @@ export function createDialog(options: {
     options.trigger.setAttribute("aria-expanded", "false");
     for (const callback of callbacks) callback();
     if (restoreFocus && options.trigger.isConnected) {
-      const menu = options.trigger.closest<HTMLElement>(
-        ".jwsoft-tiptap-popover",
-      );
-      const owner = menu
-        ? [
-            ...document.querySelectorAll<HTMLButtonElement>(
-              "button[aria-controls]",
-            ),
-          ].find((button) => button.getAttribute("aria-controls") === menu.id)
-        : null;
-      (owner ?? options.trigger).focus();
+      restoreDialogFocus(options.trigger);
     }
   };
   const close = (restoreFocus = true) => {
@@ -107,6 +83,61 @@ export function createDialog(options: {
     if (isOpen) bookmark = bookmark.map(transaction.mapping);
   };
   options.editor.on("transaction", mapBookmark);
+  installDismissal(dialog, closeButton, close, closed);
+  options.editor.on("destroy", () => {
+    close(false);
+    options.editor.off("transaction", mapBookmark);
+    dialog.remove();
+  });
+  return {
+    element: dialog,
+    trigger: options.trigger,
+    close,
+    onClose: (callback) => {
+      callbacks.add(callback);
+    },
+  };
+}
+
+function dialogElements(options: DialogOptions) {
+  const dialog = document.createElement("dialog");
+  dialog.setAttribute("role", "dialog");
+  dialog.className = `jwsoft-tiptap-dialog${options.compact ? " jwsoft-dialog-compact" : ""}`;
+  dialog.setAttribute("aria-modal", "true");
+  const heading = document.createElement("h2");
+  heading.id = `jwsoft-dialog-title-${++sequence}`;
+  heading.textContent = options.title;
+  dialog.setAttribute("aria-labelledby", heading.id);
+  const header = document.createElement("header");
+  header.className = "jwsoft-tiptap-dialog-header";
+  const closeButton = document.createElement("button");
+  closeButton.type = "button";
+  closeButton.className = "jwsoft-tiptap-dialog-close";
+  closeButton.setAttribute("aria-label", editorText(options.locale, "닫기"));
+  closeButton.append(editorIcon("close"));
+  header.append(heading, closeButton);
+  dialog.append(header, options.content);
+  return { dialog, closeButton };
+}
+
+function restoreDialogFocus(trigger: HTMLButtonElement): void {
+  const menu = trigger.closest<HTMLElement>(".jwsoft-tiptap-popover");
+  const owner = menu
+    ? [
+        ...document.querySelectorAll<HTMLButtonElement>(
+          "button[aria-controls]",
+        ),
+      ].find((button) => button.getAttribute("aria-controls") === menu.id)
+    : null;
+  (owner ?? trigger).focus();
+}
+
+function installDismissal(
+  dialog: HTMLDialogElement,
+  closeButton: HTMLButtonElement,
+  close: () => void,
+  closed: () => void,
+): void {
   closeButton.addEventListener("click", () => close());
   dialog.addEventListener("cancel", (event) => {
     event.preventDefault();
@@ -124,17 +155,4 @@ export function createDialog(options: {
     )
       close();
   });
-  options.editor.on("destroy", () => {
-    close(false);
-    options.editor.off("transaction", mapBookmark);
-    dialog.remove();
-  });
-  return {
-    element: dialog,
-    trigger: options.trigger,
-    close,
-    onClose: (callback) => {
-      callbacks.add(callback);
-    },
-  };
 }

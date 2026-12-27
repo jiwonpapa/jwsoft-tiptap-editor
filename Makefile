@@ -11,6 +11,14 @@ bootstrap:
 	$(HARNESS_PYTHON) -m pip install -r harness/requirements-dev.txt
 	npm ci
 	COMPOSER_ROOT_VERSION=$$(node -p "require('./package.json').version") composer install --no-interaction --prefer-dist
+	$(MAKE) hooks
+
+.PHONY: hooks local-verify
+hooks:
+	python3 -m harness.jw_harness.local_validation install
+
+local-verify:
+	./scripts/local-verify.sh
 
 doctor:
 	./scripts/doctor.sh
@@ -48,24 +56,24 @@ parity-gate:
 
 parity-evidence:
 	php tests/php/parity_corpus_test.php
-	node scripts/performance-budget.mjs
-	node scripts/supply-chain-evidence.mjs
-	node scripts/generate-parity-evidence.mjs
+	$(HARNESS_PYTHON) -m harness.jw_harness.performance_budget
+	$(HARNESS_PYTHON) -m harness.jw_harness.supply_chain
+	$(HARNESS_PYTHON) -m harness.jw_harness.parity_evidence
 
 package:
 	./scripts/package.sh
 
 license-check:
-	node scripts/license-audit.mjs
+	$(HARNESS_PYTHON) -m harness.jw_harness.license_audit
 
 reproducible-package: build
-	node scripts/reproducible-package.mjs
+	$(HARNESS_PYTHON) -m harness.jw_harness.reproducibility
 
 license-evidence: reproducible-package
-	node scripts/license-audit.mjs --artifact
+	$(HARNESS_PYTHON) -m harness.jw_harness.license_audit --artifact
 
 release-candidate-evidence:
-	node scripts/write-release-candidate-evidence.mjs
+	$(HARNESS_PYTHON) -m harness.jw_harness.candidate_evidence
 
 release-candidate-check:
 	$(MAKE) audit
@@ -79,7 +87,7 @@ release-candidate-check:
 	$(MAKE) release-candidate-evidence
 
 stable-readiness-gate:
-	node scripts/stable-readiness-gate.mjs
+	$(HARNESS_PYTHON) -m harness.jw_harness.readiness
 
 release-check: parity-gate stable-readiness-gate
 

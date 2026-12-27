@@ -54,18 +54,21 @@ export function insertAutomaticUrl(
     return false;
   if (media) return true;
 
-  let from = range.from + 1;
+  convertLinkPreview(editor, url, range.from, options);
+  return true;
+}
+
+function convertLinkPreview(
+  editor: Editor,
+  url: string,
+  paragraphStart: number,
+  options: AutomaticUrlOptions,
+): void {
+  let from = paragraphStart + 1;
   let to = from + url.length;
   const originalSlice = editor.state.doc.slice(from, to);
   const controller = new AbortController();
-  const operation = Symbol();
-  latestStatus.set(options.status, operation);
-  const status = (tone: string, text: string) => {
-    if (latestStatus.get(options.status) !== operation || editor.isDestroyed)
-      return;
-    options.status.dataset.tone = tone;
-    options.status.textContent = editorText(options.locale, text);
-  };
+  const status = previewStatus(editor, options);
   const stop = () => {
     editor.off("transaction", track);
     editor.off("destroy", cancel);
@@ -131,5 +134,15 @@ export function insertAutomaticUrl(
         );
     })
     .finally(stop);
-  return true;
+}
+
+function previewStatus(editor: Editor, options: AutomaticUrlOptions) {
+  const operation = Symbol();
+  latestStatus.set(options.status, operation);
+  return (tone: string, text: string) => {
+    if (latestStatus.get(options.status) !== operation || editor.isDestroyed)
+      return;
+    options.status.dataset.tone = tone;
+    options.status.textContent = editorText(options.locale, text);
+  };
 }

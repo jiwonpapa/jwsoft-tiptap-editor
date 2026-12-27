@@ -36,30 +36,8 @@ export function createFindReplace(
   locale: string,
 ) {
   const en = locale === "en";
-  const form = document.createElement("form");
-  form.className = "jwsoft-tiptap-dialog-form";
-  const query = document.createElement("input");
-  query.type = "search";
-  query.maxLength = 256;
-  const replacement = document.createElement("input");
-  replacement.type = "text";
-  const field = (label: string, input: HTMLInputElement) => {
-    const row = document.createElement("label");
-    row.className = "jwsoft-tiptap-field";
-    const text = document.createElement("span");
-    text.textContent = label;
-    row.append(text, input);
-    return row;
-  };
-  const sensitive = document.createElement("input");
-  sensitive.type = "checkbox";
-  const sensitiveField = field(en ? "Match case" : "대소문자 구분", sensitive);
-  sensitiveField.classList.add("jwsoft-tiptap-field-inline");
-  const status = document.createElement("p");
-  status.className = "jwsoft-search-status";
-  status.setAttribute("role", "status");
-  const actions = document.createElement("div");
-  actions.className = "jwsoft-tiptap-dialog-actions";
+  const { form, query, replacement, sensitive, status, actions } =
+    searchForm(en);
   let index = -1;
   const matches = () =>
     findTextMatches(editor.state.doc, query.value, sensitive.checked);
@@ -93,26 +71,18 @@ export function createFindReplace(
   };
   action(en ? "Previous" : "이전", () => navigate(-1));
   action(en ? "Next" : "다음", () => navigate(1));
-  action(en ? "Replace" : "바꾸기", () => {
-    const list = matches();
-    if (!list.length) return;
-    const target = list[Math.max(0, Math.min(index, list.length - 1))];
-    editor.view.dispatch(
-      editor.state.tr.insertText(replacement.value, target.from, target.to),
-    );
-    index = -1;
-    refresh();
-  });
-  action(en ? "Replace all" : "모두 바꾸기", () => {
-    const list = matches();
-    if (!list.length) return;
-    const transaction = editor.state.tr;
-    for (const target of list.reverse())
-      transaction.insertText(replacement.value, target.from, target.to);
-    editor.view.dispatch(transaction);
-    index = -1;
-    refresh();
-  });
+  replaceActions(
+    editor,
+    en,
+    replacement,
+    matches,
+    () => index,
+    () => {
+      index = -1;
+      refresh();
+    },
+    action,
+  );
   query.addEventListener("input", () => {
     index = -1;
     refresh();
@@ -126,6 +96,39 @@ export function createFindReplace(
     event.stopPropagation();
     navigate(1);
   });
+  const dialog = searchDialog(editor, trigger, locale, en, form);
+  trigger.addEventListener("click", () => {
+    index = -1;
+    refresh();
+  });
+  return dialog;
+}
+
+function searchForm(en: boolean) {
+  const form = document.createElement("form");
+  form.className = "jwsoft-tiptap-dialog-form";
+  const query = document.createElement("input");
+  query.type = "search";
+  query.maxLength = 256;
+  const replacement = document.createElement("input");
+  replacement.type = "text";
+  const field = (label: string, input: HTMLInputElement) => {
+    const row = document.createElement("label");
+    row.className = "jwsoft-tiptap-field";
+    const text = document.createElement("span");
+    text.textContent = label;
+    row.append(text, input);
+    return row;
+  };
+  const sensitive = document.createElement("input");
+  sensitive.type = "checkbox";
+  const sensitiveField = field(en ? "Match case" : "대소문자 구분", sensitive);
+  sensitiveField.classList.add("jwsoft-tiptap-field-inline");
+  const status = document.createElement("p");
+  status.className = "jwsoft-search-status";
+  status.setAttribute("role", "status");
+  const actions = document.createElement("div");
+  actions.className = "jwsoft-tiptap-dialog-actions";
   form.append(
     field(en ? "Find" : "찾을 내용", query),
     field(en ? "Replace with" : "바꿀 내용", replacement),
@@ -133,7 +136,53 @@ export function createFindReplace(
     status,
     actions,
   );
-  const dialog = createDialog({
+  return {
+    form,
+    query,
+    replacement,
+    sensitive,
+    status,
+    actions,
+  };
+}
+
+function replaceActions(
+  editor: Editor,
+  en: boolean,
+  replacement: HTMLInputElement,
+  matches: () => Array<{ from: number; to: number }>,
+  index: () => number,
+  reset: () => void,
+  action: (label: string, run: () => void) => void,
+): void {
+  action(en ? "Replace" : "바꾸기", () => {
+    const list = matches();
+    if (!list.length) return;
+    const target = list[Math.max(0, Math.min(index(), list.length - 1))];
+    editor.view.dispatch(
+      editor.state.tr.insertText(replacement.value, target.from, target.to),
+    );
+    reset();
+  });
+  action(en ? "Replace all" : "모두 바꾸기", () => {
+    const list = matches();
+    if (!list.length) return;
+    const transaction = editor.state.tr;
+    for (const target of list.reverse())
+      transaction.insertText(replacement.value, target.from, target.to);
+    editor.view.dispatch(transaction);
+    reset();
+  });
+}
+
+function searchDialog(
+  editor: Editor,
+  trigger: HTMLButtonElement,
+  locale: string,
+  en: boolean,
+  form: HTMLFormElement,
+) {
+  return createDialog({
     editor,
     trigger,
     title: en ? "Find and replace" : "찾기 / 바꾸기",
@@ -141,9 +190,4 @@ export function createFindReplace(
     locale,
     compact: true,
   });
-  trigger.addEventListener("click", () => {
-    index = -1;
-    refresh();
-  });
-  return dialog;
 }

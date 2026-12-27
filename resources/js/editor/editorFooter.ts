@@ -33,6 +33,42 @@ export function createEditorFooter(
   const about = document.createElement("p");
   about.textContent = `jw-editor · v${manifest.version} · Apache-2.0`;
   content.append(about);
+  content.append(helpTips(en));
+  const { details, refresh } = sourcePanel(editor, en);
+  content.append(details);
+  const docs = document.createElement("a");
+  docs.href = "https://github.com/jiwonpapa/jwsoft-tiptap-editor#readme";
+  docs.target = "_blank";
+  docs.rel = "noopener noreferrer";
+  docs.textContent = en
+    ? "Documentation and installation ↗"
+    : "설치·사용 안내 ↗";
+  content.append(docs);
+  const dialog = createDialog({
+    title: en ? "jw-editor help" : "jw-editor 도움말",
+    trigger: help,
+    content,
+    locale,
+    editor,
+  });
+  help.addEventListener("click", refresh);
+  footer.append(dialog.element);
+  const update = () => {
+    const length = Array.from(editor.state.doc.textContent).length;
+    count.textContent = en
+      ? `${length.toLocaleString()} characters`
+      : `${length.toLocaleString()}자`;
+  };
+  editor.on("update", update);
+  editor.on("destroy", () => {
+    editor.off("update", update);
+    footer.remove();
+  });
+  update();
+  return footer;
+}
+
+function helpTips(en: boolean): HTMLElement {
   const tips = document.createElement("ul");
   for (const text of en
     ? [
@@ -53,7 +89,10 @@ export function createEditorFooter(
     item.textContent = text;
     tips.append(item);
   }
-  content.append(tips);
+  return tips;
+}
+
+function sourcePanel(editor: Editor, en: boolean) {
   const details = document.createElement("details");
   const summary = document.createElement("summary");
   summary.textContent = en
@@ -90,35 +129,5 @@ export function createEditorFooter(
   actions.className = "jwsoft-editor-source-actions";
   actions.append(copy, message);
   details.append(summary, explanation, source, actions);
-  content.append(details);
-  const docs = document.createElement("a");
-  docs.href = "https://github.com/jiwonpapa/jwsoft-tiptap-editor#readme";
-  docs.target = "_blank";
-  docs.rel = "noopener noreferrer";
-  docs.textContent = en
-    ? "Documentation and installation ↗"
-    : "설치·사용 안내 ↗";
-  content.append(docs);
-  const dialog = createDialog({
-    title: en ? "jw-editor help" : "jw-editor 도움말",
-    trigger: help,
-    content,
-    locale,
-    editor,
-  });
-  help.addEventListener("click", refresh);
-  footer.append(dialog.element);
-  const update = () => {
-    const length = Array.from(editor.state.doc.textContent).length;
-    count.textContent = en
-      ? `${length.toLocaleString()} characters`
-      : `${length.toLocaleString()}자`;
-  };
-  editor.on("update", update);
-  editor.on("destroy", () => {
-    editor.off("update", update);
-    footer.remove();
-  });
-  update();
-  return footer;
+  return { details, refresh };
 }

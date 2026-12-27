@@ -52,3 +52,24 @@ require_safe_token() {
   local value="$2"
   printf '%s' "$value" | grep -Eq '^[A-Za-z0-9._/@:+-]+$' || fail "$name 값에 허용되지 않은 문자가 있습니다."
 }
+
+harness_validate() {
+  PYTHONPATH="$PROJECT_ROOT" "${HARNESS_PYTHON:-$PROJECT_ROOT/.venv/bin/python}" \
+    -m harness.jw_harness.validation "$1"
+}
+
+harness_module() {
+  local module="$1"
+  shift
+  PYTHONPATH="$PROJECT_ROOT" "${HARNESS_PYTHON:-$PROJECT_ROOT/.venv/bin/python}" \
+    -m "harness.jw_harness.$module" "$@"
+}
+
+# Git exports repository-local locators to hooks. Never leak them into fixture repos.
+clear_git_local_environment() {
+  local name
+  while IFS= read -r name; do
+    [[ "$name" =~ ^[A-Z][A-Z0-9_]*$ ]] || fail "잘못된 Git 환경 변수 이름입니다."
+    unset "$name"
+  done < <(git rev-parse --local-env-vars)
+}

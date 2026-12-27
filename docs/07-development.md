@@ -14,10 +14,7 @@
 ```bash
 cp .env.example .env
 # G7_ROOT를 전용 테스트 checkout 절대경로로 수정
-npm ci
-composer install
-python3 -m venv .venv
-.venv/bin/python -m pip install -r harness/requirements-dev.txt
+make bootstrap
 make doctor
 make check
 make build

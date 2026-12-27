@@ -1,5 +1,7 @@
 # 헌법 v2 기준 전체 코드 감사
 
+> 이 문서는 당시 감사 기록입니다. 제거된 Node 스크립트의 링크는 이전된 현재 Python 구현으로 연결합니다.
+
 ## 결론
 
 **판정: 부적합. 이번 감사로 안정판 승인이나 배포를 권고하지 않습니다.**
@@ -81,7 +83,7 @@ P1은 데이터 보존·설정 집행·검증 신뢰성·안전한 실행에 영
 
 ### AUD-03 — 출시 증거가 실제 실행과 충분히 결합되지 않음
 
-- 위치: [stable-evidence.mjs:196](../../scripts/stable-evidence.mjs#L196), [write-integration-evidence.mjs:21](../../scripts/write-integration-evidence.mjs#L21), [evidence-provenance.mjs:33](../../scripts/evidence-provenance.mjs#L33)
+- 위치: [stable-evidence.mjs:196](../../harness/jw_harness/stable_artifact.py), [write-integration-evidence.mjs:21](../../harness/jw_harness/integration.py), [evidence-provenance.mjs:33](../../harness/jw_harness/provenance.py)
 - 재현: 임시 fixture의 `instance-lifecycle.json`에 pass, 같은 버전, 0으로 된 40자리 commit, 2000년 관측일, 불일치 source fingerprint를 넣었습니다. 번들 해시만 검증기에 제공한 기대값과 같게 했습니다. 실행 보고서·관측 항목·스크린샷이 전혀 없어도 실제 `validateStableArtifact()`가 수락했습니다.
 - 원인: 이 브라우저 분기는 commit/시간의 형식과 번들 해시를 확인하지만 실행 건수·실패/skip·결과 해시·요구사항별 결과·현재 source fingerprint를 확인하지 않습니다. `functional-audit.json` 등에 있는 추가 검증과 달리 수명주기/IME 등의 분기는 느슨합니다.
 - 관련 공백: 새 Python 브라우저 실행은 `test-results/harness/browser-ui.json`을 생성하지만 출시 계약은 기존 `test-results/parity/browser/*.json`을 소비합니다. 새 실행 영수증이 기존 증거의 안전성을 자동으로 보장하지 않습니다.
@@ -102,7 +104,7 @@ P1은 데이터 보존·설정 집행·검증 신뢰성·안전한 실행에 영
 
 ### AUD-05 — 배포 HTTP smoke 실패 시 복구 경로 없음
 
-- 위치: [deploy.sh:87](../../scripts/deploy.sh#L87), [deploy.sh:141](../../scripts/deploy.sh#L141), [remote-deploy-transaction-test.mjs:9](../../scripts/remote-deploy-transaction-test.mjs#L9)
+- 위치: [deploy.sh:87](../../scripts/deploy.sh#L87), [deploy.sh:141](../../scripts/deploy.sh#L141), [remote-deploy-transaction-test.mjs:9](../../harness/tests/test_deployment.py)
 - 확인: 롤백 ERR trap은 원격 SSH 블록 내부에만 있습니다. 원격 활성화 후 trap을 해제하고 SSH가 끝난 다음, 로컬에서 HTTP `curl` smoke를 실행합니다.
 - 영향: 그 HTTP 요청이 실패하면 배포 명령은 실패하지만 새 플러그인은 활성 상태로 남습니다. 실패한 배포를 성공으로 기록하지는 않지만, 헌법의 smoke 실패 후 역순 전환을 수행하지 못합니다.
 - 테스트 공백: 기존 7개 transaction 테스트는 heredoc의 원격 부분만 추출하여 실행하므로 이 로컬 후속 실패를 포함하지 않습니다. 운영 장애를 실제 유발하지는 않았습니다.

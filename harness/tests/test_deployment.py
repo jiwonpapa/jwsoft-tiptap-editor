@@ -163,7 +163,7 @@ class DeploymentTests(unittest.TestCase):
             }
             with (
                 patch.dict("os.environ", values, clear=True),
-                patch("harness.jw_harness.deploy_entry.run") as command,
+                patch("harness.jw_harness.deploy_entry.require_deployment") as command,
             ):
                 with self.assertRaisesRegex(ValueError, "confirmation token"):
                     deploy_from_environment(root, "production", current, apply=True)
@@ -192,7 +192,8 @@ class DeploymentTests(unittest.TestCase):
             with (
                 patch.dict("os.environ", values, clear=True),
                 patch(
-                    "harness.jw_harness.deploy_entry.run", side_effect=ValueError("gate blocked")
+                    "harness.jw_harness.deploy_entry.require_deployment",
+                    side_effect=ValueError("gate blocked"),
                 ),
                 patch("harness.jw_harness.deploy_entry.Remote") as remote,
             ):

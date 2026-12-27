@@ -1,1267 +1,352 @@
-import { tokenLabels } from "@/editor/toolbarLabels";
-import { bindAsyncForm } from "@/editor/asyncEvent";
-import { uploadPhaseLabel } from "@/editor/uploadProgress";
-import type { Editor } from "@tiptap/core";
-
-import { activeClassToken } from "@/editor/classTokens";
-import { EDITOR_POLICY } from "@/generated/editorPolicy";
-import { createDialog, type DialogHandle } from "@/editor/dialog";
-import { formField, formError } from "@/editor/dialogFields";
+import { type DialogHandle } from "@/editor/dialog";
 import { createLinkDialog } from "@/editor/linkDialog";
-import { installPlainTextDialog } from "@/editor/plainTextDialog";
-import { editorIcon, iconForLabel } from "@/editor/icons";
-import { createImageUploadQueue } from "@/editor/imageUploadQueue";
-import { createPopover } from "@/editor/popover";
-import { installWritingTools } from "@/editor/writingTools";
-import { labelMenuAction, menuField } from "@/editor/menuControls";
-import { installResponsiveInsert } from "@/editor/responsiveToolbar";
-import {
-  DEFAULT_IMAGE_CLASS_TOKENS,
-  imageClassTokens,
-  type ImageAlignment,
-  type ImageSize,
-} from "@/editor/imageNode";
 import { editorText } from "@/editor/locale";
+import { createMediaDialog } from "@/editor/mediaDialog";
+import { labelMenuAction, menuField } from "@/editor/menuControls";
+import { createPopover } from "@/editor/popover";
+import { installResponsiveInsert } from "@/editor/responsiveToolbar";
+import { createSmartCardDialog } from "@/editor/smartCardDialog";
+import { createTableDialog } from "@/editor/tableDialog";
 import {
-  insertMediaEmbed,
-  normalizeMediaUrl,
-  type MediaEmbedOptions,
-} from "@/editor/mediaEmbed";
-import { uploadEditorMedia } from "@/editor/mediaUpload";
-import { fetchLinkPreview, insertSmartCard } from "@/editor/smartCard";
-import { normalizeExternalInput } from "@/editor/socialInput";
-import { isAllowedEditorUrl } from "@/policy/runtimePolicy";
-import { installEditorFeatures } from "@/features/registry";
-
-export const TOOLBAR_PROFILES = ["minimal", "standard", "full"] as const;
-export type ToolbarProfile = (typeof TOOLBAR_PROFILES)[number];
-
-interface ToolbarOptions {
-  editor: Editor;
-  profile: ToolbarProfile;
-  imageUpload: boolean;
-  imageEditor: boolean;
-  imageMaxSizeMb: number;
-  mediaEmbed: boolean;
-  mediaOptions: MediaEmbedOptions;
-  videoUpload: boolean;
-  videoMaxSizeMb: number;
-  smartCards: boolean;
-  locale?: string;
-}
-
-interface ButtonOptions {
-  label: string;
-  title?: string;
-  run: () => void;
-  active?: () => boolean;
-  enabled?: () => boolean;
-}
-
-export function normalizeToolbarProfile(value: unknown): ToolbarProfile {
-  return TOOLBAR_PROFILES.includes(value as ToolbarProfile)
-    ? (value as ToolbarProfile)
-    : "standard";
-}
-
-function createButton(options: ButtonOptions): HTMLButtonElement {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = "jwsoft-tiptap-tool";
-  const icon = iconForLabel(options.label);
-  if (icon) {
-    button.append(editorIcon(icon));
-    const label = document.createElement("span");
-    label.className = "jwsoft-sr-only";
-    label.textContent = options.label;
-    button.append(label);
-  } else button.textContent = options.label;
-  button.dataset.tooltip = options.title ?? options.label;
-  button.title = options.title ?? options.label;
-  button.setAttribute("aria-label", options.title ?? options.label);
-  if (options.active) button.setAttribute("aria-pressed", "false");
-  button.addEventListener("click", options.run);
-  Object.assign(button, {
-    __jwsoftUpdate: (editable: boolean) => {
-      button.disabled = !editable || !(options.enabled?.() ?? true);
-      if (options.active) {
-        button.setAttribute("aria-pressed", String(options.active()));
-      }
-    },
-  });
-  return button;
-}
-
-type UpdatableControl = HTMLElement & {
-  __jwsoftUpdate?: (editable: boolean) => void;
-};
-
-function createGroup(label: string): HTMLElement {
-  const group = document.createElement("div");
-  group.className = "jwsoft-tiptap-tool-group";
-  group.setAttribute("role", "group");
-  group.setAttribute("aria-label", label);
-  return group;
-}
-
-function createBlockSelect(editor: Editor, locale: string): HTMLSelectElement {
-  const select = document.createElement("select");
-  select.className = "jwsoft-tiptap-select";
-  select.setAttribute("aria-label", editorText(locale, "문단 종류"));
-  const blocks = [
-    ["paragraph", "본문"],
-    ["heading-2", "제목 2"],
-    ["heading-3", "제목 3"],
-    ["heading-4", "제목 4"],
-    ["codeBlock", "코드 블록"],
-  ] as const;
-  for (const [value, label] of blocks) {
-    select.add(new Option(editorText(locale, label), value));
-  }
-  select.addEventListener("change", () => {
-    const chain = editor.chain().focus();
-    if (select.value === "paragraph") chain.setParagraph().run();
-    else if (select.value === "heading-2") chain.setHeading({ level: 2 }).run();
-    else if (select.value === "heading-3") chain.setHeading({ level: 3 }).run();
-    else if (select.value === "heading-4") chain.setHeading({ level: 4 }).run();
-    else if (select.value === "codeBlock") chain.setCodeBlock().run();
-  });
-  Object.assign(select, {
-    __jwsoftUpdate: (editable: boolean) => {
-      select.disabled = !editable;
-      if (editor.isActive("heading", { level: 2 })) select.value = "heading-2";
-      else if (editor.isActive("heading", { level: 3 }))
-        select.value = "heading-3";
-      else if (editor.isActive("heading", { level: 4 }))
-        select.value = "heading-4";
-      else if (editor.isActive("codeBlock")) select.value = "codeBlock";
-      else select.value = "paragraph";
-    },
-  });
-  return select;
-}
-
-function createTokenSelect(
-  editor: Editor,
-  category: "textSize" | "alignment" | "spacing",
-  label: string,
-  locale: string,
-): HTMLSelectElement {
-  const select = document.createElement("select");
-  select.className = "jwsoft-tiptap-select";
-  select.setAttribute("aria-label", editorText(locale, label));
-  select.add(new Option(editorText(locale, label), ""));
-  for (const token of EDITOR_POLICY.classTokens[category]) {
-    select.add(
-      new Option(
-        editorText(locale, tokenLabels[category]?.[token] ?? token),
-        token,
-      ),
-    );
-  }
-  select.addEventListener("change", () => {
-    editor
-      .chain()
-      .focus()
-      .setClassToken(category, select.value || null)
-      .run();
-  });
-  Object.assign(select, {
-    __jwsoftUpdate: (editable: boolean) => {
-      select.disabled = !editable;
-      select.value = activeClassToken(editor, category) ?? "";
-    },
-  });
-  return select;
-}
-
-function nextIndentationToken(
-  editor: Editor,
-  direction: 1 | -1,
-): string | null | undefined {
-  const tokens = EDITOR_POLICY.classTokens.indentation;
-  const current = activeClassToken(editor, "indentation");
-  const currentIndex = current
-    ? (tokens as readonly string[]).indexOf(current)
-    : -1;
-  const nextIndex = currentIndex + direction;
-  if (nextIndex < -1 || nextIndex >= tokens.length) return undefined;
-  return nextIndex === -1 ? null : tokens[nextIndex];
-}
-
-function canChangeIndentation(editor: Editor, direction: 1 | -1): boolean {
-  if (editor.isActive("listItem")) {
-    return direction === 1
-      ? editor.can().sinkListItem("listItem")
-      : editor.can().liftListItem("listItem");
-  }
-  const token = nextIndentationToken(editor, direction);
-  return (
-    token !== undefined && editor.can().setClassToken("indentation", token)
-  );
-}
-
-function changeIndentation(editor: Editor, direction: 1 | -1): boolean {
-  if (editor.isActive("listItem")) {
-    return direction === 1
-      ? editor.chain().focus().sinkListItem("listItem").run()
-      : editor.chain().focus().liftListItem("listItem").run();
-  }
-  const token = nextIndentationToken(editor, direction);
-  if (token === undefined) return false;
-  return editor.chain().focus().setClassToken("indentation", token).run();
-}
-
-function createTableDialog(
-  editor: Editor,
-  trigger: HTMLButtonElement,
-  locale: string,
-): DialogHandle {
-  const form = document.createElement("form");
-  form.className = "jwsoft-tiptap-dialog-form";
-  const rows = document.createElement("input");
-  rows.type = "number";
-  rows.min = "1";
-  rows.max = "20";
-  rows.value = "3";
-  const columns = document.createElement("input");
-  columns.type = "number";
-  columns.min = "1";
-  columns.max = "20";
-  columns.value = "3";
-  const error = formError();
-  const apply = document.createElement("button");
-  apply.type = "submit";
-  apply.className = "jwsoft-tiptap-dialog-primary";
-  apply.textContent = editorText(locale, "표 삽입");
-  form.append(
-    formField(editorText(locale, "행"), rows),
-    formField(editorText(locale, "열"), columns),
-    error,
-    apply,
-  );
-  const handle = createDialog({
-    editor,
-    title: editorText(locale, "표 만들기"),
-    trigger,
-    content: form,
-    locale,
-  });
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const rowCount = Number(rows.value);
-    const columnCount = Number(columns.value);
-    if (
-      !Number.isInteger(rowCount) ||
-      !Number.isInteger(columnCount) ||
-      rowCount < 1 ||
-      columnCount < 1 ||
-      rowCount > 20 ||
-      columnCount > 20
-    ) {
-      error.textContent = editorText(
-        locale,
-        "행과 열은 각각 1~20 사이여야 합니다.",
-      );
-      error.hidden = false;
-      return;
-    }
-    editor
-      .chain()
-      .focus()
-      .insertTable({ rows: rowCount, cols: columnCount, withHeaderRow: true })
-      .setClassToken("table", "jw-table")
-      .run();
-    handle.close();
-  });
-  return handle;
-}
-
-function createImageDialog(
-  editor: Editor,
-  trigger: HTMLButtonElement,
-  uploadEnabled: boolean,
-  maxSizeMb: number,
-  locale: string,
-): DialogHandle {
-  const en = locale === "en";
-  const form = document.createElement("form");
-  form.className = "jwsoft-tiptap-dialog-form jwsoft-image-form";
-  const tabs = document.createElement("div");
-  tabs.className = "jwsoft-dialog-tabs";
-  tabs.setAttribute("role", "tablist");
-  const fileTab = document.createElement("button");
-  fileTab.type = "button";
-  fileTab.setAttribute("role", "tab");
-  fileTab.textContent = en ? "Upload" : "파일 업로드";
-  const urlTab = document.createElement("button");
-  urlTab.type = "button";
-  urlTab.setAttribute("role", "tab");
-  urlTab.textContent = en ? "From URL" : "주소로 삽입";
-  if (uploadEnabled) tabs.append(fileTab);
-  tabs.append(urlTab);
-  const urlPanel = document.createElement("div");
-  urlPanel.className = "jwsoft-image-url-panel";
-  const src = document.createElement("input");
-  src.type = "text";
-  src.inputMode = "url";
-  src.placeholder = "https://example.com/image.webp";
-  const preview = document.createElement("img");
-  preview.className = "jwsoft-image-preview";
-  preview.alt = en ? "Image preview" : "이미지 미리보기";
-  preview.hidden = true;
-  src.addEventListener("change", () => {
-    preview.hidden = !isAllowedEditorUrl(src.value.trim(), true);
-    if (!preview.hidden) preview.src = src.value.trim();
-  });
-  urlPanel.append(
-    formField(
-      editorText(locale, uploadEnabled ? "또는 이미지 주소" : "이미지 주소"),
-      src,
-    ),
-    preview,
-  );
-  const alt = document.createElement("input");
-  alt.type = "text";
-  const title = document.createElement("input");
-  title.type = "text";
-  const caption = document.createElement("input");
-  caption.type = "text";
-  const alignment = document.createElement("select");
-  alignment.setAttribute("aria-label", editorText(locale, "이미지 정렬"));
-  for (const [value, label] of [
-    ["left", "왼쪽"],
-    ["center", "가운데"],
-    ["right", "오른쪽"],
-  ])
-    alignment.add(new Option(editorText(locale, label), value));
-  const size = document.createElement("select");
-  size.setAttribute("aria-label", editorText(locale, "이미지 크기"));
-  for (const value of Array.from({ length: 19 }, (_, index) =>
-    String(10 + index * 5),
-  ))
-    size.add(new Option(value + "%", value));
-  alignment.value = "center";
-  size.value = "100";
-  const details = document.createElement("details");
-  details.className = "jwsoft-image-details";
-  const summary = document.createElement("summary");
-  summary.textContent = en ? "Description & layout" : "이미지 설명 · 배치";
-  const fields = document.createElement("div");
-  fields.className = "jwsoft-detail-grid";
-  fields.append(
-    formField(editorText(locale, "대체 텍스트"), alt),
-    formField(editorText(locale, "캡션"), caption),
-    formField(editorText(locale, "제목"), title),
-    formField(editorText(locale, "이미지 정렬"), alignment),
-    formField(editorText(locale, "이미지 크기"), size),
-  );
-  details.append(summary, fields);
-  const error = formError();
-  const actions = document.createElement("div");
-  actions.className = "jwsoft-tiptap-dialog-actions";
-  const cancel = document.createElement("button");
-  cancel.type = "button";
-  cancel.textContent = en ? "Cancel" : "취소";
-  const apply = document.createElement("button");
-  apply.type = "submit";
-  apply.className = "jwsoft-tiptap-dialog-primary";
-  apply.textContent = editorText(locale, "이미지 삽입");
-  actions.append(cancel, apply);
-  const queue = createImageUploadQueue({
-    maxSizeMb,
-    locale,
-    onChange: () => {
-      refreshImageAction();
-    },
-  });
-  let mode: "file" | "url" = uploadEnabled ? "file" : "url";
-  const refreshImageAction = () => {
-    apply.disabled = queue.busy || (mode === "file" && queue.count === 0);
-    apply.textContent = queue.busy
-      ? en
-        ? "Uploading…"
-        : "업로드 중…"
-      : mode === "file" && !queue.ready
-        ? en
-          ? "Upload & insert"
-          : "업로드 후 삽입"
-        : editorText(locale, editing ? "이미지 적용" : "이미지 삽입");
-  };
-  const selectMode = (value: "file" | "url") => {
-    mode = value;
-    queue.element.hidden = mode !== "file";
-    urlPanel.hidden = mode !== "url";
-    fileTab.setAttribute("aria-selected", String(mode === "file"));
-    urlTab.setAttribute("aria-selected", String(mode === "url"));
-    if (mode === "url") src.focus();
-    refreshImageAction();
-  };
-  fileTab.addEventListener("click", () => selectMode("file"));
-  urlTab.addEventListener("click", () => selectMode("url"));
-  form.append(tabs);
-  if (uploadEnabled) form.append(queue.element);
-  form.append(urlPanel, details, error, actions);
-  const handle = createDialog({
-    editor,
-    title: editorText(locale, "이미지"),
-    trigger,
-    content: form,
-    locale,
-  });
-  cancel.addEventListener("click", () => handle.close());
-  handle.onClose(() => queue.cancel());
-  editor.on("destroy", () => queue.destroy());
-  let editing = false;
-  trigger.addEventListener("click", () => {
-    editing = editor.isActive("image");
-    const attributes = editing ? editor.getAttributes("image") : {};
-    src.value = typeof attributes.src === "string" ? attributes.src : "";
-    alt.value = typeof attributes.alt === "string" ? attributes.alt : "";
-    title.value = typeof attributes.title === "string" ? attributes.title : "";
-    caption.value =
-      typeof attributes.caption === "string" ? attributes.caption : "";
-    const tokens = String(attributes.jwClassTokens ?? "");
-    alignment.value =
-      ["left", "center", "right"].find((value) =>
-        tokens.includes("jw-image-align-" + value),
-      ) ?? "center";
-    size.value = /jw-image-size-(\d+)/.exec(tokens)?.[1] ?? "100";
-    details.open = editing;
-    error.hidden = true;
-    selectMode(editing || !uploadEnabled ? "url" : "file");
-    preview.hidden = !editing;
-    if (editing) preview.src = src.value;
-    refreshImageAction();
-    if (uploadEnabled) queue.mountNative();
-  });
-  bindAsyncForm(form, apply, error, locale, async (event) => {
-    event.preventDefault();
-    event.stopPropagation();
-    error.hidden = true;
-    if (queue.busy) return;
-    let sources: Array<{ url: string }> = [{ url: src.value.trim() }];
-    if (mode === "file") {
-      if (!queue.count) {
-        error.textContent = en
-          ? "Choose images first."
-          : "먼저 이미지를 선택하세요.";
-        error.hidden = false;
-        return;
-      }
-      if (editing && queue.count !== 1) {
-        error.textContent = en
-          ? "Choose one replacement image."
-          : "교체할 이미지는 한 장만 선택하세요.";
-        error.hidden = false;
-        return;
-      }
-      apply.disabled = true;
-      const result = await queue.uploadAll();
-      apply.disabled = false;
-      if (!handle.element.open || editor.isDestroyed) return;
-      if (!result) return;
-      sources = result;
-    } else if (!isAllowedEditorUrl(src.value.trim(), true)) {
-      error.textContent = editorText(
-        locale,
-        "https 또는 상대 경로 이미지만 사용할 수 있습니다.",
-      );
-      error.hidden = false;
-      src.focus();
-      return;
-    }
-    const attributes = (url: string) => ({
-      src: url,
-      alt: alt.value.trim(),
-      title: title.value.trim() || null,
-      caption: caption.value.trim(),
-      jwClassTokens: imageClassTokens(
-        alignment.value as ImageAlignment,
-        size.value as ImageSize,
-        editing
-          ? editor.getAttributes("image").jwClassTokens
-          : DEFAULT_IMAGE_CLASS_TOKENS,
-      ),
-    });
-    if (editing)
-      editor
-        .chain()
-        .focus()
-        .updateAttributes("image", attributes(sources[0].url))
-        .run();
-    else
-      editor
-        .chain()
-        .focus()
-        .insertContent(
-          sources.flatMap(({ url }) => [
-            { type: "image", attrs: attributes(url) },
-            { type: "paragraph" },
-          ]),
-        )
-        .run();
-    queue.clear();
-    form.reset();
-    handle.close();
-  });
-  selectMode(mode);
-  return handle;
-}
-
-function createMediaDialog(
-  editor: Editor,
-  trigger: HTMLButtonElement,
-  allowed: MediaEmbedOptions,
-  uploadEnabled: boolean,
-  maxSizeMb: number,
-  locale: string,
-): DialogHandle {
-  const form = document.createElement("form");
-  form.className = "jwsoft-tiptap-dialog-form jwsoft-media-form";
-  const url = document.createElement("input");
-  url.type = "url";
-  url.inputMode = "url";
-  url.placeholder = "https://youtube.com/… / vimeo.com/… / video.mp4";
-  const file = document.createElement("input");
-  file.type = "file";
-  file.accept = "video/mp4,.mp4";
-  file.className = "jwsoft-sr-only";
-  file.setAttribute("aria-label", editorText(locale, "MP4 파일"));
-  let mode: "url" | "file" = "url";
-  let selectedFile: File | undefined;
-  let controller: AbortController | null = null;
-  const urlPanel = formField(editorText(locale, "동영상 URL"), url);
-  const filePanel = document.createElement("div");
-  filePanel.hidden = true;
-  const dropzone = document.createElement("button");
-  dropzone.type = "button";
-  dropzone.className = "jwsoft-upload-dropzone";
-  const dropTitle = document.createElement("strong");
-  dropTitle.textContent =
-    locale === "en"
-      ? "Drop an MP4 here or choose a file"
-      : "MP4를 끌어놓거나 파일을 선택하세요";
-  const hint = document.createElement("span");
-  hint.textContent =
-    locale === "en"
-      ? `MP4 · up to ${maxSizeMb} MB`
-      : `MP4 · 최대 ${maxSizeMb}MB`;
-  dropzone.append(editorIcon("upload"), dropTitle, hint);
-  const fileName = document.createElement("p");
-  fileName.className = "jwsoft-video-file-name";
-  const selectFile = (selected?: File) => {
-    selectedFile = selected;
-    fileName.textContent = selected
-      ? `${selected.name} · ${(selected.size / 1024 / 1024).toFixed(1)} MB`
-      : "";
-    refreshVideoAction();
-  };
-  dropzone.addEventListener("click", () => file.click());
-  file.addEventListener("change", () => selectFile(file.files?.[0]));
-  dropzone.addEventListener("dragover", (event) => {
-    event.preventDefault();
-    dropzone.dataset.dragging = "true";
-  });
-  dropzone.addEventListener("dragleave", () => {
-    delete dropzone.dataset.dragging;
-  });
-  dropzone.addEventListener("drop", (event) => {
-    event.preventDefault();
-    delete dropzone.dataset.dragging;
-    if (!controller) selectFile(event.dataTransfer?.files[0]);
-  });
-  filePanel.append(file, dropzone, fileName);
-  const progress = document.createElement("div");
-  progress.className = "jwsoft-tiptap-upload-status";
-  progress.setAttribute("role", "status");
-  progress.setAttribute("aria-live", "polite");
-  progress.hidden = true;
-  const progressLabel = document.createElement("strong");
-  const progressBar = document.createElement("progress");
-  progressBar.max = 100;
-  progressBar.setAttribute(
-    "aria-label",
-    locale === "en" ? "Video upload progress" : "동영상 업로드 진행률",
-  );
-  const progressBytes = document.createElement("span");
-  progress.append(progressLabel, progressBar, progressBytes);
-  progress.classList.add("jwsoft-video-progress");
-  const error = formError();
-  const apply = document.createElement("button");
-  apply.type = "submit";
-  apply.className = "jwsoft-tiptap-dialog-primary";
-  apply.textContent = editorText(locale, "동영상 삽입");
-  const refreshVideoAction = () => {
-    apply.disabled = Boolean(controller) || (mode === "file" && !selectedFile);
-    apply.textContent = controller
-      ? locale === "en"
-        ? "Uploading…"
-        : "업로드 중…"
-      : mode === "file"
-        ? locale === "en"
-          ? "Upload & insert"
-          : "업로드 후 삽입"
-        : editorText(locale, "동영상 삽입");
-  };
-  const tabs = document.createElement("div");
-  tabs.className = "jwsoft-dialog-tabs";
-  tabs.setAttribute("role", "tablist");
-  tabs.setAttribute(
-    "aria-label",
-    locale === "en" ? "Video source" : "동영상 입력 방식",
-  );
-  if (uploadEnabled) {
-    for (const [value, label] of [
-      ["url", locale === "en" ? "Video URL" : "동영상 주소"],
-      ["file", locale === "en" ? "Upload MP4" : "MP4 업로드"],
-    ] as const) {
-      const tab = document.createElement("button");
-      tab.type = "button";
-      tab.role = "tab";
-      tab.textContent = label;
-      tab.setAttribute("aria-selected", String(mode === value));
-      tab.addEventListener("click", () => {
-        if (controller) return;
-        mode = value;
-        urlPanel.hidden = mode !== "url";
-        url.disabled = mode !== "url";
-        filePanel.hidden = mode !== "file";
-        for (const other of tabs.querySelectorAll("button"))
-          other.setAttribute("aria-selected", String(other === tab));
-        error.hidden = true;
-        refreshVideoAction();
-      });
-      tabs.append(tab);
-    }
-    form.append(tabs);
-  }
-  const actions = document.createElement("div");
-  actions.className = "jwsoft-tiptap-dialog-actions";
-  const cancel = document.createElement("button");
-  cancel.type = "button";
-  cancel.textContent = locale === "en" ? "Cancel" : "취소";
-  actions.append(cancel, apply);
-  form.append(urlPanel, filePanel, progress, error, actions);
-  const handle = createDialog({
-    editor,
-    title: editorText(locale, "동영상"),
-    trigger,
-    content: form,
-    locale,
-  });
-  cancel.addEventListener("click", () => handle.close());
-  handle.onClose(() => {
-    controller?.abort();
-    controller = null;
-    apply.disabled = false;
-    file.disabled = false;
-    dropzone.disabled = false;
-    progress.hidden = true;
-    refreshVideoAction();
-  });
-  bindAsyncForm(form, apply, error, locale, async (event) => {
-    event.preventDefault();
-    event.stopPropagation();
-    if (controller) return;
-    error.hidden = true;
-    let value = url.value;
-    const selected = mode === "file" ? selectedFile : undefined;
-    if (mode === "file" && !selected) {
-      error.textContent =
-        locale === "en" ? "Choose an MP4 file." : "MP4 파일을 선택하세요.";
-      error.hidden = false;
-      return;
-    }
-    if (selected && uploadEnabled) {
-      const request = new AbortController();
-      controller = request;
-      refreshVideoAction();
-      apply.disabled = true;
-      file.disabled = true;
-      dropzone.disabled = true;
-      progress.hidden = false;
-      try {
-        const uploaded = await uploadEditorMedia(selected, {
-          maxSizeMb,
-          locale,
-          signal: request.signal,
-          onProgress: (completed, total) => {
-            if (request.signal.aborted) return;
-            const percent = Math.min(
-              100,
-              Math.floor((completed / total) * 100),
-            );
-            progressLabel.textContent = `${locale === "en" ? "Uploading" : "업로드 중"} ${percent}%`;
-            progressBar.value = percent;
-            progressBytes.textContent = `${(completed / 1024 / 1024).toFixed(1)} / ${(total / 1024 / 1024).toFixed(1)} MB`;
-          },
-          onPhase: (phase) => {
-            if (request.signal.aborted) return;
-            progressLabel.textContent = uploadPhaseLabel(phase, locale);
-            if (phase === "starting") {
-              progressBar.value = 0;
-              progressBytes.textContent = "";
-            }
-          },
-        });
-        if (
-          request.signal.aborted ||
-          !handle.element.open ||
-          editor.isDestroyed
-        )
-          return;
-        value = uploaded.url;
-      } catch (uploadError) {
-        if (
-          request.signal.aborted ||
-          !handle.element.open ||
-          editor.isDestroyed
-        )
-          return;
-        error.textContent =
-          uploadError instanceof Error
-            ? uploadError.message
-            : editorText(locale, "동영상 업로드에 실패했습니다.");
-        error.hidden = false;
-        file.disabled = false;
-        apply.disabled = false;
-        file.focus();
-        return;
-      } finally {
-        if (controller === request) {
-          controller = null;
-          apply.disabled = false;
-          file.disabled = false;
-          dropzone.disabled = false;
-          refreshVideoAction();
-        }
-      }
-    }
-    const media = normalizeMediaUrl(value, allowed);
-    if (!media) {
-      error.textContent = editorText(
-        locale,
-        "허용된 YouTube·Vimeo·MP4 URL을 입력하십시오.",
-      );
-      error.hidden = false;
-      url.focus();
-      return;
-    }
-    if (selected) media.title = selected.name;
-    insertMediaEmbed(editor, media);
-    selectFile();
-    form.reset();
-    progress.hidden = true;
-    file.disabled = false;
-    apply.disabled = false;
-    error.hidden = true;
-    handle.close();
-  });
-  return handle;
-}
-
-function createSmartCardDialog(
-  editor: Editor,
-  trigger: HTMLButtonElement,
-  locale: string,
-): DialogHandle {
-  const form = document.createElement("form");
-  form.className = "jwsoft-tiptap-dialog-form";
-  const url = document.createElement("textarea");
-  url.placeholder = "https://example.com/post\n<blockquote …>";
-  const progress = document.createElement("div");
-  progress.className = "jwsoft-tiptap-upload-status";
-  progress.setAttribute("role", "status");
-  progress.hidden = true;
-  const error = formError();
-  const apply = document.createElement("button");
-  apply.type = "submit";
-  apply.className = "jwsoft-tiptap-dialog-primary";
-  apply.textContent = editorText(locale, "링크 카드 삽입");
-  const fallback = document.createElement("button");
-  fallback.type = "button";
-  fallback.className = "jwsoft-tiptap-dialog-secondary";
-  fallback.textContent =
-    locale === "en" ? "Insert original link" : "원본 링크로 삽입";
-  fallback.hidden = true;
-  const hint = document.createElement("p");
-  hint.className = "jwsoft-tiptap-dialog-hint";
-  hint.textContent =
-    locale === "en"
-      ? "Paste a URL or official embed code for YouTube, Vimeo, X, Facebook, Instagram, or TikTok."
-      : "YouTube·Vimeo·X·Facebook·Instagram·TikTok 주소 또는 공식 퍼가기 코드를 붙여넣으세요.";
-  form.append(
-    formField(editorText(locale, "주소 또는 퍼가기 코드"), url),
-    hint,
-    progress,
-    error,
-    fallback,
-    apply,
-  );
-  const handle = createDialog({
-    editor,
-    title: editorText(locale, "링크 카드"),
-    trigger,
-    content: form,
-    locale,
-    compact: true,
-  });
-  let controller: AbortController | null = null;
-  handle.onClose(() => {
-    controller?.abort();
-    controller = null;
-    apply.disabled = false;
-    progress.hidden = true;
-    url.disabled = false;
-    fallback.hidden = true;
-    apply.textContent = editorText(locale, "링크 카드 삽입");
-  });
-  url.addEventListener("input", () => {
-    fallback.hidden = true;
-    error.hidden = true;
-    apply.textContent = editorText(locale, "링크 카드 삽입");
-  });
-  fallback.addEventListener("click", () => {
-    const fallbackUrl = normalizeExternalInput(url.value);
-    if (controller || !fallbackUrl || editor.isDestroyed) return;
-    editor
-      .chain()
-      .focus()
-      .insertContent({
-        type: "text",
-        text: fallbackUrl,
-        marks: [{ type: "link", attrs: { href: fallbackUrl } }],
-      })
-      .run();
-    form.reset();
-    handle.close();
-  });
-  bindAsyncForm(form, apply, error, locale, async (event) => {
-    event.preventDefault();
-    event.stopPropagation();
-    if (controller) return;
-    const request = new AbortController();
-    controller = request;
-    error.hidden = true;
-    fallback.hidden = true;
-    url.disabled = true;
-    progress.hidden = false;
-    progress.textContent = editorText(
-      locale,
-      "링크 미리보기를 가져오는 중입니다…",
-    );
-    apply.disabled = true;
-    try {
-      const preview = await fetchLinkPreview(
-        url.value,
-        fetch,
-        locale,
-        request.signal,
-      );
-      if (request.signal.aborted || !handle.element.open || editor.isDestroyed)
-        return;
-      insertSmartCard(editor, preview);
-      form.reset();
-      progress.hidden = true;
-      handle.close();
-    } catch (previewError) {
-      if (request.signal.aborted || !handle.element.open || editor.isDestroyed)
-        return;
-      error.textContent =
-        previewError instanceof Error
-          ? previewError.message
-          : editorText(locale, "링크 미리보기를 가져오지 못했습니다.");
-      error.hidden = false;
-      progress.hidden = true;
-      fallback.hidden = !normalizeExternalInput(url.value);
-      apply.textContent =
-        locale === "en" ? "Retry preview" : "미리보기 다시 시도";
-      url.disabled = false;
-      url.focus();
-    } finally {
-      if (controller === request) {
-        controller = null;
-        apply.disabled = false;
-        url.disabled = false;
-      }
-    }
-  });
-
-  return handle;
-}
-
-function installRovingKeyboard(toolbar: HTMLElement): void {
-  const controls = () =>
-    [
-      ...toolbar.querySelectorAll<HTMLElement>(
-        "button:not(:disabled), select:not(:disabled)",
-      ),
-    ].filter(
-      (element) =>
-        !element.closest("[hidden]") &&
-        getComputedStyle(element).display !== "none",
-    );
-  const refresh = () => {
-    const enabled = controls();
-    const active =
-      enabled.find((item) => item === document.activeElement) ??
-      enabled.find((item) => item.tabIndex === 0) ??
-      enabled[0];
-    for (const item of toolbar.querySelectorAll<HTMLElement>("button, select"))
-      item.tabIndex = item === active ? 0 : -1;
-  };
-  toolbar.addEventListener("jwsoft-controls-updated", refresh);
-  toolbar.addEventListener("focusin", refresh);
-  toolbar.addEventListener("keydown", (event) => {
-    if (
-      !(event.target instanceof HTMLButtonElement) ||
-      !["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)
-    )
-      return;
-    const enabled = controls(),
-      current = enabled.indexOf(event.target);
-    if (current < 0 || !enabled.length) return;
-    event.preventDefault();
-    const next =
-      event.key === "Home"
-        ? 0
-        : event.key === "End"
-          ? enabled.length - 1
-          : (current + (event.key === "ArrowRight" ? 1 : -1) + enabled.length) %
-            enabled.length;
-    enabled[next].focus();
-    refresh();
-  });
-}
-
-function installAdditionalTools(
-  editor: Editor,
-  region: HTMLElement,
-  toolbar: HTMLElement,
-  panel: HTMLElement,
-  locale: string,
-  imageEditorControl: HTMLButtonElement | null,
-) {
-  const formatting = installWritingTools(
-    editor,
-    region,
-    toolbar,
-    panel,
-    locale,
-    imageEditorControl,
-  );
-  installPlainTextDialog(editor, region, panel, locale);
-  return formatting;
-}
-
-function installImageControls(
-  options: ToolbarOptions,
-  group: HTMLElement,
-  controls: UpdatableControl[],
-  dialogs: DialogHandle[],
-  locale: string,
-): HTMLButtonElement | null {
-  const image = createButton({
-    label: editorText(locale, "이미지"),
-    run: () => undefined,
-  });
-  group.appendChild(image);
-  controls.push(image);
-  dialogs.push(
-    createImageDialog(
-      options.editor,
-      image,
-      options.imageUpload,
-      options.imageMaxSizeMb,
-      locale,
-    ),
-  );
-  const features = installEditorFeatures({
-    editor: options.editor,
-    flags: { imageEditor: options.imageEditor },
-    maxSizeMb: options.imageMaxSizeMb,
-    locale,
-  });
-  let imageEditorControl: HTMLButtonElement | null = null;
-  for (const feature of features) {
-    group.appendChild(feature.control);
-    controls.push(feature.control);
-    dialogs.push(feature.dialog);
-    if (feature.id === "image-editor") imageEditorControl = feature.control;
-  }
-  return imageEditorControl;
-}
-
+  canChangeIndentation,
+  changeIndentation,
+  createBlockSelect,
+  createButton,
+  createGroup,
+  createTokenSelect,
+  type UpdatableControl,
+} from "@/editor/toolbarControls";
+import {
+  installAdditionalTools,
+  installImageControls,
+  installRovingKeyboard,
+} from "@/editor/toolbarGroups";
+import { type ToolbarOptions } from "@/editor/toolbarTypes";
+export {
+  normalizeToolbarProfile,
+  TOOLBAR_PROFILES,
+  type ToolbarProfile,
+} from "@/editor/toolbarTypes";
 export function createEditorToolbar(options: ToolbarOptions): HTMLElement {
-  const { editor, profile } = options;
-  const locale = options.locale ?? "ko";
-  const t = (value: string) => editorText(locale, value);
-  const region = document.createElement("div");
-  region.className = "jwsoft-tiptap-toolbar-region";
-  const toolbar = document.createElement("div");
-  toolbar.className = "jwsoft-tiptap-toolbar";
-  toolbar.setAttribute("role", "toolbar");
-  toolbar.setAttribute("aria-label", `${profile} ${t("편집 도구")}`);
-  region.appendChild(toolbar);
-  const controls: UpdatableControl[] = [];
-  const dialogs: DialogHandle[] = [];
+  return new EditorToolbar(options).region;
+}
 
-  const add = (group: HTMLElement, control: UpdatableControl) => {
+class EditorToolbar {
+  readonly region = document.createElement("div");
+  private readonly toolbar = document.createElement("div");
+  private readonly editor: ToolbarOptions["editor"];
+  private readonly profile: ToolbarOptions["profile"];
+  private readonly locale: string;
+  private readonly controls: UpdatableControl[] = [];
+  private readonly dialogs: DialogHandle[] = [];
+  private readonly menus: ReturnType<typeof createPopover>[] = [];
+  private inline!: HTMLElement;
+  private insert!: HTMLElement;
+  private history!: HTMLElement;
+  private imageEditorControl: HTMLButtonElement | null = null;
+  private stopResponsive: () => void = () => {};
+  private t = (value: string) => editorText(this.locale, value);
+  constructor(private readonly options: ToolbarOptions) {
+    this.editor = options.editor;
+    this.profile = options.profile;
+    this.locale = options.locale ?? "ko";
+    this.region.className = "jwsoft-tiptap-toolbar-region";
+    this.toolbar.className = "jwsoft-tiptap-toolbar";
+    this.toolbar.setAttribute("role", "toolbar");
+    this.toolbar.setAttribute(
+      "aria-label",
+      `${this.profile} ${this.t("편집 도구")}`,
+    );
+    this.region.appendChild(this.toolbar);
+    this.installTextTools();
+    if (this.profile !== "minimal") {
+      this.installLists();
+      this.installParagraph();
+    }
+    this.installInsert();
+    this.installHistory();
+    this.installResponsive();
+    this.installDialogEvents();
+    this.installLifecycle();
+  }
+  private add = (group: HTMLElement, control: UpdatableControl) => {
     group.appendChild(control);
-    controls.push(control);
+    this.controls.push(control);
   };
-  const addGroup = (label: string) => {
+  private addGroup = (label: string) => {
     const group = createGroup(label);
-    toolbar.appendChild(group);
+    this.toolbar.appendChild(group);
     return group;
   };
-
-  const block = addGroup(t("문단"));
-  add(block, createBlockSelect(editor, locale));
-
-  const inline = addGroup(t("글자 서식"));
-  add(
-    inline,
-    createButton({
-      label: t("굵게"),
-      title: t("굵게 (Ctrl/Command+B)"),
-      run: () => void editor.chain().focus().toggleBold().run(),
-      active: () => editor.isActive("bold"),
-    }),
-  );
-  add(
-    inline,
-    createButton({
-      label: t("기울임"),
-      title: t("기울임 (Ctrl/Command+I)"),
-      run: () => void editor.chain().focus().toggleItalic().run(),
-      active: () => editor.isActive("italic"),
-    }),
-  );
-  add(
-    inline,
-    createButton({
-      label: t("밑줄"),
-      title: t("밑줄 (Ctrl/Command+U)"),
-      run: () => void editor.chain().focus().toggleUnderline().run(),
-      active: () => editor.isActive("underline"),
-    }),
-  );
-  const menus: ReturnType<typeof createPopover>[] = [];
-  const menu = (label: string, icon: Parameters<typeof createPopover>[1]) => {
+  private menu = (label: string, icon: Parameters<typeof createPopover>[1]) => {
     const handle = createPopover(label, icon, {
-      editor,
-      locale,
+      editor: this.editor,
+      locale: this.locale,
       sheet: icon !== "more",
     });
-    menus.push(handle);
-    toolbar.append(handle.trigger);
-    region.append(handle.panel);
+    this.menus.push(handle);
+    this.toolbar.append(handle.trigger);
+    this.region.append(handle.panel);
     return handle;
   };
-  if (profile !== "minimal") {
-    const lists = menu(locale === "en" ? "Lists" : "목록", "list");
-    add(
+  private update = () => {
+    for (const control of this.controls)
+      control.__jwsoftUpdate?.(this.editor.isEditable);
+    for (const handle of this.menus)
+      handle.trigger.disabled = !this.editor.isEditable;
+    this.toolbar.dispatchEvent(new Event("jwsoft-controls-updated"));
+  };
+  private installTextTools() {
+    const block = this.addGroup(this.t("문단"));
+    this.add(block, createBlockSelect(this.editor, this.locale));
+
+    this.inline = this.addGroup(this.t("글자 서식"));
+    this.add(
+      this.inline,
+      createButton({
+        label: this.t("굵게"),
+        title: this.t("굵게 (Ctrl/Command+B)"),
+        run: () => void this.editor.chain().focus().toggleBold().run(),
+        active: () => this.editor.isActive("bold"),
+      }),
+    );
+    this.add(
+      this.inline,
+      createButton({
+        label: this.t("기울임"),
+        title: this.t("기울임 (Ctrl/Command+I)"),
+        run: () => void this.editor.chain().focus().toggleItalic().run(),
+        active: () => this.editor.isActive("italic"),
+      }),
+    );
+    this.add(
+      this.inline,
+      createButton({
+        label: this.t("밑줄"),
+        title: this.t("밑줄 (Ctrl/Command+U)"),
+        run: () => void this.editor.chain().focus().toggleUnderline().run(),
+        active: () => this.editor.isActive("underline"),
+      }),
+    );
+  }
+  private installLists() {
+    const lists = this.menu(this.locale === "en" ? "Lists" : "목록", "list");
+    this.add(
       lists.panel,
       labelMenuAction(
         createButton({
-          label: t("목록"),
-          title: t("글머리 목록"),
-          run: () => void editor.chain().focus().toggleBulletList().run(),
-          active: () => editor.isActive("bulletList"),
+          label: this.t("목록"),
+          title: this.t("글머리 목록"),
+          run: () => void this.editor.chain().focus().toggleBulletList().run(),
+          active: () => this.editor.isActive("bulletList"),
         }),
       ),
     );
-    add(
+    this.add(
       lists.panel,
       labelMenuAction(
         createButton({
-          label: t("번호"),
-          title: t("번호 목록"),
-          run: () => void editor.chain().focus().toggleOrderedList().run(),
-          active: () => editor.isActive("orderedList"),
+          label: this.t("번호"),
+          title: this.t("번호 목록"),
+          run: () => void this.editor.chain().focus().toggleOrderedList().run(),
+          active: () => this.editor.isActive("orderedList"),
         }),
       ),
     );
-    add(
+    this.add(
       lists.panel,
       labelMenuAction(
         createButton({
-          label: locale === "en" ? "Checklist" : "체크리스트",
+          label: this.locale === "en" ? "Checklist" : "체크리스트",
           run: () =>
-            void editor
+            void this.editor
               .chain()
               .focus()
               .toggleList("taskList", "taskItem")
               .run(),
-          active: () => editor.isActive("taskList"),
+          active: () => this.editor.isActive("taskList"),
         }),
       ),
     );
-    const paragraph = menu(t("문단 모양"), "paragraph");
+  }
+  private installParagraph() {
+    const paragraph = this.menu(this.t("문단 모양"), "paragraph");
     const layout = paragraph.panel;
     for (const [category, label] of [
       ["alignment", "정렬"],
       ["spacing", "줄 간격"],
       ["textSize", "문단 크기"],
     ] as const) {
-      const select = createTokenSelect(editor, category, label, locale);
-      controls.push(select);
-      layout.append(menuField(t(label), select));
+      const select = createTokenSelect(
+        this.editor,
+        category,
+        label,
+        this.locale,
+      );
+      this.controls.push(select);
+      layout.append(menuField(this.t(label), select));
     }
-    add(
+    this.add(
       layout,
       labelMenuAction(
         createButton({
-          label: t("내어쓰기"),
-          run: () => void changeIndentation(editor, -1),
-          enabled: () => canChangeIndentation(editor, -1),
+          label: this.t("내어쓰기"),
+          run: () => void changeIndentation(this.editor, -1),
+          enabled: () => canChangeIndentation(this.editor, -1),
         }),
       ),
     );
-    add(
+    this.add(
       layout,
       labelMenuAction(
         createButton({
-          label: t("들여쓰기"),
-          run: () => void changeIndentation(editor, 1),
-          enabled: () => canChangeIndentation(editor, 1),
+          label: this.t("들여쓰기"),
+          run: () => void changeIndentation(this.editor, 1),
+          enabled: () => canChangeIndentation(this.editor, 1),
         }),
       ),
     );
-    add(
+    this.add(
       layout,
       labelMenuAction(
         createButton({
-          label: t("인용"),
-          run: () => void editor.chain().focus().toggleBlockquote().run(),
-          active: () => editor.isActive("blockquote"),
+          label: this.t("인용"),
+          run: () => void this.editor.chain().focus().toggleBlockquote().run(),
+          active: () => this.editor.isActive("blockquote"),
         }),
       ),
     );
   }
+  private installInsert() {
+    this.insert = this.addGroup(this.t("삽입"));
+    const link = createButton({
+      label: this.t("링크"),
+      run: () => undefined,
+      active: () => this.editor.isActive("link"),
+    });
+    this.add(this.insert, link);
+    this.dialogs.push(createLinkDialog(this.editor, link, this.locale));
 
-  const insert = addGroup(t("삽입"));
-  const link = createButton({
-    label: t("링크"),
-    run: () => undefined,
-    active: () => editor.isActive("link"),
-  });
-  add(insert, link);
-  dialogs.push(createLinkDialog(editor, link, locale));
+    this.imageEditorControl = installImageControls(
+      this.options,
+      this.insert,
+      this.controls,
+      this.dialogs,
+      this.locale,
+    );
 
-  const imageEditorControl = installImageControls(
-    options,
-    insert,
-    controls,
-    dialogs,
-    locale,
-  );
-
-  if (profile !== "minimal") {
-    const table = createButton({ label: t("표"), run: () => undefined });
-    add(insert, table);
-    const media = options.mediaEmbed
-      ? createButton({ label: t("동영상"), run: () => undefined })
-      : null;
-    if (media) add(insert, media);
-    dialogs.push(createTableDialog(editor, table, locale));
-    if (media) {
-      dialogs.push(
-        createMediaDialog(
-          editor,
-          media,
-          options.mediaOptions,
-          options.videoUpload,
-          options.videoMaxSizeMb,
-          locale,
-        ),
+    if (this.profile !== "minimal") {
+      const table = createButton({ label: this.t("표"), run: () => undefined });
+      this.add(this.insert, table);
+      const media = this.options.mediaEmbed
+        ? createButton({ label: this.t("동영상"), run: () => undefined })
+        : null;
+      if (media) this.add(this.insert, media);
+      this.dialogs.push(createTableDialog(this.editor, table, this.locale));
+      if (media) {
+        this.dialogs.push(
+          createMediaDialog(
+            this.editor,
+            media,
+            this.options.mediaOptions,
+            this.options.videoUpload,
+            this.options.videoMaxSizeMb,
+            this.locale,
+          ),
+        );
+      }
+      if (this.options.smartCards) {
+        const smartCard = createButton({
+          label: this.t("링크 카드"),
+          run: () => undefined,
+        });
+        this.add(this.insert, smartCard);
+        this.dialogs.push(
+          createSmartCardDialog(this.editor, smartCard, this.locale),
+        );
+      }
+      this.add(
+        this.insert,
+        createButton({
+          label: this.t("구분선"),
+          run: () => void this.editor.chain().focus().setHorizontalRule().run(),
+        }),
       );
     }
-    if (options.smartCards) {
-      const smartCard = createButton({
-        label: t("링크 카드"),
-        run: () => undefined,
-      });
-      add(insert, smartCard);
-      dialogs.push(createSmartCardDialog(editor, smartCard, locale));
-    }
-    add(
-      insert,
+  }
+  private installHistory() {
+    this.history = this.addGroup(this.t("기록"));
+    this.add(
+      this.history,
       createButton({
-        label: t("구분선"),
-        run: () => void editor.chain().focus().setHorizontalRule().run(),
+        label: this.t("실행취소"),
+        title: this.t("실행취소 (Ctrl/Command+Z)"),
+        run: () => void this.editor.chain().focus().undo().run(),
+        enabled: () => this.editor.can().undo(),
+      }),
+    );
+
+    this.toolbar.prepend(this.history);
+    if (this.profile !== "minimal") {
+      const more = this.menu(
+        this.locale === "en" ? "More tools" : "도구 더보기",
+        "more",
+      );
+      const formatting = installAdditionalTools(
+        this.editor,
+        this.region,
+        this.toolbar,
+        more.panel,
+        this.locale,
+        this.imageEditorControl,
+      );
+      this.inline.after(formatting.trigger);
+    }
+  }
+  private installResponsive() {
+    const insertMenu = this.menu(
+      this.locale === "en" ? "Insert tools" : "삽입 도구",
+      "insert",
+    );
+    this.stopResponsive = installResponsiveInsert(
+      this.toolbar,
+      this.insert,
+      insertMenu,
+    );
+    this.add(
+      this.history,
+      createButton({
+        label: this.t("다시실행"),
+        title: this.t("다시실행 (Ctrl/Command+Shift+Z)"),
+        run: () => void this.editor.chain().focus().redo().run(),
+        enabled: () => this.editor.can().redo(),
       }),
     );
   }
-
-  const history = addGroup(t("기록"));
-  add(
-    history,
-    createButton({
-      label: t("실행취소"),
-      title: t("실행취소 (Ctrl/Command+Z)"),
-      run: () => void editor.chain().focus().undo().run(),
-      enabled: () => editor.can().undo(),
-    }),
-  );
-
-  toolbar.prepend(history);
-  if (profile !== "minimal") {
-    const more = menu(locale === "en" ? "More tools" : "도구 더보기", "more");
-    const formatting = installAdditionalTools(
-      editor,
-      region,
-      toolbar,
-      more.panel,
-      locale,
-      imageEditorControl,
-    );
-    inline.after(formatting.trigger);
+  private installDialogEvents() {
+    for (const dialog of this.dialogs) this.region.appendChild(dialog.element);
+    for (const dialog of this.dialogs) {
+      dialog.trigger.addEventListener("click", () => {
+        for (const candidate of this.dialogs) {
+          if (candidate !== dialog) candidate.close(false);
+        }
+      });
+    }
   }
-  const insertMenu = menu(
-    locale === "en" ? "Insert tools" : "삽입 도구",
-    "insert",
-  );
-  const stopResponsive = installResponsiveInsert(toolbar, insert, insertMenu);
-  add(
-    history,
-    createButton({
-      label: t("다시실행"),
-      title: t("다시실행 (Ctrl/Command+Shift+Z)"),
-      run: () => void editor.chain().focus().redo().run(),
-      enabled: () => editor.can().redo(),
-    }),
-  );
-
-  for (const dialog of dialogs) region.appendChild(dialog.element);
-  for (const dialog of dialogs) {
-    dialog.trigger.addEventListener("click", () => {
-      for (const candidate of dialogs) {
-        if (candidate !== dialog) candidate.close(false);
-      }
+  private installLifecycle() {
+    this.editor.on("transaction", this.update);
+    this.editor.on("selectionUpdate", this.update);
+    this.editor.on("update", this.update);
+    this.editor.on("destroy", () => {
+      this.editor.off("transaction", this.update);
+      this.editor.off("selectionUpdate", this.update);
+      this.editor.off("update", this.update);
     });
+    installRovingKeyboard(this.toolbar);
+    this.editor.on("destroy", () => {
+      this.stopResponsive();
+      for (const handle of this.menus) handle.destroy();
+    });
+    this.update();
   }
-
-  const update = () => {
-    for (const control of controls) control.__jwsoftUpdate?.(editor.isEditable);
-    for (const handle of menus) handle.trigger.disabled = !editor.isEditable;
-    toolbar.dispatchEvent(new Event("jwsoft-controls-updated"));
-  };
-  editor.on("transaction", update);
-  editor.on("selectionUpdate", update);
-  editor.on("update", update);
-  editor.on("destroy", () => {
-    editor.off("transaction", update);
-    editor.off("selectionUpdate", update);
-    editor.off("update", update);
-  });
-  installRovingKeyboard(toolbar);
-  editor.on("destroy", () => {
-    stopResponsive();
-    for (const handle of menus) handle.destroy();
-  });
-  update();
-  return region;
 }

@@ -32,7 +32,8 @@ class SmokeTests(unittest.TestCase):
                     "harness.jw_harness.deploy_entry.archive_manifest", return_value=("1.0.0", {})
                 ),
                 patch(
-                    "harness.jw_harness.deploy_entry.run", side_effect=ValueError("gate reached")
+                    "harness.jw_harness.deploy_entry.require_deployment",
+                    side_effect=ValueError("gate reached"),
                 ) as command,
             ):
                 with self.assertRaisesRegex(ValueError, "HTTP"):

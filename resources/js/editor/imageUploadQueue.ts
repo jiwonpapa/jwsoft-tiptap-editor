@@ -24,11 +24,13 @@ interface QueueItem {
   retry: HTMLButtonElement;
 }
 
-export function createImageUploadQueue(options: {
+interface QueueOptions {
   maxSizeMb: number;
   locale: string;
   onChange: () => void;
-}) {
+}
+
+function createWorkspace(options: QueueOptions) {
   const en = options.locale === "en";
   const element = document.createElement("div");
   element.className = "jwsoft-upload-workspace";
@@ -60,12 +62,46 @@ export function createImageUploadQueue(options: {
   error.hidden = true;
   picker.append(fallback, input);
   element.append(picker, list, error);
-  const items: QueueItem[] = [];
-  let disposed = false;
-  let uploading = false;
-  let unmount: (() => void) | null = null;
 
-  const update = (item: QueueItem, percent = 0) => {
+  return { element, picker, fallback, input, list, error };
+}
+
+export function createImageUploadQueue(options: QueueOptions) {
+  return new ImageUploadQueue(options);
+}
+
+class ImageUploadQueue {
+  private readonly en: boolean;
+  private readonly ui: ReturnType<typeof createWorkspace>;
+  private readonly items: QueueItem[] = [];
+  private disposed = false;
+  private uploading = false;
+  private unmount: (() => void) | null = null;
+  constructor(private readonly options: QueueOptions) {
+    this.en = options.locale === "en";
+    this.ui = createWorkspace(options);
+    this.ui.fallback.addEventListener("click", () => this.ui.input.click());
+    this.ui.input.addEventListener("change", () => {
+      this.addFiles([...(this.ui.input.files ?? [])]);
+      this.ui.input.value = "";
+    });
+    this.ui.fallback.addEventListener("dragover", (event) => {
+      event.preventDefault();
+      this.ui.fallback.dataset.dragging = "true";
+    });
+    this.ui.fallback.addEventListener("dragleave", () => {
+      delete this.ui.fallback.dataset.dragging;
+    });
+    this.ui.fallback.addEventListener("drop", (event) => {
+      event.preventDefault();
+      delete this.ui.fallback.dataset.dragging;
+      this.addFiles([...(event.dataTransfer?.files ?? [])]);
+    });
+  }
+  get element() {
+    return this.ui.element;
+  }
+  private update = (item: QueueItem, percent = 0) => {
     item.row.dataset.state = item.state;
     item.progress.value = percent;
     item.progress.hidden = item.state !== "uploading";
@@ -73,221 +109,213 @@ export function createImageUploadQueue(options: {
     if (item.state !== "error")
       item.status.textContent =
         item.state === "done"
-          ? en
+          ? this.en
             ? "Ready to insert"
             : "삽입 준비 완료"
           : item.state === "uploading"
             ? percent === 100
-              ? en
+              ? this.en
                 ? "Processing image…"
                 : "이미지 처리 중…"
-              : `${en ? "Uploading" : "업로드 중"} ${percent}%`
-            : en
+              : `${this.en ? "Uploading" : "업로드 중"} ${percent}%`
+            : this.en
               ? "Ready to upload"
               : "업로드 대기";
-    options.onChange();
+    this.options.onChange();
   };
-  const upload = async (item: QueueItem) => {
+  private upload = async (item: QueueItem) => {
     item.controller = new AbortController();
     item.state = "uploading";
-    update(item);
+    this.update(item);
     try {
       const result = await uploadEditorImage(
         item.file,
-        options.maxSizeMb,
+        this.options.maxSizeMb,
         fetch,
-        options.locale,
+        this.options.locale,
         {
           signal: item.controller.signal,
           onProgress: (percent) => {
-            if (!disposed && items.includes(item)) update(item, percent);
+            if (!this.disposed && this.items.includes(item))
+              this.update(item, percent);
           },
         },
       );
-      if (disposed || !items.includes(item)) return;
+      if (this.disposed || !this.items.includes(item)) return;
       if (item.controller.signal.aborted) {
         item.state = "pending";
-        update(item);
+        this.update(item);
         return;
       }
       item.result = result;
       item.state = "done";
-      update(item, 100);
+      this.update(item, 100);
     } catch (cause) {
-      if (disposed || !items.includes(item)) return;
+      if (this.disposed || !this.items.includes(item)) return;
       item.state = item.controller.signal.aborted ? "pending" : "error";
       item.status.textContent =
         cause instanceof Error
           ? cause.message
-          : en
+          : this.en
             ? "Upload failed"
             : "업로드 실패";
-      update(item);
+      this.update(item);
     }
   };
-  const addFiles = (files: File[]) => {
-    error.hidden = true;
+  private addFiles = (files: File[]) => {
+    this.ui.error.hidden = true;
     for (const file of files) {
-      if (items.some((item) => item.file === file)) continue;
-      if (items.length >= 10) {
-        error.textContent = en
+      if (this.items.some((item) => item.file === file)) continue;
+      if (this.items.length >= 10) {
+        this.ui.error.textContent = this.en
           ? "Choose up to 10 images at a time."
           : "한 번에 최대 10장까지 선택할 수 있습니다.";
-        error.hidden = false;
+        this.ui.error.hidden = false;
         break;
       }
       try {
-        validateEditorImageFile(file, options.maxSizeMb, options.locale);
+        validateEditorImageFile(
+          file,
+          this.options.maxSizeMb,
+          this.options.locale,
+        );
       } catch (cause) {
-        error.textContent =
+        this.ui.error.textContent =
           cause instanceof Error ? cause.message : "Upload failed";
-        error.hidden = false;
+        this.ui.error.hidden = false;
         continue;
       }
-      const row = document.createElement("div");
-      row.className = "jwsoft-upload-item";
-      const preview = URL.createObjectURL(file);
-      const img = document.createElement("img");
-      img.src = preview;
-      img.alt = file.name;
-      img.addEventListener(
-        "error",
-        () => img.replaceWith(editorIcon("image")),
-        { once: true },
-      );
-      const body = document.createElement("div");
-      const name = document.createElement("strong");
-      name.textContent = file.name;
-      const status = document.createElement("span");
-      const progress = document.createElement("progress");
-      progress.max = 100;
-      progress.setAttribute(
-        "aria-label",
-        `${file.name} ${en ? "upload progress" : "업로드 진행률"}`,
-      );
-      body.append(name, status, progress);
-      const retry = document.createElement("button");
-      retry.type = "button";
-      retry.setAttribute(
-        "aria-label",
-        `${en ? "Retry" : "재시도"}: ${file.name}`,
-      );
-      retry.append(editorIcon("retry"));
-      const remove = document.createElement("button");
-      remove.type = "button";
-      remove.setAttribute(
-        "aria-label",
-        `${en ? "Remove" : "선택 해제"}: ${file.name}`,
-      );
-      remove.append(editorIcon("close"));
-      const item: QueueItem = {
+      const { item, row, img, body, retry, remove } = createQueueItem(
         file,
-        preview,
-        row,
-        status,
-        progress,
-        retry,
-        state: "pending",
-      };
+        this.en,
+      );
       remove.addEventListener("click", () => {
         item.controller?.abort();
         URL.revokeObjectURL(item.preview);
-        items.splice(items.indexOf(item), 1);
+        this.items.splice(this.items.indexOf(item), 1);
         row.remove();
-        options.onChange();
+        this.options.onChange();
       });
       retry.addEventListener("click", () => {
-        if (!uploading)
-          upload(item).catch(() => showUploadFailure(error, options.locale));
+        if (!this.uploading)
+          this.upload(item).catch(() =>
+            showUploadFailure(this.ui.error, this.options.locale),
+          );
       });
       row.append(img, body, retry, remove);
-      list.append(row);
-      items.push(item);
-      update(item);
+      this.ui.list.append(row);
+      this.items.push(item);
+      this.update(item);
     }
-    options.onChange();
+    this.options.onChange();
   };
-  fallback.addEventListener("click", () => input.click());
-  input.addEventListener("change", () => {
-    addFiles([...(input.files ?? [])]);
-    input.value = "";
-  });
-  fallback.addEventListener("dragover", (event) => {
-    event.preventDefault();
-    fallback.dataset.dragging = "true";
-  });
-  fallback.addEventListener("dragleave", () => {
-    delete fallback.dataset.dragging;
-  });
-  fallback.addEventListener("drop", (event) => {
-    event.preventDefault();
-    delete fallback.dataset.dragging;
-    addFiles([...(event.dataTransfer?.files ?? [])]);
-  });
-  const clear = () => {
-    for (const item of items) {
+  clear = () => {
+    for (const item of this.items) {
       item.controller?.abort();
       URL.revokeObjectURL(item.preview);
     }
-    items.length = 0;
-    list.replaceChildren();
-    error.hidden = true;
-    options.onChange();
+    this.items.length = 0;
+    this.ui.list.replaceChildren();
+    this.ui.error.hidden = true;
+    this.options.onChange();
   };
-  return {
-    element,
-    mountNative: () => {
-      if (unmount) return;
-      const host = document.createElement("div");
-      picker.append(host);
-      try {
-        unmount = mountG7FilePicker(host, {
-          maxSizeMb: options.maxSizeMb,
-          onFiles: addFiles,
-          onReady: (ready) => {
-            fallback.hidden = ready;
-          },
-          onError: (message) => {
-            error.textContent = message;
-            error.hidden = false;
-          },
-        });
-      } catch {
-        host.remove();
-      }
-      if (!unmount) host.remove();
-    },
-    get count() {
-      return items.length;
-    },
-    get busy() {
-      return items.some((item) => item.state === "uploading");
-    },
-    get ready() {
-      return items.length > 0 && items.every((item) => item.state === "done");
-    },
-    uploadAll: async () => {
-      uploading = true;
-      try {
-        for (const item of [...items]) {
-          if (disposed || !element.closest("dialog")?.open) return null;
-          if (items.includes(item) && !item.result) await upload(item);
-        }
-        return items.length && items.every((item) => item.result)
-          ? items.map((item) => item.result!)
-          : null;
-      } finally {
-        uploading = false;
-      }
-    },
-    cancel: () => {
-      for (const item of items) item.controller?.abort();
-    },
-    clear,
-    destroy: () => {
-      disposed = true;
-      clear();
-      unmount?.();
-    },
+  mountNative = () => {
+    if (this.unmount) return;
+    const host = document.createElement("div");
+    this.ui.picker.append(host);
+    try {
+      this.unmount = mountG7FilePicker(host, {
+        maxSizeMb: this.options.maxSizeMb,
+        onFiles: this.addFiles,
+        onReady: (ready) => {
+          this.ui.fallback.hidden = ready;
+        },
+        onError: (message) => {
+          this.ui.error.textContent = message;
+          this.ui.error.hidden = false;
+        },
+      });
+    } catch {
+      host.remove();
+    }
+    if (!this.unmount) host.remove();
   };
+  get count() {
+    return this.items.length;
+  }
+  get busy() {
+    return this.items.some((item) => item.state === "uploading");
+  }
+  get ready() {
+    return (
+      this.items.length > 0 && this.items.every((item) => item.state === "done")
+    );
+  }
+  uploadAll = async () => {
+    this.uploading = true;
+    try {
+      for (const item of [...this.items]) {
+        if (this.disposed || !this.ui.element.closest("dialog")?.open)
+          return null;
+        if (this.items.includes(item) && !item.result) await this.upload(item);
+      }
+      return this.items.length && this.items.every((item) => item.result)
+        ? this.items.map((item) => item.result!)
+        : null;
+    } finally {
+      this.uploading = false;
+    }
+  };
+  cancel = () => {
+    for (const item of this.items) item.controller?.abort();
+  };
+  destroy = () => {
+    this.disposed = true;
+    this.clear();
+    this.unmount?.();
+  };
+}
+
+function createQueueItem(file: File, en: boolean) {
+  const row = document.createElement("div");
+  row.className = "jwsoft-upload-item";
+  const preview = URL.createObjectURL(file);
+  const img = document.createElement("img");
+  img.src = preview;
+  img.alt = file.name;
+  img.addEventListener("error", () => img.replaceWith(editorIcon("image")), {
+    once: true,
+  });
+  const body = document.createElement("div");
+  const name = document.createElement("strong");
+  name.textContent = file.name;
+  const status = document.createElement("span");
+  const progress = document.createElement("progress");
+  progress.max = 100;
+  progress.setAttribute(
+    "aria-label",
+    `${file.name} ${en ? "upload progress" : "업로드 진행률"}`,
+  );
+  body.append(name, status, progress);
+  const retry = document.createElement("button");
+  retry.type = "button";
+  retry.setAttribute("aria-label", `${en ? "Retry" : "재시도"}: ${file.name}`);
+  retry.append(editorIcon("retry"));
+  const remove = document.createElement("button");
+  remove.type = "button";
+  remove.setAttribute(
+    "aria-label",
+    `${en ? "Remove" : "선택 해제"}: ${file.name}`,
+  );
+  remove.append(editorIcon("close"));
+  const item: QueueItem = {
+    file,
+    preview,
+    row,
+    status,
+    progress,
+    retry,
+    state: "pending",
+  };
+  return { item, row, img, body, retry, remove };
 }

@@ -4,10 +4,16 @@ import { editorIcon, type EditorIcon } from "@/editor/icons";
 
 let sequence = 0;
 
-export function createPopover(
+interface PopoverOptions {
+  editor?: Editor;
+  locale?: string;
+  sheet?: boolean;
+}
+
+function popoverElements(
   label: string,
-  icon: EditorIcon = "more",
-  options: { editor?: Editor; locale?: string; sheet?: boolean } = {},
+  icon: EditorIcon,
+  options: PopoverOptions,
 ) {
   const trigger = document.createElement("button");
   trigger.type = "button";
@@ -40,223 +46,261 @@ export function createPopover(
   header.append(heading, dismiss);
   panel.append(header);
 
-  let bookmark: SelectionBookmark | null = null;
-  let opened = false;
-  let sheet = false;
-  let lockedOverflow: string | null = null;
-  const editor = options.editor;
-  const isOpen = () =>
-    panel.open ||
-    (typeof panel.showPopover === "function" && panel.matches(":popover-open"));
-  const restoreSelection = () => {
-    if (!bookmark || !editor || editor.isDestroyed) return;
+  return { trigger, panel, header, heading, dismiss };
+}
+
+export function createPopover(
+  label: string,
+  icon: EditorIcon = "more",
+  options: PopoverOptions = {},
+) {
+  return new EditorPopover(label, icon, options);
+}
+
+class EditorPopover {
+  private readonly ui: ReturnType<typeof popoverElements>;
+  private bookmark: SelectionBookmark | null = null;
+  private opened = false;
+  private sheet = false;
+  private lockedOverflow: string | null = null;
+  private readonly editor: Editor | undefined;
+  constructor(
+    label: string,
+    icon: EditorIcon,
+    private readonly options: PopoverOptions,
+  ) {
+    this.ui = popoverElements(label, icon, options);
+    this.editor = options.editor;
+    this.installTriggers();
+    this.installSelectionEvents();
+    this.installPanelNavigation();
+    this.editor?.on("transaction", this.mapBookmark);
+    document.addEventListener("jwsoft-menu-opening", this.anotherMenu);
+    document.addEventListener("keydown", this.escape, true);
+    window.addEventListener("resize", this.position);
+    window.addEventListener("scroll", this.position, true);
+    window.visualViewport?.addEventListener("resize", this.position);
+    window.visualViewport?.addEventListener("scroll", this.position);
+  }
+  get trigger() {
+    return this.ui.trigger;
+  }
+  get panel() {
+    return this.ui.panel;
+  }
+  private isOpen = () =>
+    this.ui.panel.open ||
+    (typeof this.ui.panel.showPopover === "function" &&
+      this.ui.panel.matches(":popover-open"));
+  private restoreSelection = () => {
+    if (!this.bookmark || !this.editor || this.editor.isDestroyed) return;
     try {
-      const selection = bookmark.resolve(editor.state.doc);
-      if (!selection.eq(editor.state.selection))
-        editor.view.dispatch(editor.state.tr.setSelection(selection));
+      const selection = this.bookmark.resolve(this.editor.state.doc);
+      if (!selection.eq(this.editor.state.selection))
+        this.editor.view.dispatch(this.editor.state.tr.setSelection(selection));
     } catch {
       /* A transaction may have removed the original selection. */
     }
   };
-  const closed = () => {
-    opened = false;
-    bookmark = null;
-    if (lockedOverflow !== null) {
-      document.documentElement.style.overflow = lockedOverflow;
-      lockedOverflow = null;
+  private closed = () => {
+    this.opened = false;
+    this.bookmark = null;
+    if (this.lockedOverflow !== null) {
+      document.documentElement.style.overflow = this.lockedOverflow;
+      this.lockedOverflow = null;
     }
-    trigger.setAttribute("aria-expanded", "false");
+    this.ui.trigger.setAttribute("aria-expanded", "false");
   };
-  const close = (focus: "trigger" | "editor" | false = false) => {
-    if (!opened && !isOpen()) return;
-    if (panel.open) panel.close();
-    else if (isOpen()) panel.hidePopover();
-    closed();
-    if (focus === "trigger" && trigger.isConnected) trigger.focus();
-    if (focus === "editor" && editor && !editor.isDestroyed)
-      editor.view.focus();
+  close = (focus: "trigger" | "editor" | false = false) => {
+    if (!this.opened && !this.isOpen()) return;
+    if (this.ui.panel.open) this.ui.panel.close();
+    else if (this.isOpen()) this.ui.panel.hidePopover();
+    this.closed();
+    if (focus === "trigger" && this.ui.trigger.isConnected)
+      this.ui.trigger.focus();
+    if (focus === "editor" && this.editor && !this.editor.isDestroyed)
+      this.editor.view.focus();
   };
-  const position = () => {
-    if (!isOpen()) return;
-    const rect = trigger.getBoundingClientRect();
+  private position = () => {
+    if (!this.isOpen()) return;
+    const rect = this.ui.trigger.getBoundingClientRect();
     const viewport = window.visualViewport;
     const width = viewport?.width ?? window.innerWidth;
     const height = viewport?.height ?? window.innerHeight;
     const left = viewport?.offsetLeft ?? 0;
     const top = viewport?.offsetTop ?? 0;
-    panel.style.width = sheet ? `${width - 16}px` : "";
-    panel.style.maxHeight = `${Math.max(80, Math.min(sheet ? 640 : 720, height - 24))}px`;
-    panel.style.left = `${sheet ? left + 8 : Math.max(left + 8, Math.min(rect.left, left + width - panel.offsetWidth - 8))}px`;
+    this.ui.panel.style.width = this.sheet ? `${width - 16}px` : "";
+    this.ui.panel.style.maxHeight = `${Math.max(80, Math.min(this.sheet ? 640 : 720, height - 24))}px`;
+    this.ui.panel.style.left = `${this.sheet ? left + 8 : Math.max(left + 8, Math.min(rect.left, left + width - this.ui.panel.offsetWidth - 8))}px`;
     const below = rect.bottom + 6;
-    const above = rect.top - panel.offsetHeight - 6;
+    const above = rect.top - this.ui.panel.offsetHeight - 6;
     const candidate =
-      below + panel.offsetHeight <= top + height - 8 ? below : above;
-    panel.style.top = `${sheet ? Math.max(top + 8, top + height - panel.offsetHeight - 8) : Math.max(top + 8, Math.min(candidate, top + height - panel.offsetHeight - 8))}px`;
+      below + this.ui.panel.offsetHeight <= top + height - 8 ? below : above;
+    this.ui.panel.style.top = `${this.sheet ? Math.max(top + 8, top + height - this.ui.panel.offsetHeight - 8) : Math.max(top + 8, Math.min(candidate, top + height - this.ui.panel.offsetHeight - 8))}px`;
   };
-  const availableControls = () =>
+  private availableControls = () =>
     [
-      ...panel.querySelectorAll<HTMLElement>(
+      ...this.ui.panel.querySelectorAll<HTMLElement>(
         "button:not(:disabled), select:not(:disabled), input:not(:disabled)",
       ),
     ].filter(
       (element) =>
         !element.closest("[hidden]") && element.getClientRects().length > 0,
     );
-  const open = () => {
-    if (trigger.disabled || editor?.isDestroyed || isOpen()) return;
+  open = () => {
+    if (this.ui.trigger.disabled || this.editor?.isDestroyed || this.isOpen())
+      return;
     document.dispatchEvent(
-      new CustomEvent("jwsoft-menu-opening", { detail: panel }),
+      new CustomEvent("jwsoft-menu-opening", { detail: this.ui.panel }),
     );
-    bookmark = editor?.state.selection.getBookmark() ?? null;
-    sheet =
-      options.sheet !== false &&
+    this.bookmark = this.editor?.state.selection.getBookmark() ?? null;
+    this.sheet =
+      this.options.sheet !== false &&
       (window.visualViewport?.width ?? window.innerWidth) <= 640;
-    panel.dataset.presentation = sheet ? "sheet" : "popover";
-    opened = true;
-    if (sheet || typeof panel.showPopover !== "function") {
-      lockedOverflow = document.documentElement.style.overflow;
+    this.ui.panel.dataset.presentation = this.sheet ? "sheet" : "popover";
+    this.opened = true;
+    if (this.sheet || typeof this.ui.panel.showPopover !== "function") {
+      this.lockedOverflow = document.documentElement.style.overflow;
       document.documentElement.style.overflow = "hidden";
-      panel.setAttribute("aria-modal", "true");
-      panel.showModal();
+      this.ui.panel.setAttribute("aria-modal", "true");
+      this.ui.panel.showModal();
     } else {
-      panel.setAttribute("aria-modal", "false");
-      panel.showPopover();
+      this.ui.panel.setAttribute("aria-modal", "false");
+      this.ui.panel.showPopover();
     }
-    trigger.setAttribute("aria-expanded", "true");
-    position();
+    this.ui.trigger.setAttribute("aria-expanded", "true");
+    this.position();
     (
-      availableControls().find((control) => control !== dismiss) ?? dismiss
+      this.availableControls().find((control) => control !== this.ui.dismiss) ??
+      this.ui.dismiss
     ).focus({ preventScroll: true });
   };
-  trigger.addEventListener("click", () =>
-    isOpen() ? close("trigger") : open(),
-  );
-  trigger.addEventListener("keydown", (event) => {
-    if (event.key !== "ArrowDown") return;
-    event.preventDefault();
-    open();
-  });
-  dismiss.addEventListener("click", () => close("trigger"));
-  panel.addEventListener("cancel", (event) => {
-    event.preventDefault();
-    close("trigger");
-  });
-  panel.addEventListener("close", () => {
-    if (!isOpen()) closed();
-  });
-  panel.addEventListener("toggle", () => {
-    if (isOpen()) trigger.setAttribute("aria-expanded", "true");
-    else closed();
-  });
-  panel.addEventListener(
-    "click",
-    (event) => {
-      if (!(event.target instanceof Element)) return;
-      const command = event.target.closest<HTMLElement>(
-        "[data-editor-command]",
-      );
-      if (!command) return;
-      restoreSelection();
-      // Close the parent before opening an input dialog; never stack two modals.
-      if (command.getAttribute("aria-haspopup") === "dialog") close(false);
-    },
-    true,
-  );
-  panel.addEventListener(
-    "change",
-    (event) => {
-      const target = event.target;
-      const value = target instanceof HTMLSelectElement ? target.value : null;
-      restoreSelection();
-      if (target instanceof HTMLSelectElement && value !== null)
-        target.value = value;
-    },
-    true,
-  );
-  panel.addEventListener("change", (event) => {
-    if (isOpen() && event.target instanceof HTMLElement)
-      event.target.focus({ preventScroll: true });
-  });
-  panel.addEventListener("click", (event) => {
-    if (!(event.target instanceof Element)) return;
-    if (event.target.closest("[data-editor-command]")) close("editor");
-    if (event.target === panel && panel.open) {
-      const rect = panel.getBoundingClientRect();
-      if (
-        event.clientX < rect.left ||
-        event.clientX > rect.right ||
-        event.clientY < rect.top ||
-        event.clientY > rect.bottom
-      )
-        close("trigger");
-    }
-  });
-  panel.addEventListener("keydown", (event) => {
-    if (event.key === "Tab" && panel.open) {
-      const controls = availableControls();
-      const first = controls[0],
-        last = controls[controls.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last?.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first?.focus();
-      }
-      return;
-    }
-    if (
-      !(event.target instanceof HTMLButtonElement) ||
-      !["ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)
-    )
-      return;
-    const controls = availableControls();
-    const current = controls.indexOf(event.target);
-    if (!controls.length || current < 0) return;
-    event.preventDefault();
-    const next =
-      event.key === "Home"
-        ? 0
-        : event.key === "End"
-          ? controls.length - 1
-          : (current + (event.key === "ArrowDown" ? 1 : -1) + controls.length) %
-            controls.length;
-    controls[next].focus();
-  });
-  const escape = (event: KeyboardEvent) => {
-    if (event.key === "Escape" && isOpen()) {
+  private escape = (event: KeyboardEvent) => {
+    if (event.key === "Escape" && this.isOpen()) {
       event.preventDefault();
-      close("trigger");
+      this.close("trigger");
     }
   };
-  const anotherMenu = (event: Event) => {
-    if ((event as CustomEvent).detail !== panel) close(false);
+  private anotherMenu = (event: Event) => {
+    if ((event as CustomEvent).detail !== this.ui.panel) this.close(false);
   };
-  const mapBookmark = ({ transaction }: { transaction: Transaction }) => {
-    if (opened && bookmark) bookmark = bookmark.map(transaction.mapping);
+  private mapBookmark = ({ transaction }: { transaction: Transaction }) => {
+    if (this.opened && this.bookmark)
+      this.bookmark = this.bookmark.map(transaction.mapping);
   };
-  editor?.on("transaction", mapBookmark);
-  document.addEventListener("jwsoft-menu-opening", anotherMenu);
-  document.addEventListener("keydown", escape, true);
-  window.addEventListener("resize", position);
-  window.addEventListener("scroll", position, true);
-  window.visualViewport?.addEventListener("resize", position);
-  window.visualViewport?.addEventListener("scroll", position);
-  return {
-    trigger,
-    panel,
-    open,
-    close,
-    destroy: () => {
-      close(false);
-      editor?.off("transaction", mapBookmark);
-      document.removeEventListener("jwsoft-menu-opening", anotherMenu);
-      document.removeEventListener("keydown", escape, true);
-      window.removeEventListener("resize", position);
-      window.removeEventListener("scroll", position, true);
-      window.visualViewport?.removeEventListener("resize", position);
-      window.visualViewport?.removeEventListener("scroll", position);
-      panel.remove();
-    },
+  private installTriggers() {
+    this.ui.trigger.addEventListener("click", () =>
+      this.isOpen() ? this.close("trigger") : this.open(),
+    );
+    this.ui.trigger.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowDown") return;
+      event.preventDefault();
+      this.open();
+    });
+    this.ui.dismiss.addEventListener("click", () => this.close("trigger"));
+    this.ui.panel.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      this.close("trigger");
+    });
+    this.ui.panel.addEventListener("close", () => {
+      if (!this.isOpen()) this.closed();
+    });
+    this.ui.panel.addEventListener("toggle", () => {
+      if (this.isOpen()) this.ui.trigger.setAttribute("aria-expanded", "true");
+      else this.closed();
+    });
+  }
+  private installSelectionEvents() {
+    this.ui.panel.addEventListener(
+      "click",
+      (event) => {
+        if (!(event.target instanceof Element)) return;
+        const command = event.target.closest<HTMLElement>(
+          "[data-editor-command]",
+        );
+        if (!command) return;
+        this.restoreSelection();
+        // Close the parent before opening an input dialog; never stack two modals.
+        if (command.getAttribute("aria-haspopup") === "dialog")
+          this.close(false);
+      },
+      true,
+    );
+    this.ui.panel.addEventListener(
+      "change",
+      (event) => {
+        const target = event.target;
+        const value = target instanceof HTMLSelectElement ? target.value : null;
+        this.restoreSelection();
+        if (target instanceof HTMLSelectElement && value !== null)
+          target.value = value;
+      },
+      true,
+    );
+    this.ui.panel.addEventListener("change", (event) => {
+      if (this.isOpen() && event.target instanceof HTMLElement)
+        event.target.focus({ preventScroll: true });
+    });
+  }
+  private installPanelNavigation() {
+    this.ui.panel.addEventListener("click", (event) => {
+      if (!(event.target instanceof Element)) return;
+      if (event.target.closest("[data-editor-command]")) this.close("editor");
+      if (event.target === this.ui.panel && this.ui.panel.open) {
+        const rect = this.ui.panel.getBoundingClientRect();
+        if (
+          event.clientX < rect.left ||
+          event.clientX > rect.right ||
+          event.clientY < rect.top ||
+          event.clientY > rect.bottom
+        )
+          this.close("trigger");
+      }
+    });
+    this.ui.panel.addEventListener("keydown", (event) => {
+      if (event.key === "Tab" && this.ui.panel.open) {
+        const controls = this.availableControls();
+        const first = controls[0],
+          last = controls[controls.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last?.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first?.focus();
+        }
+        return;
+      }
+      if (
+        !(event.target instanceof HTMLButtonElement) ||
+        !["ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)
+      )
+        return;
+      const controls = this.availableControls();
+      const current = controls.indexOf(event.target);
+      if (!controls.length || current < 0) return;
+      event.preventDefault();
+      const next =
+        event.key === "Home"
+          ? 0
+          : event.key === "End"
+            ? controls.length - 1
+            : (current +
+                (event.key === "ArrowDown" ? 1 : -1) +
+                controls.length) %
+              controls.length;
+      controls[next].focus();
+    });
+  }
+  destroy = () => {
+    this.close(false);
+    this.editor?.off("transaction", this.mapBookmark);
+    document.removeEventListener("jwsoft-menu-opening", this.anotherMenu);
+    document.removeEventListener("keydown", this.escape, true);
+    window.removeEventListener("resize", this.position);
+    window.removeEventListener("scroll", this.position, true);
+    window.visualViewport?.removeEventListener("resize", this.position);
+    window.visualViewport?.removeEventListener("scroll", this.position);
+    this.ui.panel.remove();
   };
 }

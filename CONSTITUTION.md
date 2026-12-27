@@ -33,7 +33,7 @@ MVP 저장 정본은 canonical HTML입니다. 기존 게시글·상품·페이�
 
 ## 제6조 — 자체 호스팅과 공급망
 
-런타임 CDN 의존을 금지합니다. JavaScript, CSS, 번역과 폰트는 릴리스 패키지에 포함하거나 G7 자산 계약으로 제공합니다. 의존성은 lockfile로 고정하고 CI에서 advisory와 라이선스를 검사합니다. Tiptap Pro 기능은 별도 상용 결정과 ADR 없이는 도입하지 않습니다.
+런타임 CDN 의존을 금지합니다. JavaScript, CSS, 번역과 폰트는 릴리스 패키지에 포함하거나 G7 자산 계약으로 제공합니다. 의존성은 lockfile로 고정하고 로컬 강제 검사와 수동 validate에서 advisory와 라이선스를 검사합니다. Tiptap Pro 기능은 별도 상용 결정과 ADR 없이는 도입하지 않습니다.
 
 ADR-0014와 ADR-0018의 사용자 승인 예외로, 화이트리스트의 X·Facebook·Instagram·TikTok 게시물 표시에 한해 고정된 공식 SDK를 허용합니다. 제공자 설정·외부 로드 설정·CSP·실패 처리를 적용하고 실행 DOM은 저장하지 않습니다. same-origin 외부 코드 실행의 공급망 위험을 명시하며 일반 CDN이나 임의 HTML 허용으로 확대하지 않습니다.
 
@@ -82,7 +82,7 @@ stable 릴리스는 `docs/acceptance/sirsoft-ckeditor5-parity.md`의 필수 항�
 - **주 하네스 언어는 Python 3.12 이상**입니다. 검사 조합, 경로 검증, 증거 판정, 품질 규칙, 릴리스 승격 판단을 Python 모듈로 구현합니다.
 - Shell은 간단한 배포 명령·원격 명령 연결에 한정합니다. 복잡한 JSON 판정·업무 분기·증거 생성을 Shell heredoc이나 즉석 코드로 추가하지 않습니다.
 - Playwright 테스트와 JS AST·빌드·코드 생성 등 언어 전용 도구는 TypeScript/Node로 유지할 수 있습니다. PHP 호스트 검사는 PHP로 유지합니다.
-- 기존 범용 Node 하네스는 `harness/governance/debt.json`에 명시된 이전 대상입니다. 목록 밖의 새 범용 `.mjs` 하네스는 금지합니다. Python으로 감싼 것만으로 기존 JS 구현의 이전 완료를 주장하지 않습니다.
+- 범용 Node 하네스는 Python 구현과 동등성 회귀로 이전했습니다. `harness/governance/debt.json`의 기존 크기 예외와 이전 목록은 비어 있어야 합니다. 새 범용 `.mjs` 하네스는 금지하며 Python으로 감싸 JS 구현을 실행하는 방식도 이전으로 인정하지 않습니다. 언어 전용 ESLint AST 규칙만 기존 native 목록으로 관리합니다.
 
 ## 제14조 — 유지보수 가능한 코드
 
@@ -92,9 +92,11 @@ stable 릴리스는 `docs/acceptance/sirsoft-ckeditor5-parity.md`의 필수 항�
 
 명시적 `any`, `@ts-ignore`/`@ts-nocheck`, 무조건적인 린트 해제, 실패를 성공으로 바꾸는 빈 예외 처리, 미처리 Promise, Python `shell=True` 실행을 금지합니다. 외부 데이터는 경계에서 검증하며 강제 타입 변환만으로 신뢰하지 않습니다. 도구별 최소 범위의 예외는 이유와 검증을 남겨야 합니다.
 
-## 제15조 — 검사와 CI 강제
+## 제15조 — 로컬 검사 강제와 수동 CI
 
 `make check`는 Python 진입점에서 소스 규약, Ruff·mypy, 금지 사례 회귀, typed ESLint, strict TypeScript, PHP 정적 검사 적용 범위, ShellCheck, 단위·계약 검사를 실행합니다. 커버리지 하한을 낮춰 통과시키지 않습니다. CI·후보 출시에서는 별도 `make audit`도 필수입니다. 검사 설정·하네스 변경 역시 증거 fingerprint를 무효화합니다.
+
+`make bootstrap`은 `make hooks`로 pre-commit·pre-push 검사를 연결합니다. 훅 누락, 자동 워크플로 이벤트 복구, 검토되지 않은 미추적·미스테이징 파일이 있으면 로컬 커밋·푸시를 차단합니다. 전역 용량 검사와 기존 훅은 보존합니다. GitHub Actions는 `workflow_dispatch`만 허용합니다. 보호 main의 `validate` 검사와 GitHub Actions App 연결은 유지하며 PR의 정확한 대상 SHA에 수동 validate를 실행해 통과한 뒤 병합합니다. 릴리스·배포는 별도 명시적 수동 경로를 유지합니다.
 
 검사의 이름만 존재하는 것은 차단이 아닙니다. 잘못된 타입, 미처리 Promise, 만료 예외, 큰 함수, 57개 후보 증거의 stable 승격 등 실제 금지 입력이 실패하는 회귀 검사를 유지합니다. PHP 호스트 의존 영역 등 미적용 부분은 개발 규약에서 명시하며 전수 검사로 보고하지 않습니다.
 

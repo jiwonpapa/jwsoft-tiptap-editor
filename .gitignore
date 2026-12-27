@@ -8,6 +8,7 @@
 /dist/*
 !/dist/js/
 !/dist/js/plugin.iife.js
+!/dist/js/image-editor.iife.js
 /node_modules/
 /vendor/
 /coverage/

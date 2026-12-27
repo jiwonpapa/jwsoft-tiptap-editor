@@ -1,5 +1,5 @@
 import type { NodeViewRenderer } from "@tiptap/core";
-import { createElement, GripVertical, Trash2 } from "lucide";
+import { createNodeActions } from "@/editor/nodeActions";
 import { normalizeMediaUrl } from "@/editor/mediaEmbed";
 import {
   applyIntrinsicMediaLayout,
@@ -18,58 +18,13 @@ export const mediaNodeView =
     dom.className = "jwsoft-media-node";
     dom.contentEditable = "false";
     const figure = document.createElement("figure");
-    const actions = document.createElement("div");
-    actions.className = "jwsoft-media-actions";
     const english = window.G7Core?.locale?.current?.() === "en";
-    actions.setAttribute("role", "group");
-    actions.setAttribute(
-      "aria-label",
-      english ? "Video editing" : "동영상 편집",
-    );
-    const select = document.createElement("button");
-    select.type = "button";
-    select.draggable = true;
-    select.setAttribute(
-      "aria-label",
-      english ? "Select or drag video" : "동영상 선택·이동",
-    );
-    select.title = select.getAttribute("aria-label")!;
-    select.append(
-      createElement(GripVertical, {
-        width: 18,
-        height: 18,
-        "aria-hidden": "true",
-      }),
-    );
-    const remove = document.createElement("button");
-    remove.type = "button";
-    remove.setAttribute("aria-label", english ? "Delete video" : "동영상 삭제");
-    remove.title = remove.getAttribute("aria-label")!;
-    remove.append(
-      createElement(Trash2, { width: 18, height: 18, "aria-hidden": "true" }),
-    );
-    actions.append(select, remove);
+    const actions = createNodeActions(editor, getPos, () => current.nodeSize, {
+      group: english ? "Video editing" : "동영상 편집",
+      select: english ? "Select or drag video" : "동영상 선택·이동",
+      remove: english ? "Delete video" : "동영상 삭제",
+    });
     dom.append(figure, actions);
-    const position = () => {
-      const pos = getPos();
-      return !editor.isDestroyed && editor.isEditable && typeof pos === "number"
-        ? pos
-        : null;
-    };
-    select.addEventListener("click", () => {
-      const pos = position();
-      if (pos !== null) {
-        editor.commands.setNodeSelection(pos);
-        editor.commands.focus();
-      }
-    });
-    remove.addEventListener("click", () => {
-      const pos = position();
-      if (pos !== null) {
-        editor.commands.deleteRange({ from: pos, to: pos + current.nodeSize });
-        editor.commands.focus();
-      }
-    });
     const editableChanged = () => {
       actions.hidden = !editor.isEditable;
     };

@@ -8,17 +8,11 @@ from .execution import Execution
 from .files import read_object
 from .governance import check
 from .license_source import validate_source_licenses
+from .local_validation import verify, workflows
 from .process import tracked_inputs
 from .security import check_secrets
 from .version_policy import validate_version_policy
 
-LEGACY_TESTS = (
-    "license-audit",
-    "stable-evidence-test",
-    "release-phases-test",
-    "remote-deploy-preflight-test",
-    "vendor-bundle-manifest-test",
-)
 PHP_TESTS = (
     "plugin_activation_test",
     "plugin_double_load_test",
@@ -47,6 +41,8 @@ def check_all(root: Path) -> None:
 
 
 def execute_checks(root: Path, execution: Execution) -> None:
+    verify(root)
+    workflows(root)
     validate_ci_tag(root)
     validate_version_policy(root)
     check(root)
@@ -57,10 +53,9 @@ def execute_checks(root: Path, execution: Execution) -> None:
     execution.run([sys.executable, "-m", "mypy"])
     execution.run([sys.executable, "-m", "unittest", "discover", "-s", "harness/tests", "-v"])
     execution.run(["npm", "run", "check"])
-    for name in LEGACY_TESTS:
-        execution.run(["node", f"scripts/{name}.mjs"])
+    execution.run([sys.executable, "-m", "harness.jw_harness.license_audit"])
     execution.run(["composer", "validate", "--strict", "--no-check-publish"])
-    execution.run(["vendor/bin/phpstan", "analyse", "--no-progress"])
+    execution.run(["vendor/bin/phpstan", "analyse", "--no-progress", "--memory-limit=512M"])
     for name in PHP_TESTS:
         execution.run(["php", f"tests/php/{name}.php"])
     for relative in tracked_inputs(root):
