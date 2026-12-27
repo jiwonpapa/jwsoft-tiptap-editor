@@ -5,47 +5,18 @@ import {
   editorContainerId,
   resolveMultilingualContent,
   resolveSingleContent,
-  supportedLocales,
 } from "@/editor/content";
-import { createEditor } from "@/editor/createEditor";
-import { createEditorFooter } from "@/editor/editorFooter";
-import { insertAutomaticUrl } from "@/editor/automaticUrl";
 import { editorRegistry } from "@/editor/editorRegistry";
-import { installFormSubmitGuard } from "@/editor/formSubmitGuard";
-import { installEditorSaveSync } from "@/editor/saveSync";
-import { socialOptions, type SocialOptions } from "@/editor/socialPolicy";
 import { injectEditorStyles } from "@/editor/editorStyles";
 import { editorText } from "@/editor/locale";
-import { startImageUpload } from "@/editor/imageDropUpload";
 import type { MediaEmbedOptions } from "@/editor/mediaEmbed";
-import {
-  mediaPlaybackOptions,
-  type MediaPlaybackOptions,
-} from "@/editor/mediaPlayer";
+import { mediaPlaybackOptions } from "@/editor/mediaPlayer";
+import { createPolicyConsent } from "@/editor/policyConsent";
 import { isEditorWriteEnabled } from "@/editor/runtimeGate";
-import {
-  createEditorToolbar,
-  normalizeToolbarProfile,
-  type ToolbarProfile,
-} from "@/editor/toolbar";
-import { ensureHtmlMode, syncEditorValue } from "@/editor/stateSync";
+import { socialOptions } from "@/editor/socialPolicy";
+import { normalizeToolbarProfile } from "@/editor/toolbar";
 import type { G7Action, InitEditorParams } from "@/g7/types";
-import type { Editor } from "@tiptap/core";
-import { sanitizeClientHtml } from "@/policy/runtimePolicy";
-
-import {
-  createPolicyConsent,
-  type PolicyConsent,
-} from "@/editor/policyConsent";
-import { configureLegacyEditing } from "@/editor/legacyWarning";
-
-const LOCALE_LABELS: Record<string, string> = {
-  ko: "한국어",
-  en: "English",
-  ja: "日本語",
-  zh: "中文",
-};
-
+import { mountLocaleEditor, mountMultilingualEditors } from "./initEditorMount";
 function paramsFrom(action: G7Action): InitEditorParams {
   return (action.params ?? {}) as InitEditorParams;
 }
@@ -111,233 +82,6 @@ function createShell(
   return { shell, status: notice };
 }
 
-function showPasteLoss(status: HTMLElement, locale: string): void {
-  status.dataset.tone = "warning";
-  status.textContent = editorText(
-    locale,
-    "붙여넣기에서 지원하지 않는 서식을 제거했습니다. 필요하면 실행취소할 수 있습니다.",
-  );
-}
-
-interface LocaleEditorOptions {
-  containerId: string;
-  mount: HTMLElement;
-  name: string;
-  locale: string;
-  content: string;
-  placeholder: string;
-  editable: boolean;
-  multilingual: boolean;
-  toolbar: ToolbarProfile;
-  imageUpload: boolean;
-  dragDropImageUpload: boolean;
-  pasteImageUpload: boolean;
-  imageEditor: boolean;
-  mediaEmbed: boolean;
-  autoEmbedUrls: boolean;
-  mediaOptions: MediaEmbedOptions;
-  mediaPlayback: MediaPlaybackOptions;
-  socialEmbeds: SocialOptions;
-  videoUpload: boolean;
-  videoMaxSizeMb: number;
-  smartCards: boolean;
-  autoSmartCards: boolean;
-  imageMaxSizeMb: number;
-  status: HTMLElement;
-  consent: PolicyConsent;
-}
-
-interface MultilingualEditorOptions extends Omit<
-  LocaleEditorOptions,
-  "mount" | "locale" | "content" | "multilingual"
-> {
-  shell: HTMLElement;
-  content: Record<string, string>;
-}
-
-function mountLocaleEditor(options: LocaleEditorOptions): void {
-  if (editorRegistry.has(options.containerId, options.locale)) return;
-  const core = window.G7Core;
-  options.mount.replaceChildren();
-  options.mount.className = "jwsoft-tiptap-editor-frame";
-  const editorMount = document.createElement("div");
-  options.mount.appendChild(editorMount);
-  let editor: Editor;
-  const uploadAt = (files: File[], position: number): void => {
-    startImageUpload({
-      editor,
-      files,
-      position,
-      maxSizeMb: options.imageMaxSizeMb,
-      locale: options.locale,
-      status: options.status,
-    });
-  };
-  editor = createEditor({
-    element: editorMount,
-    content: options.content,
-    placeholder: options.placeholder,
-    editable: false,
-    mediaPlayback: options.mediaPlayback,
-    socialEmbeds: options.socialEmbeds,
-    onUpdate: (value) => {
-      if (!editor.isEditable) return;
-      syncEditorValue({
-        core: window.G7Core,
-        name: options.name,
-        locale: options.locale,
-        value: sanitizeClientHtml(value),
-        multilingual: options.multilingual,
-      });
-    },
-    onPasteSanitized: () => showPasteLoss(options.status, options.locale),
-    onImageFilesDropped:
-      options.editable && options.imageUpload && options.dragDropImageUpload
-        ? uploadAt
-        : undefined,
-    onImageFilesPasted:
-      options.editable && options.imageUpload && options.pasteImageUpload
-        ? uploadAt
-        : undefined,
-    onPlainUrlPasted:
-      options.editable &&
-      ((options.mediaEmbed && options.autoEmbedUrls) ||
-        (options.smartCards && options.autoSmartCards))
-        ? (url, position, end) =>
-            insertAutomaticUrl(editor, url, position, end, {
-              media: options.mediaEmbed && options.autoEmbedUrls,
-              cards: options.smartCards && options.autoSmartCards,
-              mediaOptions: options.mediaOptions,
-              locale: options.locale,
-              status: options.status,
-            })
-        : undefined,
-  });
-  editorRegistry.set(options.containerId, options.locale, editor);
-  installFormSubmitGuard(editor, options.status, options.locale);
-  options.mount.append(createEditorFooter(editor, options.locale));
-
-  if (!options.editable) return;
-
-  installEditorSaveSync(editor, () =>
-    syncEditorValue({
-      core: window.G7Core,
-      name: options.name,
-      locale: options.locale,
-      value: sanitizeClientHtml(editor.getHTML()),
-      multilingual: options.multilingual,
-    }),
-  );
-
-  const toolbar = createEditorToolbar({
-    editor,
-    profile: options.toolbar,
-    imageUpload: options.imageUpload,
-    imageEditor: options.imageEditor,
-    imageMaxSizeMb: options.imageMaxSizeMb,
-    mediaEmbed: options.mediaEmbed,
-    mediaOptions: options.mediaOptions,
-    videoUpload: options.videoUpload,
-    videoMaxSizeMb: options.videoMaxSizeMb,
-    smartCards: options.smartCards,
-    locale: options.locale,
-  });
-  options.mount.insertBefore(toolbar, editorMount);
-
-  ensureHtmlMode(core, options.name);
-  configureLegacyEditing({ ...options, editor, toolbar });
-}
-
-function mountMultilingualEditors(options: MultilingualEditorOptions): void {
-  const core = window.G7Core;
-  const locales = supportedLocales(core, options.content);
-  const initialLocale = currentLocale(core);
-  const tabs = document.createElement("div");
-  tabs.className = "jwsoft-tiptap-locale-tabs";
-  tabs.setAttribute("role", "tablist");
-  const mounts = new Map<string, HTMLElement>();
-  const contentByLocale = new Map(Object.entries(options.content));
-  let activeLocale = initialLocale;
-
-  const mountEditor = (locale: string): void => {
-    const mount = mounts.get(locale);
-    if (!mount) return;
-    mountLocaleEditor({
-      containerId: options.containerId,
-      mount,
-      name: options.name,
-      locale,
-      content: contentByLocale.get(locale) ?? "",
-      placeholder: options.placeholder,
-      editable: options.editable,
-      multilingual: true,
-      toolbar: options.toolbar,
-      imageUpload: options.imageUpload,
-      dragDropImageUpload: options.dragDropImageUpload,
-      pasteImageUpload: options.pasteImageUpload,
-      imageEditor: options.imageEditor,
-      mediaEmbed: options.mediaEmbed,
-      autoEmbedUrls: options.autoEmbedUrls,
-      mediaOptions: options.mediaOptions,
-      mediaPlayback: options.mediaPlayback,
-      socialEmbeds: options.socialEmbeds,
-      videoUpload: options.videoUpload,
-      videoMaxSizeMb: options.videoMaxSizeMb,
-      smartCards: options.smartCards,
-      autoSmartCards: options.autoSmartCards,
-      imageMaxSizeMb: options.imageMaxSizeMb,
-      status: options.status,
-      consent: options.consent,
-    });
-  };
-
-  for (const locale of locales) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "jwsoft-tiptap-locale-tab";
-    button.setAttribute("role", "tab");
-    button.setAttribute("aria-selected", String(locale === initialLocale));
-    button.textContent = LOCALE_LABELS[locale] ?? locale.toUpperCase();
-    tabs.appendChild(button);
-
-    const mount = document.createElement("div");
-    mount.hidden = locale !== initialLocale;
-    mounts.set(locale, mount);
-
-    button.addEventListener("click", () => {
-      if (locale === activeLocale) return;
-      const previousEditor = editorRegistry.get(
-        options.containerId,
-        activeLocale,
-      );
-      if (previousEditor?.isEditable) {
-        const value = sanitizeClientHtml(previousEditor.getHTML());
-        contentByLocale.set(activeLocale, value);
-        syncEditorValue({
-          core: window.G7Core,
-          name: options.name,
-          locale: activeLocale,
-          value,
-          multilingual: true,
-        });
-      }
-      editorRegistry.destroyLocale(options.containerId, activeLocale);
-      for (const tab of tabs.querySelectorAll<HTMLButtonElement>("button")) {
-        tab.setAttribute("aria-selected", String(tab === button));
-      }
-      for (const [candidate, candidateMount] of mounts) {
-        candidateMount.hidden = candidate !== locale;
-      }
-      activeLocale = locale;
-      mountEditor(locale);
-    });
-  }
-
-  options.shell.appendChild(tabs);
-  for (const mount of mounts.values()) options.shell.appendChild(mount);
-  mountEditor(initialLocale);
-}
-
 export async function initEditorHandler(
   action: G7Action,
   _context: unknown,
@@ -363,6 +107,40 @@ export async function initEditorHandler(
     editable,
     locale,
   );
+  container.setAttribute("aria-disabled", String(disabled));
+  container.setAttribute("aria-readonly", String(!editable));
+
+  const multilingual = booleanParam(params.multilingual);
+  const content = multilingual
+    ? resolveMultilingualContent(params, window.G7Core)
+    : { [locale]: resolveSingleContent(params, window.G7Core) };
+  const consent = createPolicyConsent(window.G7Core, container, content);
+
+  const shared = {
+    containerId,
+    name,
+    placeholder: params.placeholder ?? "",
+    editable,
+    ...runtimeOptions(params),
+    status,
+    consent,
+  };
+  if (multilingual) {
+    mountMultilingualEditors({ ...shared, shell, content });
+    return;
+  }
+  const mount = document.createElement("div");
+  shell.appendChild(mount);
+  mountLocaleEditor({
+    ...shared,
+    mount,
+    locale,
+    content: content[locale] ?? "",
+    multilingual: false,
+  });
+}
+
+function runtimeOptions(params: InitEditorParams) {
   const toolbar = normalizeToolbarProfile(params.toolbar);
   const imageUpload = booleanParam(params.imageUpload);
   const dragDropImageUpload = booleanParam(params.dragDropImageUpload);
@@ -384,55 +162,8 @@ export async function initEditorHandler(
   const smartCards = booleanParam(params.smartCards);
   const autoSmartCards = booleanParam(params.autoSmartCards);
   const imageMaxSizeMb = safeImageMaxSize(params.imageMaxSizeMb);
-  container.setAttribute("aria-disabled", String(disabled));
-  container.setAttribute("aria-readonly", String(!editable));
 
-  const multilingual = booleanParam(params.multilingual);
-  const content = multilingual
-    ? resolveMultilingualContent(params, window.G7Core)
-    : { [locale]: resolveSingleContent(params, window.G7Core) };
-  const consent = createPolicyConsent(window.G7Core, container, content);
-
-  if (multilingual) {
-    mountMultilingualEditors({
-      shell,
-      containerId,
-      name,
-      content,
-      placeholder: params.placeholder ?? "",
-      editable,
-      toolbar,
-      imageUpload,
-      dragDropImageUpload,
-      pasteImageUpload,
-      imageEditor,
-      mediaEmbed,
-      autoEmbedUrls,
-      mediaOptions,
-      mediaPlayback,
-      socialEmbeds: socialOptions({ ...params }),
-      videoUpload,
-      videoMaxSizeMb,
-      smartCards,
-      autoSmartCards,
-      imageMaxSizeMb,
-      status,
-      consent,
-    });
-    return;
-  }
-
-  const mount = document.createElement("div");
-  shell.appendChild(mount);
-  mountLocaleEditor({
-    containerId,
-    mount,
-    name,
-    locale,
-    content: content[locale] ?? "",
-    placeholder: params.placeholder ?? "",
-    editable,
-    multilingual: false,
+  return {
     toolbar,
     imageUpload,
     dragDropImageUpload,
@@ -440,15 +171,13 @@ export async function initEditorHandler(
     imageEditor,
     mediaEmbed,
     autoEmbedUrls,
-    mediaOptions,
     mediaPlayback,
-    socialEmbeds: socialOptions({ ...params }),
+    mediaOptions,
     videoUpload,
     videoMaxSizeMb,
     smartCards,
     autoSmartCards,
     imageMaxSizeMb,
-    status,
-    consent,
-  });
+    socialEmbeds: socialOptions({ ...params }),
+  };
 }

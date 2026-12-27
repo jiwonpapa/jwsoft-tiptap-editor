@@ -86,14 +86,15 @@ https://github.com/jiwonpapa/jwsoft-tiptap-editor
 
 ## 개발과 기능 확장
 
+`make bootstrap`으로 Python·npm·Composer 도구와 로컬 Git 훅을 설치합니다. `make local-verify`는 실제 커밋·푸시에 적용되는 전체 검사를 실행합니다. GitHub Actions는 수동 실행만 지원하며 보호 브랜치의 `validate`는 대상 SHA에서 통과해야 합니다. 자동 push·PR·태그 게시나 검사 우회는 지원하지 않습니다.
+
 TypeScript + Tiptap/ProseMirror 편집 엔진, PHP 플러그인·서버 검증으로 구성합니다. 내부 확장은 **기본 편집 / 이미지 / 표 / 미디어 / SNS** 모듈로 조립합니다. 이미지 편집처럼 큰 선택 기능은 내부 feature registry에서 ON일 때만 연결하고 자체 포함 번들을 최초 사용 시 지연 로드합니다. 업로드·미디어 표시·G7 연결·정책 검증은 분리되어 있으며, 개발자가 소스에서 확장한 뒤 하나의 검증된 패키지로 배포합니다.
 
 공개 동적 모듈 로더나 외부 모듈 마켓은 아직 제공하지 않습니다. 새 저장 요소는 프런트엔드 확장만 추가해서는 안 되며 서버 정책·조회 렌더러·회귀 테스트를 함께 맞춰야 합니다. [확장 가이드](docs/12-extension-guide.md)
 
 ```bash
 cp .env.example .env
-npm ci
-composer install
+make bootstrap
 make doctor
 make check
 make build

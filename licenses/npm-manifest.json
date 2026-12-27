@@ -47,7 +47,7 @@
     },
     {
       "name": "@babel/core/node_modules/semver",
-      "version": "6.3.1",
+      "version": "6.3.2",
       "license": "ISC",
       "files": [
         {
@@ -102,7 +102,7 @@
     },
     {
       "name": "@babel/helper-compilation-targets/node_modules/semver",
-      "version": "6.3.1",
+      "version": "6.3.2",
       "license": "ISC",
       "files": [
         {
@@ -894,7 +894,7 @@
     },
     {
       "name": "dompurify",
-      "version": "3.4.14",
+      "version": "3.5.2",
       "license": "(MPL-2.0 OR Apache-2.0)",
       "files": [
         {

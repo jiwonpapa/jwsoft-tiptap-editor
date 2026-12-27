@@ -3,21 +3,21 @@
   "packages": [
     {
       "name": "league/uri",
-      "version": "7.8.1",
+      "version": "7.10.1",
       "license": [
         "MIT"
       ]
     },
     {
       "name": "league/uri-interfaces",
-      "version": "7.8.1",
+      "version": "7.10.1",
       "license": [
         "MIT"
       ]
     },
     {
       "name": "masterminds/html5",
-      "version": "2.11.0",
+      "version": "2.13.0",
       "license": [
         "MIT"
       ]
@@ -38,14 +38,14 @@
     },
     {
       "name": "symfony/deprecation-contracts",
-      "version": "v3.7.1",
+      "version": "v3.8.1",
       "license": [
         "MIT"
       ]
     },
     {
       "name": "symfony/html-sanitizer",
-      "version": "v7.4.14",
+      "version": "v7.4.27",
       "license": [
         "MIT"
       ]

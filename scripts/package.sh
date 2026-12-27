@@ -24,7 +24,7 @@ case "$version" in
     [ -f "$PROJECT_ROOT/resources/extensions/html-content.json" ] || fail "stable package에 HtmlContent 확장이 없습니다."
     ;;
 esac
-node "$PROJECT_ROOT/scripts/validate-manifest.mjs"
+harness_validate manifest
 
 build_root="$PROJECT_ROOT/.build/package"
 stage="$build_root/jwsoft-tiptap-editor"
@@ -55,11 +55,11 @@ COMPOSER_ROOT_VERSION="$version" composer install \
   --prefer-dist \
   --classmap-authoritative
 
-node "$PROJECT_ROOT/scripts/copy-runtime-licenses.mjs" "$stage"
+harness_module runtime_licenses "$stage"
 
 find "$stage/vendor" -exec touch -t 198001010000 {} +
 (cd "$stage" && find vendor -type f -o -type l | LC_ALL=C sort | zip -X -q vendor-bundle.zip -@)
-node "$PROJECT_ROOT/scripts/build-vendor-bundle.mjs" \
+harness_module vendor_manifest \
   "$stage" "$PROJECT_ROOT/vendor-bundle.json"
 rm -rf "$stage/vendor"
 
@@ -91,7 +91,7 @@ for bundle in plugin.iife.js image-editor.iife.js; do
   [ -s "$PROJECT_ROOT/dist/js/$bundle" ] \
     || fail "GitHub 설치용 dist/js/$bundle 파일이 없습니다."
 done
-node "$PROJECT_ROOT/scripts/validate-github-source.mjs"
+harness_validate github-source
 
 info "artifact: $artifact"
 info "sha256: $checksum"

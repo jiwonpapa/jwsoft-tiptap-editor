@@ -74,12 +74,7 @@ export function createMediaPlayer(
   const dom = document.createElement("div");
   dom.className = "jw-media-surface";
   const english = window.G7Core?.locale?.current?.() === "en";
-  const original = document.createElement("a");
-  original.className = "jw-media-original";
-  original.href = media.sourceUrl;
-  original.target = "_blank";
-  original.rel = "noopener noreferrer";
-  original.textContent = `${media.title} · ${english ? "Open original" : "원본 열기"}`;
+  const original = originalMediaLink(media, english);
   let disposed = false;
   let video: HTMLVideoElement | null = null;
   const clear = () => {
@@ -96,44 +91,16 @@ export function createMediaPlayer(
     clear();
     let player: HTMLVideoElement | HTMLIFrameElement;
     if (media.provider === "mp4") {
-      video = document.createElement("video");
-      video.addEventListener(
-        "loadedmetadata",
-        () => {
-          if (disposed || !video) return;
-          const width = video.videoWidth;
-          const height = video.videoHeight;
-          if (width > 0 && height > 0) onIntrinsicSize?.({ width, height });
-        },
-        { once: true },
+      video = localPlayer(
+        media,
+        options,
+        onIntrinsicSize,
+        () => disposed,
+        () => video,
       );
-      video.src = media.playerUrl;
-      video.controls = true;
-      video.playsInline = true;
-      video.preload = "metadata";
-      video.setAttribute("aria-label", media.title);
-      video.autoplay = Boolean(options.autoplay);
-      video.muted = Boolean(options.autoplay);
       player = video;
     } else {
-      const iframe = document.createElement("iframe");
-      const url = new URL(media.playerUrl);
-      url.searchParams.set("autoplay", options.autoplay ? "1" : "0");
-      if (options.autoplay)
-        url.searchParams.set(
-          media.provider === "youtube" ? "mute" : "muted",
-          "1",
-        );
-      if (media.provider === "youtube")
-        url.searchParams.set("playsinline", "1");
-      iframe.src = url.toString();
-      iframe.title = media.title;
-      iframe.loading = "lazy";
-      iframe.referrerPolicy = "strict-origin-when-cross-origin";
-      iframe.allow =
-        "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen";
-      iframe.allowFullscreen = true;
-      player = iframe;
+      player = externalPlayer(media, options);
     }
     player.className = "jw-media-player";
     player.addEventListener(
@@ -164,19 +131,7 @@ export function createMediaPlayer(
       window.location.origin;
   if (options.loadMode !== "click" || localUpload) mount();
   else {
-    const load = document.createElement("button");
-    load.type = "button";
-    load.className = "jw-media-load";
-    const provider =
-      media.provider === "youtube"
-        ? "YouTube"
-        : media.provider === "vimeo"
-          ? "Vimeo"
-          : "MP4";
-    load.textContent = english
-      ? `Load ${provider} player`
-      : `${provider} 플레이어 불러오기`;
-    load.addEventListener("click", mount, { once: true });
+    const load = loadButton(media, english, mount);
     dom.append(load, original);
   }
   return {
@@ -186,4 +141,87 @@ export function createMediaPlayer(
       clear();
     },
   };
+}
+
+function externalPlayer(
+  media: NormalizedMedia,
+  options: MediaPlaybackOptions,
+): HTMLIFrameElement {
+  const iframe = document.createElement("iframe");
+  const url = new URL(media.playerUrl);
+  url.searchParams.set("autoplay", options.autoplay ? "1" : "0");
+  if (options.autoplay)
+    url.searchParams.set(media.provider === "youtube" ? "mute" : "muted", "1");
+  if (media.provider === "youtube") url.searchParams.set("playsinline", "1");
+  iframe.src = url.toString();
+  iframe.title = media.title;
+  iframe.loading = "lazy";
+  iframe.referrerPolicy = "strict-origin-when-cross-origin";
+  iframe.allow =
+    "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen";
+  iframe.allowFullscreen = true;
+  return iframe;
+}
+
+function localPlayer(
+  media: NormalizedMedia,
+  options: MediaPlaybackOptions,
+  onIntrinsicSize: ((size: MediaIntrinsicSize) => void) | undefined,
+  isDisposed: () => boolean,
+  activeVideo: () => HTMLVideoElement | null,
+): HTMLVideoElement {
+  const video = document.createElement("video");
+  video.addEventListener(
+    "loadedmetadata",
+    () => {
+      const current = activeVideo();
+      if (isDisposed() || !current) return;
+      const width = current.videoWidth;
+      const height = current.videoHeight;
+      if (width > 0 && height > 0) onIntrinsicSize?.({ width, height });
+    },
+    { once: true },
+  );
+  video.src = media.playerUrl;
+  video.controls = true;
+  video.playsInline = true;
+  video.preload = "metadata";
+  video.setAttribute("aria-label", media.title);
+  video.autoplay = Boolean(options.autoplay);
+  video.muted = Boolean(options.autoplay);
+  return video;
+}
+
+function loadButton(
+  media: NormalizedMedia,
+  english: boolean,
+  mount: () => void,
+): HTMLButtonElement {
+  const load = document.createElement("button");
+  load.type = "button";
+  load.className = "jw-media-load";
+  const provider =
+    media.provider === "youtube"
+      ? "YouTube"
+      : media.provider === "vimeo"
+        ? "Vimeo"
+        : "MP4";
+  load.textContent = english
+    ? `Load ${provider} player`
+    : `${provider} 플레이어 불러오기`;
+  load.addEventListener("click", mount, { once: true });
+  return load;
+}
+
+function originalMediaLink(
+  media: NormalizedMedia,
+  english: boolean,
+): HTMLAnchorElement {
+  const original = document.createElement("a");
+  original.className = "jw-media-original";
+  original.href = media.sourceUrl;
+  original.target = "_blank";
+  original.rel = "noopener noreferrer";
+  original.textContent = `${media.title} · ${english ? "Open original" : "원본 열기"}`;
+  return original;
 }

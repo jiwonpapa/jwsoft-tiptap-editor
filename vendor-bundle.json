@@ -1,30 +1,30 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-09-15T04:17:53.000Z",
-  "generator": "jwsoft-tiptap-editor scripts/build-vendor-bundle.mjs",
+  "generated_at": "2026-09-15T04:43:45.000Z",
+  "generator": "jwsoft-tiptap-editor harness.jw_harness.vendor_manifest",
   "target": "plugin:jwsoft-tiptap-editor",
-  "composer_json_sha256": "7a5923af75cf7ac002096293fbd80cd80c9ad32a6bfd20c7f64e5f16a1e119a2",
-  "composer_lock_sha256": "61af67befec255d883248b7a4cf887c82a15366b5ef448c24717021faeab8ef6",
-  "zip_sha256": "ee9c0e3a69fc1e82574403bf0aff02227ec479fb79e804e0a2bfa1c18d2f981f",
-  "zip_size": 252041,
+  "composer_json_sha256": "75c013b381aa3c736efab3c5391d52280f5fc8a5908e585544f7924ba071ab9a",
+  "composer_lock_sha256": "3f673f97a7c92894991d834550089c84121fad957f15b980dc78bf3a9f0de2c3",
+  "zip_sha256": "88c1c6ad70eb38e1a28573c34eac4873c91465ab1a25bbe29dfa39af3a487f91",
+  "zip_size": 297359,
   "package_count": 7,
   "php_requirement": "^8.2",
   "g7_version": ">=7.0.9",
   "packages": [
     {
       "name": "league/uri",
-      "version": "7.8.1",
-      "reference": "08cf38e3924d4f56238125547b5720496fac8fd4"
+      "version": "7.10.1",
+      "reference": "c376d3a2e99e6dee74708116fa8424dbec77021b"
     },
     {
       "name": "league/uri-interfaces",
-      "version": "7.8.1",
-      "reference": "85d5c77c5d6d3af6c54db4a78246364908f3c928"
+      "version": "7.10.1",
+      "reference": "fc6586f439980add067357477e4f6d7be4209ab0"
     },
     {
       "name": "masterminds/html5",
-      "version": "2.11.0",
-      "reference": "a1e7a2f88ee13635d86fc61cfbdf2306a76ddfc7"
+      "version": "2.13.0",
+      "reference": "a0d4fa584963d60c6abef6606e1f11ad91df07fd"
     },
     {
       "name": "psr/http-factory",
@@ -38,13 +38,13 @@
     },
     {
       "name": "symfony/deprecation-contracts",
-      "version": "v3.7.1",
-      "reference": "f3202fa1b5097b0af062dc978b32ecf63404e31d"
+      "version": "v3.8.1",
+      "reference": "feb1edf4e546af3b85c5caebe8359a20db230ca3"
     },
     {
       "name": "symfony/html-sanitizer",
-      "version": "v7.4.14",
-      "reference": "c328df69f5b6f44a0d031d757903d955bebb23b3"
+      "version": "v7.4.27",
+      "reference": "7d07cc70e551171e48a9d74bdfaabdf823b0c6a0"
     }
   ]
 }

@@ -7,10 +7,10 @@ from pathlib import Path
 from .deploy_evidence import finish_deployment, verify_staging
 from .deploy_remote import Remote
 from .deploy_transaction import archive_manifest, deploy_transaction
+from .deployment_gate import require_deployment
 from .execution import Execution
 from .files import Object, hash_file
 from .http import validate_http_url
-from .process import run
 
 
 def deploy_from_environment(root: Path, environment: str, archive: Path, *, apply: bool) -> None:
@@ -43,7 +43,7 @@ def deploy_from_environment(root: Path, environment: str, archive: Path, *, appl
             f"{values['DEPLOY_HOST']}:{values['G7_REMOTE_ROOT']}",
             values.get("SAME_TARGET_PROMOTION_APPROVED") == "1",
         )
-    run(["node", "scripts/deployment-gate.mjs", environment, str(archive)], root)
+    require_deployment(root, environment, archive)
     execution = Execution(
         root, f"test-results/harness/deploy-{environment}.json", f"deploy-{environment}"
     )

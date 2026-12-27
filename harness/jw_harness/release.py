@@ -5,6 +5,7 @@ from pathlib import Path
 
 from .files import ROOT, Object, hash_file, object_value, read_object, repository_file, string_value
 from .process import run
+from .readiness import require_readiness
 from .release_remote import create_candidate, promote_candidate, verify_tags
 from .version_policy import validate_version_policy
 
@@ -70,7 +71,7 @@ def publication_gate(
         raise ValueError("Publication requires a clean worktree")
     validate_version_policy(root)
     # Re-evaluate actual artifacts; an old summary file is never sufficient.
-    run(["node", "scripts/stable-readiness-gate.mjs", f"--phase={phase}"], root)
+    require_readiness(root, phase)
     package = read_object(root / "test-results/release/reproducibility.json")
     artifact = repository_file(root, string_value(package.get("artifact")))
     checksum = hash_file(artifact)

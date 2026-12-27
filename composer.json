@@ -5,7 +5,7 @@
   "license": "Apache-2.0",
   "require": {
     "php": "^8.2",
-    "symfony/html-sanitizer": "^7.4.12"
+    "symfony/html-sanitizer": "^7.4.27"
   },
   "autoload": {
     "psr-4": {

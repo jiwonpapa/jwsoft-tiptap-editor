@@ -1,4 +1,9 @@
-import type { Editor, NodeViewRenderer } from "@tiptap/core";
+import type { Node as ProseMirrorNode } from "@tiptap/pm/model";
+import type {
+  Editor,
+  NodeViewRenderer,
+  NodeViewRendererProps,
+} from "@tiptap/core";
 import { NodeSelection } from "@tiptap/pm/state";
 import { normalizeClassTokens } from "@/editor/classTokens";
 
@@ -47,148 +52,163 @@ function installImageInteractions(
   };
 }
 
-export const resizableImageView: NodeViewRenderer = ({
-  node,
-  editor,
-  getPos,
-}) => {
-  let current = node;
-  const dom = document.createElement("figure");
-  const image = document.createElement("img");
-  const caption = document.createElement("figcaption");
-  const handle = createResizeHandle();
-  dom.append(image, caption, handle);
-  let startX = 0,
-    startWidth = 0,
-    parentWidth = 0,
-    percent = 100;
-  let dragging = false;
-  let selected = false;
-  const update = () => {
-    const tokens = normalizeClassTokens(current.attrs.jwClassTokens);
-    dom.className = `${tokens} jwsoft-image-node${selected ? " ProseMirror-selectednode" : ""}`;
-    image.src = String(current.attrs.src ?? "");
-    image.alt = String(current.attrs.alt ?? "");
-    if (current.attrs.title) image.title = String(current.attrs.title);
-    else image.removeAttribute("title");
-    caption.textContent = String(current.attrs.caption ?? "");
-    caption.hidden = !caption.textContent;
-    percent = Number(/jw-image-size-(\d+)/.exec(tokens)?.[1] ?? 100);
-    handle.setAttribute("aria-valuenow", String(percent));
-    handle.setAttribute("aria-valuetext", `${percent}%`);
-    handle.disabled = !editor.isEditable;
+export const resizableImageView: NodeViewRenderer = (props) =>
+  new ResizableImageView(props);
+
+class ResizableImageView {
+  private current: ProseMirrorNode;
+  readonly dom = document.createElement("figure");
+  private readonly image = document.createElement("img");
+  private readonly caption = document.createElement("figcaption");
+  private readonly handle = createResizeHandle();
+  private startX = 0;
+  private startWidth = 0;
+  private parentWidth = 0;
+  private percent = 100;
+  private dragging = false;
+  private selected = false;
+  private readonly editor: Editor;
+  private readonly getPos: NodeViewRendererProps["getPos"];
+  private readonly removeImageInteractions: () => void;
+  constructor({ node, editor, getPos }: NodeViewRendererProps) {
+    this.current = node;
+    this.editor = editor;
+    this.getPos = getPos;
+    this.dom.append(this.image, this.caption, this.handle);
+    this.handle.addEventListener("pointerdown", (event) => {
+      if (!this.editor.isEditable || event.button !== 0) return;
+      event.preventDefault();
+      event.stopPropagation();
+      this.startX = event.clientX;
+      this.startWidth = this.dom.getBoundingClientRect().width;
+      const parent = this.dom.parentElement;
+      const style = parent ? getComputedStyle(parent) : null;
+      this.parentWidth =
+        (parent?.clientWidth ?? this.startWidth) -
+        parseFloat(style?.paddingLeft ?? "0") -
+        parseFloat(style?.paddingRight ?? "0");
+      if (this.parentWidth <= 0) return;
+      this.dragging = true;
+      document.addEventListener("pointermove", this.move);
+      document.addEventListener("pointerup", this.end);
+      document.addEventListener("pointercancel", this.cancel);
+    });
+    this.handle.addEventListener("keydown", (event) => {
+      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key))
+        return;
+      event.preventDefault();
+      event.stopPropagation();
+      this.percent =
+        event.key === "Home"
+          ? 10
+          : event.key === "End"
+            ? 100
+            : Math.min(
+                100,
+                Math.max(
+                  10,
+                  this.percent + (event.key === "ArrowRight" ? 5 : -5),
+                ),
+              );
+      this.commit();
+    });
+    this.removeImageInteractions = installImageInteractions(
+      this.editor,
+      this.dom,
+      this.handle,
+      this.getPos,
+    );
+    this.render();
+  }
+  private render = () => {
+    const tokens = normalizeClassTokens(this.current.attrs.jwClassTokens);
+    this.dom.className = `${tokens} jwsoft-image-node${this.selected ? " ProseMirror-selectednode" : ""}`;
+    this.image.src = String(this.current.attrs.src ?? "");
+    this.image.alt = String(this.current.attrs.alt ?? "");
+    if (this.current.attrs.title)
+      this.image.title = String(this.current.attrs.title);
+    else this.image.removeAttribute("title");
+    this.caption.textContent = String(this.current.attrs.caption ?? "");
+    this.caption.hidden = !this.caption.textContent;
+    this.percent = Number(/jw-image-size-(\d+)/.exec(tokens)?.[1] ?? 100);
+    this.handle.setAttribute("aria-valuenow", String(this.percent));
+    this.handle.setAttribute("aria-valuetext", `${this.percent}%`);
+    this.handle.disabled = !this.editor.isEditable;
   };
-  const commit = () => {
-    const pos = getPos();
-    if (typeof pos !== "number" || !editor.isEditable || editor.isDestroyed)
+  private commit = () => {
+    const pos = this.getPos();
+    if (
+      typeof pos !== "number" ||
+      !this.editor.isEditable ||
+      this.editor.isDestroyed
+    )
       return;
-    const tokens = normalizeClassTokens(current.attrs.jwClassTokens)
+    const tokens = normalizeClassTokens(this.current.attrs.jwClassTokens)
       .split(/\s+/)
       .filter((token) => token && !token.startsWith("jw-image-size-"));
     if (!tokens.includes("jw-image")) tokens.push("jw-image");
     if (!tokens.some((token) => token.startsWith("jw-image-align-")))
       tokens.push("jw-image-align-center");
-    tokens.push(`jw-image-size-${percent}`);
-    editor.view.dispatch(
-      editor.state.tr.setNodeMarkup(pos, undefined, {
-        ...current.attrs,
+    tokens.push(`jw-image-size-${this.percent}`);
+    this.editor.view.dispatch(
+      this.editor.state.tr.setNodeMarkup(pos, undefined, {
+        ...this.current.attrs,
         jwClassTokens: normalizeClassTokens(tokens.join(" ")),
       }),
     );
   };
-  const move = (event: PointerEvent) => {
-    if (!dragging) return;
-    percent = Math.min(
+  private move = (event: PointerEvent) => {
+    if (!this.dragging) return;
+    this.percent = Math.min(
       100,
       Math.max(
         10,
-        Math.round(((startWidth + event.clientX - startX) / parentWidth) * 20) *
-          5,
+        Math.round(
+          ((this.startWidth + event.clientX - this.startX) / this.parentWidth) *
+            20,
+        ) * 5,
       ),
     );
-    dom.style.width = `${percent}%`;
-    handle.setAttribute("aria-valuenow", String(percent));
-    handle.setAttribute("aria-valuetext", `${percent}%`);
+    this.dom.style.width = `${this.percent}%`;
+    this.handle.setAttribute("aria-valuenow", String(this.percent));
+    this.handle.setAttribute("aria-valuetext", `${this.percent}%`);
   };
-  const end = () => {
-    if (!dragging) return;
-    dragging = false;
-    commit();
-    dom.style.removeProperty("width");
-    if (!dom.getAttribute("style")) dom.removeAttribute("style");
-    document.removeEventListener("pointermove", move);
-    document.removeEventListener("pointerup", end);
-    document.removeEventListener("pointercancel", cancel);
+  private end = () => {
+    if (!this.dragging) return;
+    this.dragging = false;
+    this.commit();
+    this.dom.style.removeProperty("width");
+    if (!this.dom.getAttribute("style")) this.dom.removeAttribute("style");
+    document.removeEventListener("pointermove", this.move);
+    document.removeEventListener("pointerup", this.end);
+    document.removeEventListener("pointercancel", this.cancel);
   };
-  const cancel = () => {
-    dragging = false;
-    dom.style.removeProperty("width");
-    if (!dom.getAttribute("style")) dom.removeAttribute("style");
-    document.removeEventListener("pointermove", move);
-    document.removeEventListener("pointerup", end);
-    document.removeEventListener("pointercancel", cancel);
+  private cancel = () => {
+    this.dragging = false;
+    this.dom.style.removeProperty("width");
+    if (!this.dom.getAttribute("style")) this.dom.removeAttribute("style");
+    document.removeEventListener("pointermove", this.move);
+    document.removeEventListener("pointerup", this.end);
+    document.removeEventListener("pointercancel", this.cancel);
   };
-  handle.addEventListener("pointerdown", (event) => {
-    if (!editor.isEditable || event.button !== 0) return;
-    event.preventDefault();
-    event.stopPropagation();
-    startX = event.clientX;
-    startWidth = dom.getBoundingClientRect().width;
-    const parent = dom.parentElement;
-    const style = parent ? getComputedStyle(parent) : null;
-    parentWidth =
-      (parent?.clientWidth ?? startWidth) -
-      parseFloat(style?.paddingLeft ?? "0") -
-      parseFloat(style?.paddingRight ?? "0");
-    if (parentWidth <= 0) return;
-    dragging = true;
-    document.addEventListener("pointermove", move);
-    document.addEventListener("pointerup", end);
-    document.addEventListener("pointercancel", cancel);
-  });
-  handle.addEventListener("keydown", (event) => {
-    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
-    event.preventDefault();
-    event.stopPropagation();
-    percent =
-      event.key === "Home"
-        ? 10
-        : event.key === "End"
-          ? 100
-          : Math.min(
-              100,
-              Math.max(10, percent + (event.key === "ArrowRight" ? 5 : -5)),
-            );
-    commit();
-  });
-  const removeImageInteractions = installImageInteractions(
-    editor,
-    dom,
-    handle,
-    getPos,
-  );
-  update();
-  return {
-    dom,
-    update(next) {
-      if (next.type !== current.type) return false;
-      current = next;
-      update();
-      return true;
-    },
-    selectNode() {
-      selected = true;
-      dom.classList.add("ProseMirror-selectednode");
-    },
-    deselectNode() {
-      selected = false;
-      dom.classList.remove("ProseMirror-selectednode");
-    },
-    stopEvent: (event) => event.target === handle,
-    ignoreMutation: () => true,
-    destroy() {
-      cancel();
-      removeImageInteractions();
-    },
-  };
-};
+  update(next: ProseMirrorNode) {
+    if (next.type !== this.current.type) return false;
+    this.current = next;
+    this.render();
+    return true;
+  }
+  selectNode() {
+    this.selected = true;
+    this.dom.classList.add("ProseMirror-selectednode");
+  }
+  deselectNode() {
+    this.selected = false;
+    this.dom.classList.remove("ProseMirror-selectednode");
+  }
+  stopEvent = (event: Event) => event.target === this.handle;
+  ignoreMutation = () => true;
+  destroy() {
+    this.cancel();
+    this.removeImageInteractions();
+  }
+}

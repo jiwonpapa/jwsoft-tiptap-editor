@@ -84,35 +84,7 @@ function normalizeElement(element: Element): void {
     else element.removeAttribute("class");
   }
 
-  for (const attribute of ["colspan", "rowspan", "width", "height"]) {
-    const value = element.getAttribute(attribute);
-    if (value === null) continue;
-    if (!/^[1-9][0-9]{0,5}$/u.test(value)) element.removeAttribute(attribute);
-    else element.setAttribute(attribute, String(Number(value)));
-  }
-  const start = element.getAttribute("start");
-  if (start !== null) {
-    if (!/^-?[0-9]{1,6}$/u.test(start)) element.removeAttribute("start");
-    else element.setAttribute("start", String(Number(start)));
-  }
-
-  const enumeratedAttributes: Record<string, readonly string[]> = {
-    dir: ["ltr", "rtl", "auto"],
-    loading: ["lazy", "eager"],
-    scope: ["row", "col", "rowgroup", "colgroup"],
-  };
-  for (const [attribute, allowed] of Object.entries(enumeratedAttributes)) {
-    const value = element.getAttribute(attribute)?.toLowerCase();
-    if (!value) continue;
-    if (!allowed.includes(value)) element.removeAttribute(attribute);
-    else element.setAttribute(attribute, value);
-  }
-  const lang = element.getAttribute("lang")?.toLowerCase();
-  if (lang) {
-    if (!/^[a-z]{2,8}(?:-[a-z0-9]{1,8})*$/u.test(lang))
-      element.removeAttribute("lang");
-    else element.setAttribute("lang", lang);
-  }
+  normalizeScalarAttributes(element);
 
   if (
     element.hasAttribute("href") &&
@@ -156,11 +128,7 @@ function normalizeElement(element: Element): void {
     else element.removeAttribute("rel");
   }
 
-  const attributes = [...element.attributes]
-    .map(({ name, value }) => [name, value] as const)
-    .sort(([left], [right]) => left.localeCompare(right));
-  for (const { name } of [...element.attributes]) element.removeAttribute(name);
-  for (const [name, value] of attributes) element.setAttribute(name, value);
+  sortNormalizedAttributes(element);
 }
 
 function cardProviderForHost(provider: string, host: string): boolean {
@@ -376,4 +344,44 @@ export function analyzeLegacyHtml(
     policyChanged,
     editorChanged,
   };
+}
+
+function normalizeScalarAttributes(element: Element): void {
+  for (const attribute of ["colspan", "rowspan", "width", "height"]) {
+    const value = element.getAttribute(attribute);
+    if (value === null) continue;
+    if (!/^[1-9][0-9]{0,5}$/u.test(value)) element.removeAttribute(attribute);
+    else element.setAttribute(attribute, String(Number(value)));
+  }
+  const start = element.getAttribute("start");
+  if (start !== null) {
+    if (!/^-?[0-9]{1,6}$/u.test(start)) element.removeAttribute("start");
+    else element.setAttribute("start", String(Number(start)));
+  }
+
+  const enumeratedAttributes: Record<string, readonly string[]> = {
+    dir: ["ltr", "rtl", "auto"],
+    loading: ["lazy", "eager"],
+    scope: ["row", "col", "rowgroup", "colgroup"],
+  };
+  for (const [attribute, allowed] of Object.entries(enumeratedAttributes)) {
+    const value = element.getAttribute(attribute)?.toLowerCase();
+    if (!value) continue;
+    if (!allowed.includes(value)) element.removeAttribute(attribute);
+    else element.setAttribute(attribute, value);
+  }
+  const lang = element.getAttribute("lang")?.toLowerCase();
+  if (lang) {
+    if (!/^[a-z]{2,8}(?:-[a-z0-9]{1,8})*$/u.test(lang))
+      element.removeAttribute("lang");
+    else element.setAttribute("lang", lang);
+  }
+}
+
+function sortNormalizedAttributes(element: Element): void {
+  const attributes = [...element.attributes]
+    .map(({ name, value }) => [name, value] as const)
+    .sort(([left], [right]) => left.localeCompare(right));
+  for (const { name } of [...element.attributes]) element.removeAttribute(name);
+  for (const [name, value] of attributes) element.setAttribute(name, value);
 }

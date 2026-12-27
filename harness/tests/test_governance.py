@@ -77,3 +77,22 @@ class GovernanceTests(unittest.TestCase):
         self.assertTrue(debt_errors(debt, date(2026, 9, 2)))
         with self.assertRaises(ValueError):
             debt_errors({"src/example.php": {"maxLines": 500}}, date(2026, 9, 2))
+
+    def test_expired_legacy_inventory_still_fails(self) -> None:
+        from unittest.mock import patch
+
+        from harness.jw_harness.files import ROOT
+        from harness.jw_harness.governance import check
+
+        policy: Object = {
+            "files": {},
+            "functions": {},
+            "legacyNode": {"scripts/old.mjs": "legacy"},
+            "migration": {"expires": "2020-01-01"},
+        }
+        with (
+            patch("harness.jw_harness.governance.read_object", return_value=policy),
+            patch("harness.jw_harness.governance.tracked_inputs", return_value=[]),
+        ):
+            with self.assertRaisesRegex(ValueError, "migration has expired"):
+                check(ROOT)

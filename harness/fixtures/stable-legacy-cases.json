@@ -1,0 +1,1697 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Synthetic regression inputs captured from legacy Node tests; never release evidence",
+  "cases": [
+    {
+      "name": "validateDocumentAppearance",
+      "args": [
+        {
+          "themes": [
+            {
+              "theme": "light",
+              "editor": {
+                "h2": {
+                  "fontSize": "26.4px"
+                },
+                "h3": {
+                  "fontSize": "21.6px"
+                },
+                "h4": {
+                  "fontSize": "18.4px"
+                },
+                "span.jw-color-blue": {
+                  "color": "rgb(29, 78, 216)",
+                  "backgroundColor": "rgb(254, 240, 138)"
+                },
+                "p.jw-text-lg": {
+                  "fontSize": "18px",
+                  "lineHeight": "36px"
+                },
+                "ul.jw-task-list": {
+                  "listStyleType": "none",
+                  "paddingInlineStart": "0px"
+                },
+                "td.jw-cell-middle": {
+                  "verticalAlign": "middle",
+                  "borderTopColor": "rgba(0, 0, 0, 0)"
+                },
+                "hr": {
+                  "borderTopWidth": "1px"
+                }
+              },
+              "content": {
+                "h2": {
+                  "fontSize": "26.4px"
+                },
+                "h3": {
+                  "fontSize": "21.6px"
+                },
+                "h4": {
+                  "fontSize": "18.4px"
+                },
+                "span.jw-color-blue": {
+                  "color": "rgb(29, 78, 216)",
+                  "backgroundColor": "rgb(254, 240, 138)"
+                },
+                "p.jw-text-lg": {
+                  "fontSize": "18px",
+                  "lineHeight": "36px"
+                },
+                "ul.jw-task-list": {
+                  "listStyleType": "none",
+                  "paddingInlineStart": "0px"
+                },
+                "td.jw-cell-middle": {
+                  "verticalAlign": "middle",
+                  "borderTopColor": "rgba(0, 0, 0, 0)"
+                },
+                "hr": {
+                  "borderTopWidth": "1px"
+                }
+              }
+            },
+            {
+              "theme": "dark",
+              "editor": {
+                "h2": {
+                  "fontSize": "26.4px"
+                },
+                "h3": {
+                  "fontSize": "21.6px"
+                },
+                "h4": {
+                  "fontSize": "18.4px"
+                },
+                "span.jw-color-blue": {
+                  "color": "rgb(29, 78, 216)",
+                  "backgroundColor": "rgb(254, 240, 138)"
+                },
+                "p.jw-text-lg": {
+                  "fontSize": "18px",
+                  "lineHeight": "36px"
+                },
+                "ul.jw-task-list": {
+                  "listStyleType": "none",
+                  "paddingInlineStart": "0px"
+                },
+                "td.jw-cell-middle": {
+                  "verticalAlign": "middle",
+                  "borderTopColor": "rgba(0, 0, 0, 0)"
+                },
+                "hr": {
+                  "borderTopWidth": "1px"
+                }
+              },
+              "content": {
+                "h2": {
+                  "fontSize": "26.4px"
+                },
+                "h3": {
+                  "fontSize": "21.6px"
+                },
+                "h4": {
+                  "fontSize": "18.4px"
+                },
+                "span.jw-color-blue": {
+                  "color": "rgb(29, 78, 216)",
+                  "backgroundColor": "rgb(254, 240, 138)"
+                },
+                "p.jw-text-lg": {
+                  "fontSize": "18px",
+                  "lineHeight": "36px"
+                },
+                "ul.jw-task-list": {
+                  "listStyleType": "none",
+                  "paddingInlineStart": "0px"
+                },
+                "td.jw-cell-middle": {
+                  "verticalAlign": "middle",
+                  "borderTopColor": "rgba(0, 0, 0, 0)"
+                },
+                "hr": {
+                  "borderTopWidth": "1px"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "files": [],
+      "accepted": true
+    },
+    {
+      "name": "validateDocumentAppearance",
+      "args": [{}],
+      "files": [],
+      "accepted": false,
+      "error": "document light editor/view presentation differs or is missing"
+    },
+    {
+      "name": "validateDocumentAppearance",
+      "args": [
+        {
+          "themes": [
+            {
+              "theme": "light",
+              "editor": {
+                "h2": {
+                  "fontSize": "26.4px"
+                },
+                "h3": {
+                  "fontSize": "21.6px"
+                },
+                "h4": {
+                  "fontSize": "18.4px"
+                },
+                "span.jw-color-blue": {
+                  "color": "rgb(29, 78, 216)",
+                  "backgroundColor": "rgb(254, 240, 138)"
+                },
+                "p.jw-text-lg": {
+                  "fontSize": "18px",
+                  "lineHeight": "36px"
+                },
+                "ul.jw-task-list": {
+                  "listStyleType": "none",
+                  "paddingInlineStart": "0px"
+                },
+                "td.jw-cell-middle": {
+                  "verticalAlign": "middle",
+                  "borderTopColor": "rgba(0, 0, 0, 0)"
+                },
+                "hr": {
+                  "borderTopWidth": "1px"
+                }
+              },
+              "content": {
+                "h2": {
+                  "fontSize": "26.4px"
+                },
+                "h3": {
+                  "fontSize": "21.6px"
+                },
+                "h4": {
+                  "fontSize": "18.4px"
+                },
+                "span.jw-color-blue": {
+                  "color": "rgb(29, 78, 216)",
+                  "backgroundColor": "rgb(254, 240, 138)"
+                },
+                "p.jw-text-lg": {
+                  "fontSize": "18px",
+                  "lineHeight": "36px"
+                },
+                "ul.jw-task-list": {
+                  "listStyleType": "none",
+                  "paddingInlineStart": "0px"
+                },
+                "td.jw-cell-middle": {
+                  "verticalAlign": "middle",
+                  "borderTopColor": "rgba(0, 0, 0, 0)"
+                },
+                "hr": {
+                  "borderTopWidth": "1px"
+                }
+              }
+            },
+            {
+              "theme": "dark",
+              "editor": {
+                "h2": {
+                  "fontSize": "26.4px"
+                },
+                "h3": {
+                  "fontSize": "21.6px"
+                },
+                "h4": {
+                  "fontSize": "18.4px"
+                },
+                "span.jw-color-blue": {
+                  "color": "rgb(29, 78, 216)",
+                  "backgroundColor": "rgb(254, 240, 138)"
+                },
+                "p.jw-text-lg": {
+                  "fontSize": "18px",
+                  "lineHeight": "36px"
+                },
+                "ul.jw-task-list": {
+                  "listStyleType": "none",
+                  "paddingInlineStart": "0px"
+                },
+                "td.jw-cell-middle": {
+                  "verticalAlign": "middle",
+                  "borderTopColor": "rgba(0, 0, 0, 0)"
+                },
+                "hr": {
+                  "borderTopWidth": "1px"
+                }
+              },
+              "content": {
+                "h2": {
+                  "fontSize": "16px"
+                },
+                "h3": {
+                  "fontSize": "21.6px"
+                },
+                "h4": {
+                  "fontSize": "18.4px"
+                },
+                "span.jw-color-blue": {
+                  "color": "rgb(29, 78, 216)",
+                  "backgroundColor": "rgb(254, 240, 138)"
+                },
+                "p.jw-text-lg": {
+                  "fontSize": "18px",
+                  "lineHeight": "36px"
+                },
+                "ul.jw-task-list": {
+                  "listStyleType": "none",
+                  "paddingInlineStart": "0px"
+                },
+                "td.jw-cell-middle": {
+                  "verticalAlign": "middle",
+                  "borderTopColor": "rgba(0, 0, 0, 0)"
+                },
+                "hr": {
+                  "borderTopWidth": "1px"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "files": [],
+      "accepted": false,
+      "error": "document dark editor/view presentation differs or is missing"
+    },
+    {
+      "name": "validateDocumentAppearance",
+      "args": [
+        {
+          "themes": [
+            {
+              "theme": "light",
+              "editor": {
+                "h2": {
+                  "fontSize": "26.4px"
+                },
+                "h3": {
+                  "fontSize": "21.6px"
+                },
+                "h4": {
+                  "fontSize": "18.4px"
+                },
+                "span.jw-color-blue": {
+                  "color": "rgb(32, 36, 43)",
+                  "backgroundColor": "rgb(254, 240, 138)"
+                },
+                "p.jw-text-lg": {
+                  "fontSize": "18px",
+                  "lineHeight": "36px"
+                },
+                "ul.jw-task-list": {
+                  "listStyleType": "none",
+                  "paddingInlineStart": "0px"
+                },
+                "td.jw-cell-middle": {
+                  "verticalAlign": "middle",
+                  "borderTopColor": "rgba(0, 0, 0, 0)"
+                },
+                "hr": {
+                  "borderTopWidth": "1px"
+                }
+              },
+              "content": {
+                "h2": {
+                  "fontSize": "26.4px"
+                },
+                "h3": {
+                  "fontSize": "21.6px"
+                },
+                "h4": {
+                  "fontSize": "18.4px"
+                },
+                "span.jw-color-blue": {
+                  "color": "rgb(32, 36, 43)",
+                  "backgroundColor": "rgb(254, 240, 138)"
+                },
+                "p.jw-text-lg": {
+                  "fontSize": "18px",
+                  "lineHeight": "36px"
+                },
+                "ul.jw-task-list": {
+                  "listStyleType": "none",
+                  "paddingInlineStart": "0px"
+                },
+                "td.jw-cell-middle": {
+                  "verticalAlign": "middle",
+                  "borderTopColor": "rgba(0, 0, 0, 0)"
+                },
+                "hr": {
+                  "borderTopWidth": "1px"
+                }
+              }
+            },
+            {
+              "theme": "dark",
+              "editor": {
+                "h2": {
+                  "fontSize": "26.4px"
+                },
+                "h3": {
+                  "fontSize": "21.6px"
+                },
+                "h4": {
+                  "fontSize": "18.4px"
+                },
+                "span.jw-color-blue": {
+                  "color": "rgb(32, 36, 43)",
+                  "backgroundColor": "rgb(254, 240, 138)"
+                },
+                "p.jw-text-lg": {
+                  "fontSize": "18px",
+                  "lineHeight": "36px"
+                },
+                "ul.jw-task-list": {
+                  "listStyleType": "none",
+                  "paddingInlineStart": "0px"
+                },
+                "td.jw-cell-middle": {
+                  "verticalAlign": "middle",
+                  "borderTopColor": "rgba(0, 0, 0, 0)"
+                },
+                "hr": {
+                  "borderTopWidth": "1px"
+                }
+              },
+              "content": {
+                "h2": {
+                  "fontSize": "26.4px"
+                },
+                "h3": {
+                  "fontSize": "21.6px"
+                },
+                "h4": {
+                  "fontSize": "18.4px"
+                },
+                "span.jw-color-blue": {
+                  "color": "rgb(32, 36, 43)",
+                  "backgroundColor": "rgb(254, 240, 138)"
+                },
+                "p.jw-text-lg": {
+                  "fontSize": "18px",
+                  "lineHeight": "36px"
+                },
+                "ul.jw-task-list": {
+                  "listStyleType": "none",
+                  "paddingInlineStart": "0px"
+                },
+                "td.jw-cell-middle": {
+                  "verticalAlign": "middle",
+                  "borderTopColor": "rgba(0, 0, 0, 0)"
+                },
+                "hr": {
+                  "borderTopWidth": "1px"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "files": [],
+      "accepted": false,
+      "error": "document light headings or explicit tokens are not rendered"
+    },
+    {
+      "name": "validateFunctionalAudit",
+      "args": [
+        {
+          "observations": {
+            "multilingual": {
+              "rapidSwitchSavedBoth": true,
+              "productId": 101
+            },
+            "emptyBody": {
+              "rejectedRequests": 18,
+              "contentHashesPreserved": true
+            },
+            "images": {
+              "public": {
+                "postId": 1,
+                "loadedWidth": 640,
+                "savedAndReopened": true
+              },
+              "admin": {
+                "postId": 1,
+                "loadedWidth": 640,
+                "savedAndReopened": true
+              },
+              "invalidRejected": true,
+              "retryRejected": true
+            },
+            "mp4": {
+              "postId": 2,
+              "filename": "clip.mp4",
+              "controls": true,
+              "duration": 12,
+              "timeBefore": 0,
+              "timeAfter": 5,
+              "rangeStatus": 206
+            },
+            "urls": {
+              "typedYoutubeCount": 1,
+              "socialCardCount": 1,
+              "savedAndReopened": true,
+              "failedOriginalLinkCount": 1,
+              "failedCardCount": 0
+            }
+          }
+        }
+      ],
+      "files": [],
+      "accepted": true
+    },
+    {
+      "name": "validateFunctionalAudit",
+      "args": [{}],
+      "files": [],
+      "accepted": false,
+      "error": "actual rapid multilingual switching save proof is missing"
+    },
+    {
+      "name": "validateFunctionalAudit",
+      "args": [
+        {
+          "observations": {
+            "multilingual": {
+              "rapidSwitchSavedBoth": true,
+              "productId": 101
+            },
+            "emptyBody": {
+              "rejectedRequests": 18,
+              "contentHashesPreserved": true
+            },
+            "images": {
+              "public": {
+                "postId": 1,
+                "loadedWidth": 640,
+                "savedAndReopened": true
+              },
+              "admin": {
+                "postId": 1,
+                "loadedWidth": 640,
+                "savedAndReopened": true
+              },
+              "invalidRejected": true,
+              "retryRejected": true
+            },
+            "mp4": {
+              "postId": 2,
+              "filename": "clip.mp4",
+              "controls": true,
+              "duration": 12,
+              "timeBefore": 0,
+              "timeAfter": 0,
+              "rangeStatus": 206
+            },
+            "urls": {
+              "typedYoutubeCount": 1,
+              "socialCardCount": 1,
+              "savedAndReopened": true,
+              "failedOriginalLinkCount": 1,
+              "failedCardCount": 0
+            }
+          }
+        }
+      ],
+      "files": [],
+      "accepted": false,
+      "error": "actual MP4 upload, playback, filename or Range proof is missing"
+    },
+    {
+      "name": "validateFunctionalAudit",
+      "args": [
+        {
+          "observations": {
+            "multilingual": {
+              "rapidSwitchSavedBoth": true,
+              "productId": 101
+            },
+            "emptyBody": {
+              "rejectedRequests": 18,
+              "contentHashesPreserved": true
+            },
+            "images": {
+              "public": {
+                "postId": 1,
+                "loadedWidth": 640,
+                "savedAndReopened": true
+              },
+              "admin": {
+                "postId": 1,
+                "loadedWidth": 640,
+                "savedAndReopened": true
+              },
+              "invalidRejected": true,
+              "retryRejected": true
+            },
+            "mp4": {
+              "postId": 2,
+              "filename": "clip.mp4",
+              "controls": true,
+              "duration": 12,
+              "timeBefore": 0,
+              "timeAfter": 5,
+              "rangeStatus": 206
+            },
+            "urls": {
+              "typedYoutubeCount": 1,
+              "socialCardCount": 1,
+              "savedAndReopened": true,
+              "failedOriginalLinkCount": 1,
+              "failedCardCount": 1
+            }
+          }
+        }
+      ],
+      "files": [],
+      "accepted": false,
+      "error": "actual automatic URL success/failure roundtrip proof is missing"
+    },
+    {
+      "name": "validateStableArtifact",
+      "args": [
+        {
+          "root": ".",
+          "version": "0.1.0-alpha.21",
+          "fingerprint": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "runtimeSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "imageEditorRuntimeSha256": "db125a8d24c09fbf4565b31b37eefebd1fce969bf272ac789043e48095091307",
+          "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "test-results/parity/browser/editor-image-editing-chromium-desktop.json"
+      ],
+      "files": [
+        {
+          "path": "dist/js/image-editor.iife.js",
+          "base64": "aW1hZ2UgZWRpdG9yIHJ1bnRpbWU="
+        },
+        {
+          "path": "test-results/parity/browser/editor-image-editing-chromium-desktop.json",
+          "base64": "eyJzdGF0dXMiOiJwYXNzIiwicGx1Z2luVmVyc2lvbiI6IjAuMS4wLWFscGhhLjIxIiwic291cmNlQ29tbWl0IjoiY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjYyIsIm9ic2VydmVkQXQiOiIyMDI2LTA4LTMwVDAwOjAwOjAwWiIsInJ1bnRpbWVTaGEyNTYiOiJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiIiwiaW1hZ2VFZGl0b3JSdW50aW1lU2hhMjU2IjoiZGIxMjVhOGQyNGMwOWZiZjQ1NjViMzFiMzdlZWZlYmQxZmNlOTY5YmYyNzJhYzc4OTA0M2U0ODA5NTA5MTMwNyJ9"
+        }
+      ],
+      "accepted": false,
+      "error": "Command failed: /Users/neojins/.codex/worktrees/jw-editor-local-validation/jwsoft-tiptap-editor/.venv/bin/python -m harness.jw_harness validate-execution --root /private/var/folders/xf/jdln7xp96rs_yyl5c03rl68c0000gn/T/jwsoft-stable-evidence-3bSflw --artifact test-results/parity/browser/editor-image-editing-chromium-desktop.json --fingerprint ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\n[jwsoft] BLOCKED: [Errno 2] No such file or directory: '/private/var/folders/xf/jdln7xp96rs_yyl5c03rl68c0000gn/T/jwsoft-stable-evidence-3bSflw/test-results/harness'\n"
+    },
+    {
+      "name": "validateStableArtifact",
+      "args": [
+        {
+          "root": ".",
+          "version": "0.1.0-alpha.21",
+          "fingerprint": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "runtimeSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "imageEditorRuntimeSha256": "db125a8d24c09fbf4565b31b37eefebd1fce969bf272ac789043e48095091307",
+          "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "test-results/parity/browser/editor-image-editing-chromium-desktop.json"
+      ],
+      "files": [
+        {
+          "path": "dist/js/image-editor.iife.js",
+          "base64": "aW1hZ2UgZWRpdG9yIHJ1bnRpbWU="
+        },
+        {
+          "path": "test-results/parity/browser/editor-image-editing-chromium-desktop.json",
+          "base64": "eyJzdGF0dXMiOiJwYXNzIiwicGx1Z2luVmVyc2lvbiI6IjAuMS4wLWFscGhhLjIxIiwic291cmNlQ29tbWl0IjoiY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjYyIsIm9ic2VydmVkQXQiOiIyMDI2LTA4LTMwVDAwOjAwOjAwWiIsInJ1bnRpbWVTaGEyNTYiOiJjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjIiwiaW1hZ2VFZGl0b3JSdW50aW1lU2hhMjU2IjoiZGIxMjVhOGQyNGMwOWZiZjQ1NjViMzFiMzdlZWZlYmQxZmNlOTY5YmYyNzJhYzc4OTA0M2U0ODA5NTA5MTMwNyJ9"
+        }
+      ],
+      "accepted": false,
+      "error": "browser runtime bundle is missing or stale"
+    },
+    {
+      "name": "validateStableArtifact",
+      "args": [
+        {
+          "root": ".",
+          "version": "0.1.0-alpha.21",
+          "fingerprint": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "runtimeSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "imageEditorRuntimeSha256": "db125a8d24c09fbf4565b31b37eefebd1fce969bf272ac789043e48095091307",
+          "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "test-results/parity/browser/editor-image-editing-chromium-desktop.json"
+      ],
+      "files": [
+        {
+          "path": "dist/js/image-editor.iife.js",
+          "base64": "aW1hZ2UgZWRpdG9yIHJ1bnRpbWU="
+        },
+        {
+          "path": "test-results/parity/browser/editor-image-editing-chromium-desktop.json",
+          "base64": "eyJzdGF0dXMiOiJwYXNzIiwicGx1Z2luVmVyc2lvbiI6IjAuMS4wLWFscGhhLjIxIiwic291cmNlQ29tbWl0IjoiY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjYyIsIm9ic2VydmVkQXQiOiIyMDI2LTA4LTMwVDAwOjAwOjAwWiIsInJ1bnRpbWVTaGEyNTYiOiJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiIiwiaW1hZ2VFZGl0b3JSdW50aW1lU2hhMjU2IjoiZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZCJ9"
+        }
+      ],
+      "accepted": false,
+      "error": "image editor runtime bundle is missing or stale"
+    },
+    {
+      "name": "validateStableArtifact",
+      "args": [
+        {
+          "root": ".",
+          "version": "0.1.0-alpha.21",
+          "fingerprint": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "runtimeSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "imageEditorRuntimeSha256": "db125a8d24c09fbf4565b31b37eefebd1fce969bf272ac789043e48095091307",
+          "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "test-results/parity/browser/editor-image-editing-chromium-desktop.json"
+      ],
+      "files": [
+        {
+          "path": "dist/js/image-editor.iife.js",
+          "base64": "aW1hZ2UgZWRpdG9yIHJ1bnRpbWU="
+        },
+        {
+          "path": "test-results/parity/browser/editor-image-editing-chromium-desktop.json",
+          "base64": "eyJzdGF0dXMiOiJwYXNzIiwicGx1Z2luVmVyc2lvbiI6IjAuMS4wLWFscGhhLjIxIiwic291cmNlQ29tbWl0IjoiY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjYyIsIm9ic2VydmVkQXQiOiIyMDI2LTA4LTMwVDAwOjAwOjAwWiIsImltYWdlRWRpdG9yUnVudGltZVNoYTI1NiI6ImRiMTI1YThkMjRjMDlmYmY0NTY1YjMxYjM3ZWVmZWJkMWZjZTk2OWJmMjcyYWM3ODkwNDNlNDgwOTUwOTEzMDciLCJwbHVnaW5QYWNrYWdlU2hhMjU2IjoiYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSJ9"
+        }
+      ],
+      "accepted": false,
+      "error": "browser runtime bundle is missing or stale"
+    },
+    {
+      "name": "validateStableArtifact",
+      "args": [
+        {
+          "root": ".",
+          "version": "0.1.0-alpha.21",
+          "fingerprint": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "runtimeSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "imageEditorRuntimeSha256": "db125a8d24c09fbf4565b31b37eefebd1fce969bf272ac789043e48095091307",
+          "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "test-results/parity/browser/editor-image-editing-chromium-desktop.json"
+      ],
+      "files": [
+        {
+          "path": "dist/js/image-editor.iife.js",
+          "base64": "aW1hZ2UgZWRpdG9yIHJ1bnRpbWU="
+        },
+        {
+          "path": "test-results/parity/browser/editor-image-editing-chromium-desktop.json",
+          "base64": "eyJzdGF0dXMiOiJwYXNzIiwicGx1Z2luVmVyc2lvbiI6IjAuMS4wLWFscGhhLjIxIiwic291cmNlQ29tbWl0IjoiY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjYyIsInJ1bnRpbWVTaGEyNTYiOiJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiIiwiaW1hZ2VFZGl0b3JSdW50aW1lU2hhMjU2IjoiZGIxMjVhOGQyNGMwOWZiZjQ1NjViMzFiMzdlZWZlYmQxZmNlOTY5YmYyNzJhYzc4OTA0M2U0ODA5NTA5MTMwNyJ9"
+        }
+      ],
+      "accepted": false,
+      "error": "browser observation time is missing"
+    },
+    {
+      "name": "validateStableArtifact",
+      "args": [
+        {
+          "root": ".",
+          "version": "0.1.0-alpha.21",
+          "fingerprint": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "runtimeSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "imageEditorRuntimeSha256": "db125a8d24c09fbf4565b31b37eefebd1fce969bf272ac789043e48095091307",
+          "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "test-results/parity/browser/editor-ime.json"
+      ],
+      "files": [
+        {
+          "path": "dist/js/image-editor.iife.js",
+          "base64": "aW1hZ2UgZWRpdG9yIHJ1bnRpbWU="
+        },
+        {
+          "path": "test-results/parity/browser/editor-ime.json",
+          "base64": "eyJzdGF0dXMiOiJwYXNzIiwicGx1Z2luVmVyc2lvbiI6IjAuMS4wLWFscGhhLjE4Iiwic291cmNlQ29tbWl0IjoiY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjYyIsIm9ic2VydmVkQXQiOiIyMDI2LTA4LTMwVDAwOjAwOjAwWiIsInJ1bnRpbWVTaGEyNTYiOiJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiIiwiaW1hZ2VFZGl0b3JSdW50aW1lU2hhMjU2IjoiZGIxMjVhOGQyNGMwOWZiZjQ1NjViMzFiMzdlZWZlYmQxZmNlOTY5YmYyNzJhYzc4OTA0M2U0ODA5NTA5MTMwNyJ9"
+        }
+      ],
+      "accepted": false,
+      "error": "browser plugin version is stale"
+    },
+    {
+      "name": "validateStableArtifact",
+      "args": [
+        {
+          "root": ".",
+          "version": "0.1.0-alpha.21",
+          "fingerprint": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "runtimeSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "imageEditorRuntimeSha256": "db125a8d24c09fbf4565b31b37eefebd1fce969bf272ac789043e48095091307",
+          "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "test-results/parity/browser/public-board.json"
+      ],
+      "files": [
+        {
+          "path": "dist/js/image-editor.iife.js",
+          "base64": "aW1hZ2UgZWRpdG9yIHJ1bnRpbWU="
+        },
+        {
+          "path": "test-results/parity/browser/board.png",
+          "base64": "c3ludGhldGljIHNjcmVlbnNob3QgZml4dHVyZSwgbm90IHJlbGVhc2UgZXZpZGVuY2U="
+        },
+        {
+          "path": "test-results/parity/browser/public-board.json",
+          "base64": "eyJzdGF0dXMiOiJwYXNzIiwicGx1Z2luVmVyc2lvbiI6IjAuMS4wLWFscGhhLjIxIiwic291cmNlQ29tbWl0IjoiY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjYyIsIm9ic2VydmVkQXQiOiIyMDI2LTA4LTMwVDAwOjAwOjAwWiIsInJ1bnRpbWVTaGEyNTYiOiJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiIiwiaW1hZ2VFZGl0b3JSdW50aW1lU2hhMjU2IjoiZGIxMjVhOGQyNGMwOWZiZjQ1NjViMzFiMzdlZWZlYmQxZmNlOTY5YmYyNzJhYzc4OTA0M2U0ODA5NTA5MTMwNyIsInNjcmVlbnNob3RzIjpbeyJmaWxlIjoidGVzdC1yZXN1bHRzL3Bhcml0eS9icm93c2VyL2JvYXJkLnBuZyIsInNoYTI1NiI6IjBkMGQ3ZjAwNjhjMmU0Nzc0MDE5YjFlNmYwODFiY2YzZmIyM2Y3YTVhMDhkZGIxZjg2MzVmNmFjNzgwNzI4ZjAifV0sInBsdWdpblBhY2thZ2VTaGEyNTYiOiJhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn0="
+        }
+      ],
+      "accepted": false,
+      "error": "Command failed: /Users/neojins/.codex/worktrees/jw-editor-local-validation/jwsoft-tiptap-editor/.venv/bin/python -m harness.jw_harness validate-execution --root /private/var/folders/xf/jdln7xp96rs_yyl5c03rl68c0000gn/T/jwsoft-stable-evidence-lZP0br --artifact test-results/parity/browser/public-board.json --fingerprint ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\n[jwsoft] BLOCKED: [Errno 2] No such file or directory: '/private/var/folders/xf/jdln7xp96rs_yyl5c03rl68c0000gn/T/jwsoft-stable-evidence-lZP0br/test-results/harness'\n"
+    },
+    {
+      "name": "validateStableArtifact",
+      "args": [
+        {
+          "root": ".",
+          "version": "0.1.0-alpha.21",
+          "fingerprint": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "runtimeSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "imageEditorRuntimeSha256": "db125a8d24c09fbf4565b31b37eefebd1fce969bf272ac789043e48095091307",
+          "artifactSha256": null
+        },
+        "test-results/parity/browser/public-board.json"
+      ],
+      "files": [
+        {
+          "path": "dist/js/image-editor.iife.js",
+          "base64": "aW1hZ2UgZWRpdG9yIHJ1bnRpbWU="
+        },
+        {
+          "path": "test-results/parity/browser/board.png",
+          "base64": "c3ludGhldGljIHNjcmVlbnNob3QgZml4dHVyZSwgbm90IHJlbGVhc2UgZXZpZGVuY2U="
+        },
+        {
+          "path": "test-results/parity/browser/public-board.json",
+          "base64": "eyJzdGF0dXMiOiJwYXNzIiwicGx1Z2luVmVyc2lvbiI6IjAuMS4wLWFscGhhLjIxIiwic291cmNlQ29tbWl0IjoiY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjYyIsIm9ic2VydmVkQXQiOiIyMDI2LTA4LTMwVDAwOjAwOjAwWiIsInJ1bnRpbWVTaGEyNTYiOiJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiIiwiaW1hZ2VFZGl0b3JSdW50aW1lU2hhMjU2IjoiZGIxMjVhOGQyNGMwOWZiZjQ1NjViMzFiMzdlZWZlYmQxZmNlOTY5YmYyNzJhYzc4OTA0M2U0ODA5NTA5MTMwNyIsInNjcmVlbnNob3RzIjpbeyJmaWxlIjoidGVzdC1yZXN1bHRzL3Bhcml0eS9icm93c2VyL2JvYXJkLnBuZyIsInNoYTI1NiI6IjBkMGQ3ZjAwNjhjMmU0Nzc0MDE5YjFlNmYwODFiY2YzZmIyM2Y3YTVhMDhkZGIxZjg2MzVmNmFjNzgwNzI4ZjAifV0sInBsdWdpblBhY2thZ2VTaGEyNTYiOiJhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn0="
+        }
+      ],
+      "accepted": false,
+      "error": "evidence does not match a current reproducible package"
+    },
+    {
+      "name": "validateStableArtifact",
+      "args": [
+        {
+          "root": ".",
+          "version": "0.1.0-alpha.21",
+          "fingerprint": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "runtimeSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "imageEditorRuntimeSha256": "db125a8d24c09fbf4565b31b37eefebd1fce969bf272ac789043e48095091307",
+          "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "test-results/parity/browser/public-board.json"
+      ],
+      "files": [
+        {
+          "path": "dist/js/image-editor.iife.js",
+          "base64": "aW1hZ2UgZWRpdG9yIHJ1bnRpbWU="
+        },
+        {
+          "path": "test-results/parity/browser/board.png",
+          "base64": "c3ludGhldGljIHNjcmVlbnNob3QgZml4dHVyZSwgbm90IHJlbGVhc2UgZXZpZGVuY2U="
+        },
+        {
+          "path": "test-results/parity/browser/public-board.json",
+          "base64": "eyJzdGF0dXMiOiJwYXNzIiwicGx1Z2luVmVyc2lvbiI6IjAuMS4wLWFscGhhLjIxIiwic291cmNlQ29tbWl0IjoiY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjYyIsIm9ic2VydmVkQXQiOiIyMDI2LTA4LTMwVDAwOjAwOjAwWiIsInJ1bnRpbWVTaGEyNTYiOiJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiIiwiaW1hZ2VFZGl0b3JSdW50aW1lU2hhMjU2IjoiZGIxMjVhOGQyNGMwOWZiZjQ1NjViMzFiMzdlZWZlYmQxZmNlOTY5YmYyNzJhYzc4OTA0M2U0ODA5NTA5MTMwNyIsInNjcmVlbnNob3RzIjpbeyJmaWxlIjoidGVzdC1yZXN1bHRzL3Bhcml0eS9icm93c2VyL2JvYXJkLnBuZyIsInNoYTI1NiI6IjBkMGQ3ZjAwNjhjMmU0Nzc0MDE5YjFlNmYwODFiY2YzZmIyM2Y3YTVhMDhkZGIxZjg2MzVmNmFjNzgwNzI4ZjAifV0sInBsdWdpblBhY2thZ2VTaGEyNTYiOiJkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkIn0="
+        }
+      ],
+      "accepted": false,
+      "error": "evidence does not match a current reproducible package"
+    },
+    {
+      "name": "validateStableArtifact",
+      "args": [
+        {
+          "root": ".",
+          "version": "0.1.0-alpha.21",
+          "fingerprint": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "runtimeSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "imageEditorRuntimeSha256": "db125a8d24c09fbf4565b31b37eefebd1fce969bf272ac789043e48095091307",
+          "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "test-results/parity/browser/public-board.json"
+      ],
+      "files": [
+        {
+          "path": "dist/js/image-editor.iife.js",
+          "base64": "aW1hZ2UgZWRpdG9yIHJ1bnRpbWU="
+        },
+        {
+          "path": "test-results/parity/browser/board.png",
+          "base64": "Y2hhbmdlZCBzY3JlZW5zaG90"
+        },
+        {
+          "path": "test-results/parity/browser/public-board.json",
+          "base64": "eyJzdGF0dXMiOiJwYXNzIiwicGx1Z2luVmVyc2lvbiI6IjAuMS4wLWFscGhhLjIxIiwic291cmNlQ29tbWl0IjoiY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjYyIsIm9ic2VydmVkQXQiOiIyMDI2LTA4LTMwVDAwOjAwOjAwWiIsInJ1bnRpbWVTaGEyNTYiOiJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiIiwiaW1hZ2VFZGl0b3JSdW50aW1lU2hhMjU2IjoiZGIxMjVhOGQyNGMwOWZiZjQ1NjViMzFiMzdlZWZlYmQxZmNlOTY5YmYyNzJhYzc4OTA0M2U0ODA5NTA5MTMwNyIsInBsdWdpblBhY2thZ2VTaGEyNTYiOiJhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIiwic2NyZWVuc2hvdHMiOlt7ImZpbGUiOiJ0ZXN0LXJlc3VsdHMvcGFyaXR5L2Jyb3dzZXIvYm9hcmQucG5nIiwic2hhMjU2IjoiZjZmM2Q3ODFjMTEzZjNmOTMyNDViYjEwMTY5MGNhY2UwZTY3OTFkMWZkYWI2MmEyZTU1OTAwMjcwOGZkZTZhYiJ9XX0="
+        }
+      ],
+      "accepted": false,
+      "error": "browser screenshot digest mismatch"
+    },
+    {
+      "name": "validateStableArtifact",
+      "args": [
+        {
+          "root": ".",
+          "version": "0.1.0-alpha.21",
+          "fingerprint": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "runtimeSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "imageEditorRuntimeSha256": "db125a8d24c09fbf4565b31b37eefebd1fce969bf272ac789043e48095091307",
+          "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "test-results/parity/browser/public-board.json"
+      ],
+      "files": [
+        {
+          "path": "dist/js/image-editor.iife.js",
+          "base64": "aW1hZ2UgZWRpdG9yIHJ1bnRpbWU="
+        },
+        {
+          "path": "test-results/parity/browser/public-board.json",
+          "base64": "eyJzdGF0dXMiOiJwYXNzIiwicGx1Z2luVmVyc2lvbiI6IjAuMS4wLWFscGhhLjIxIiwic291cmNlQ29tbWl0IjoiY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjYyIsIm9ic2VydmVkQXQiOiIyMDI2LTA4LTMwVDAwOjAwOjAwWiIsInJ1bnRpbWVTaGEyNTYiOiJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiIiwiaW1hZ2VFZGl0b3JSdW50aW1lU2hhMjU2IjoiZGIxMjVhOGQyNGMwOWZiZjQ1NjViMzFiMzdlZWZlYmQxZmNlOTY5YmYyNzJhYzc4OTA0M2U0ODA5NTA5MTMwNyIsInBsdWdpblBhY2thZ2VTaGEyNTYiOiJhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIiwic2NyZWVuc2hvdHMiOlt7ImZpbGUiOiJ0ZXN0LXJlc3VsdHMvcGFyaXR5L2Jyb3dzZXIvYm9hcmQucG5nIiwic2hhMjU2IjoiZjZmM2Q3ODFjMTEzZjNmOTMyNDViYjEwMTY5MGNhY2UwZTY3OTFkMWZkYWI2MmEyZTU1OTAwMjcwOGZkZTZhYiJ9XX0="
+        }
+      ],
+      "accepted": false,
+      "error": "missing or out-of-root evidence: test-results/parity/browser/board.png"
+    },
+    {
+      "name": "validateStableArtifact",
+      "args": [
+        {
+          "root": ".",
+          "version": "0.1.0-alpha.21",
+          "fingerprint": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "runtimeSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "imageEditorRuntimeSha256": "db125a8d24c09fbf4565b31b37eefebd1fce969bf272ac789043e48095091307",
+          "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "test-results/parity/browser/public-board.json"
+      ],
+      "files": [
+        {
+          "path": "dist/js/image-editor.iife.js",
+          "base64": "aW1hZ2UgZWRpdG9yIHJ1bnRpbWU="
+        },
+        {
+          "path": "test-results/parity/browser/public-board.json",
+          "base64": "eyJzdGF0dXMiOiJwYXNzIiwicGx1Z2luVmVyc2lvbiI6IjAuMS4wLWFscGhhLjIxIiwic291cmNlQ29tbWl0IjoiY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjYyIsIm9ic2VydmVkQXQiOiIyMDI2LTA4LTMwVDAwOjAwOjAwWiIsInJ1bnRpbWVTaGEyNTYiOiJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiIiwiaW1hZ2VFZGl0b3JSdW50aW1lU2hhMjU2IjoiZGIxMjVhOGQyNGMwOWZiZjQ1NjViMzFiMzdlZWZlYmQxZmNlOTY5YmYyNzJhYzc4OTA0M2U0ODA5NTA5MTMwNyIsInBsdWdpblBhY2thZ2VTaGEyNTYiOiJhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIiwic2NyZWVuc2hvdHMiOltdfQ=="
+        }
+      ],
+      "accepted": false,
+      "error": "G7 browser screenshots are missing"
+    },
+    {
+      "name": "validateMobileLayout",
+      "args": [
+        {
+          "viewport": {
+            "width": 412,
+            "height": 800
+          },
+          "theme": "dark",
+          "toolbarClientWidth": 390,
+          "toolbarScrollWidth": 390,
+          "bodyScrollWidth": 412
+        }
+      ],
+      "files": [],
+      "accepted": true
+    },
+    {
+      "name": "validateMobileLayout",
+      "args": [
+        {
+          "viewport": {
+            "width": 412,
+            "height": 800
+          },
+          "theme": "dark",
+          "toolbarClientWidth": 390,
+          "toolbarScrollWidth": 600,
+          "bodyScrollWidth": 412
+        }
+      ],
+      "files": [],
+      "accepted": false,
+      "error": "mobile toolbar must not overflow horizontally"
+    },
+    {
+      "name": "validateMobileLayout",
+      "args": [
+        {
+          "viewport": {
+            "width": 412,
+            "height": 800
+          },
+          "theme": "dark",
+          "toolbarClientWidth": 390,
+          "toolbarScrollWidth": 390,
+          "bodyScrollWidth": 500
+        }
+      ],
+      "files": [],
+      "accepted": false,
+      "error": "mobile page must not overflow horizontally"
+    },
+    {
+      "name": "validateMobileLayout",
+      "args": [
+        {
+          "viewport": {
+            "width": 412,
+            "height": 800
+          },
+          "theme": "light",
+          "toolbarClientWidth": 390,
+          "toolbarScrollWidth": 390,
+          "bodyScrollWidth": 412
+        }
+      ],
+      "files": [],
+      "accepted": false,
+      "error": "mobile dark viewport is outside the supported range"
+    },
+    {
+      "name": "validateMobileLayout",
+      "args": [
+        {
+          "viewport": {
+            "width": 412,
+            "height": 800
+          },
+          "theme": "dark",
+          "toolbarClientWidth": 390,
+          "toolbarScrollWidth": 390
+        }
+      ],
+      "files": [],
+      "accepted": false,
+      "error": "mobile layout measurements are missing"
+    },
+    {
+      "name": "validateStableArtifact",
+      "args": [
+        {
+          "root": ".",
+          "version": "0.1.0-alpha.21",
+          "fingerprint": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "runtimeSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "imageEditorRuntimeSha256": "db125a8d24c09fbf4565b31b37eefebd1fce969bf272ac789043e48095091307",
+          "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "test-results/parity/browser/evidence.json"
+      ],
+      "files": [
+        {
+          "path": "dist/js/image-editor.iife.js",
+          "base64": "aW1hZ2UgZWRpdG9yIHJ1bnRpbWU="
+        },
+        {
+          "path": "test-results/parity/browser/evidence.json",
+          "base64": "eyJzdGF0dXMiOiJwYXNzIiwicGx1Z2luVmVyc2lvbiI6IjAuMS4wLWFscGhhLjIxIiwic291cmNlQ29tbWl0IjoiY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjYyIsIm9ic2VydmVkQXQiOiIyMDI2LTA4LTMwVDAwOjAwOjAwWiIsInJ1bnRpbWVTaGEyNTYiOiJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiIiwiaW1hZ2VFZGl0b3JSdW50aW1lU2hhMjU2IjoiZGIxMjVhOGQyNGMwOWZiZjQ1NjViMzFiMzdlZWZlYmQxZmNlOTY5YmYyNzJhYzc4OTA0M2U0ODA5NTA5MTMwNyIsInJlc3BvbnNpdmUiOnsidmlld3BvcnQiOnsid2lkdGgiOjQxMiwiaGVpZ2h0Ijo4MDB9LCJ0aGVtZSI6ImRhcmsiLCJ0b29sYmFyQ2xpZW50V2lkdGgiOjM5MCwidG9vbGJhclNjcm9sbFdpZHRoIjozOTAsImJvZHlTY3JvbGxXaWR0aCI6NDEyfSwic2NyZWVuc2hvdHMiOlt7ImZpbGUiOiJ0ZXN0LXJlc3VsdHMvcGFyaXR5L2Jyb3dzZXIvbW9iaWxlLnBuZyIsInNoYTI1NiI6ImYxNmQwNWVjNmIyOTI0OGQyYzYxYWRiMWU5MjYzZjc4ZTRmN2JhY2UxYjk1NTAxNGEyZDE3ODcyY2ZlNDA2NGQifV19"
+        },
+        {
+          "path": "test-results/parity/browser/mobile.png",
+          "base64": "Zml4dHVyZQ=="
+        }
+      ],
+      "accepted": false,
+      "error": "Command failed: /Users/neojins/.codex/worktrees/jw-editor-local-validation/jwsoft-tiptap-editor/.venv/bin/python -m harness.jw_harness validate-execution --root /private/var/folders/xf/jdln7xp96rs_yyl5c03rl68c0000gn/T/jwsoft-stable-evidence-UgNJGE --artifact test-results/parity/browser/evidence.json --fingerprint ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\n[jwsoft] BLOCKED: [Errno 2] No such file or directory: '/private/var/folders/xf/jdln7xp96rs_yyl5c03rl68c0000gn/T/jwsoft-stable-evidence-UgNJGE/test-results/harness'\n"
+    },
+    {
+      "name": "validateStableArtifact",
+      "args": [
+        {
+          "root": ".",
+          "version": "0.1.0-alpha.21",
+          "fingerprint": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "runtimeSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "imageEditorRuntimeSha256": "db125a8d24c09fbf4565b31b37eefebd1fce969bf272ac789043e48095091307",
+          "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "test-results/parity/browser/evidence.json"
+      ],
+      "files": [
+        {
+          "path": "dist/js/image-editor.iife.js",
+          "base64": "aW1hZ2UgZWRpdG9yIHJ1bnRpbWU="
+        },
+        {
+          "path": "test-results/parity/browser/evidence.json",
+          "base64": "eyJzdGF0dXMiOiJwYXNzIiwicGx1Z2luVmVyc2lvbiI6IjAuMS4wLWFscGhhLjIxIiwic291cmNlQ29tbWl0IjoiY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjYyIsIm9ic2VydmVkQXQiOiIyMDI2LTA4LTMwVDAwOjAwOjAwWiIsInJ1bnRpbWVTaGEyNTYiOiJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiIiwiaW1hZ2VFZGl0b3JSdW50aW1lU2hhMjU2IjoiZGIxMjVhOGQyNGMwOWZiZjQ1NjViMzFiMzdlZWZlYmQxZmNlOTY5YmYyNzJhYzc4OTA0M2U0ODA5NTA5MTMwNyIsInJlc3BvbnNpdmUiOnsidmlld3BvcnQiOnsid2lkdGgiOjQxMiwiaGVpZ2h0Ijo4MDB9LCJ0aGVtZSI6ImRhcmsiLCJ0b29sYmFyQ2xpZW50V2lkdGgiOjM5MCwidG9vbGJhclNjcm9sbFdpZHRoIjo4MDAsImJvZHlTY3JvbGxXaWR0aCI6NDEyfSwic2NyZWVuc2hvdHMiOlt7ImZpbGUiOiJ0ZXN0LXJlc3VsdHMvcGFyaXR5L2Jyb3dzZXIvbW9iaWxlLnBuZyIsInNoYTI1NiI6ImYxNmQwNWVjNmIyOTI0OGQyYzYxYWRiMWU5MjYzZjc4ZTRmN2JhY2UxYjk1NTAxNGEyZDE3ODcyY2ZlNDA2NGQifV19"
+        },
+        {
+          "path": "test-results/parity/browser/mobile.png",
+          "base64": "Zml4dHVyZQ=="
+        }
+      ],
+      "accepted": false,
+      "error": "mobile toolbar must not overflow horizontally"
+    },
+    {
+      "name": "validateStableArtifact",
+      "args": [
+        {
+          "root": ".",
+          "version": "0.1.0-alpha.21",
+          "fingerprint": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "runtimeSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "imageEditorRuntimeSha256": "db125a8d24c09fbf4565b31b37eefebd1fce969bf272ac789043e48095091307",
+          "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "test-results/parity/integration.json"
+      ],
+      "files": [
+        {
+          "path": "dist/js/image-editor.iife.js",
+          "base64": "aW1hZ2UgZWRpdG9yIHJ1bnRpbWU="
+        },
+        {
+          "path": "test-results/parity/integration.json",
+          "base64": "eyJzdGF0dXMiOiJwYXNzIiwic291cmNlRmluZ2VycHJpbnQiOiJmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmIiwiY2hlY2tzIjpbeyJmaWxlIjoidGVzdHMvaW50ZWdyYXRpb24vZzdfbWlkZGxld2FyZV90ZXN0LnBocCIsInN0YXR1cyI6InBhc3MiLCJzaGEyNTYiOiIyM2M2ZGFiZjcxZjRlM2ViMTM0NTE2NzlkYmFhZGQ5NmQwZjFiNzA5MmQwNTlmYzg2ODk1NzQ3NTRiYjg3NDIzIn0seyJmaWxlIjoidGVzdHMvaW50ZWdyYXRpb24vZzdfc2V0dGluZ3NfdGVzdC5waHAiLCJzdGF0dXMiOiJwYXNzIiwic2hhMjU2IjoiOTJiMDAwNzk4YzI2YTRhMzAyNzg1M2Q0OTljYmY1MDdjOTliZmQ4M2Q3MzE1NDc5NjE4NDVhOTYyODFkZjM0NiJ9LHsiZmlsZSI6InRlc3RzL2ludGVncmF0aW9uL2c3X2FkbWluX3NlY3VyaXR5X3Rlc3QucGhwIiwic3RhdHVzIjoicGFzcyIsInNoYTI1NiI6ImNkNDA2ZmU5ZWI1NzVjMWI5ZWViMDNmZTg3NzkxZDhjZGIzY2JiZDdjM2Y0YjMxYThmNTkzYjk1MTgxY2Q0ZTcifSx7ImZpbGUiOiJ0ZXN0cy9pbnRlZ3JhdGlvbi9nN19pbWFnZV9zdWJzeXN0ZW1fdGVzdC5waHAiLCJzdGF0dXMiOiJwYXNzIiwic2hhMjU2IjoiZjBjODUzMTk3ZDZkYmVmMzE1ZDg0ZjA5NzM3ZWM3YjU0M2E5ZTY0YTdkZjM4NDUyMmIyYjc3OWMyMDdmODdmZSJ9LHsiZmlsZSI6InRlc3RzL2ludGVncmF0aW9uL2c3X21lZGlhX3N1YnN5c3RlbV90ZXN0LnBocCIsInN0YXR1cyI6InBhc3MiLCJzaGEyNTYiOiJjNTcyOWY4ODg2NjA4ODdiMjk0NDYwMzkzNDg1ZTczYTQ0ZjkxZmFjM2VlYzBjMTE3NTc3NWU1NjI5NmRkOGI0In0seyJmaWxlIjoidGVzdHMvaW50ZWdyYXRpb24vZzdfbGlua19wcmV2aWV3X3Rlc3QucGhwIiwic3RhdHVzIjoicGFzcyIsInNoYTI1NiI6ImIxMzc1MGNiYmQzYjk2MTBjZjQzZWFhNGMwOTNhODMzZTMwNzM3YTIyZjk4NTg0YjRiZDcyZTY0MDVhYjhkYmUifSx7ImZpbGUiOiJ0ZXN0cy9pbnRlZ3JhdGlvbi9nN19zdGF0ZV9zeW5jX3Rlc3QubWpzIiwic3RhdHVzIjoicGFzcyIsInNoYTI1NiI6IjQxM2M4YjNmZWU1NzY0NWM5NDRmOTZhNmM1YTA2YzA4Y2NhYzg5ZjJmYzAxNWRmZDhjYmRiYTQ5ZjMxZGZhOTAifV19"
+        },
+        {
+          "path": "tests/integration/g7_admin_security_test.php",
+          "base64": "dGVzdHMvaW50ZWdyYXRpb24vZzdfYWRtaW5fc2VjdXJpdHlfdGVzdC5waHA="
+        },
+        {
+          "path": "tests/integration/g7_image_subsystem_test.php",
+          "base64": "dGVzdHMvaW50ZWdyYXRpb24vZzdfaW1hZ2Vfc3Vic3lzdGVtX3Rlc3QucGhw"
+        },
+        {
+          "path": "tests/integration/g7_link_preview_test.php",
+          "base64": "dGVzdHMvaW50ZWdyYXRpb24vZzdfbGlua19wcmV2aWV3X3Rlc3QucGhw"
+        },
+        {
+          "path": "tests/integration/g7_media_subsystem_test.php",
+          "base64": "dGVzdHMvaW50ZWdyYXRpb24vZzdfbWVkaWFfc3Vic3lzdGVtX3Rlc3QucGhw"
+        },
+        {
+          "path": "tests/integration/g7_middleware_test.php",
+          "base64": "dGVzdHMvaW50ZWdyYXRpb24vZzdfbWlkZGxld2FyZV90ZXN0LnBocA=="
+        },
+        {
+          "path": "tests/integration/g7_settings_test.php",
+          "base64": "dGVzdHMvaW50ZWdyYXRpb24vZzdfc2V0dGluZ3NfdGVzdC5waHA="
+        },
+        {
+          "path": "tests/integration/g7_state_sync_test.mjs",
+          "base64": "dGVzdHMvaW50ZWdyYXRpb24vZzdfc3RhdGVfc3luY190ZXN0Lm1qcw=="
+        }
+      ],
+      "accepted": false,
+      "error": "Command failed: /Users/neojins/.codex/worktrees/jw-editor-local-validation/jwsoft-tiptap-editor/.venv/bin/python -m harness.jw_harness validate-execution --root /private/var/folders/xf/jdln7xp96rs_yyl5c03rl68c0000gn/T/jwsoft-stable-evidence-5TVkqk --artifact test-results/parity/integration.json --fingerprint ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\n[jwsoft] BLOCKED: A successful runner execution receipt is required\n"
+    },
+    {
+      "name": "validateStableArtifact",
+      "args": [
+        {
+          "root": ".",
+          "version": "0.1.0-alpha.21",
+          "fingerprint": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "runtimeSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "imageEditorRuntimeSha256": "db125a8d24c09fbf4565b31b37eefebd1fce969bf272ac789043e48095091307",
+          "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "test-results/parity/integration.json"
+      ],
+      "files": [
+        {
+          "path": "dist/js/image-editor.iife.js",
+          "base64": "aW1hZ2UgZWRpdG9yIHJ1bnRpbWU="
+        },
+        {
+          "path": "test-results/parity/integration.json",
+          "base64": "eyJzdGF0dXMiOiJwYXNzIiwic291cmNlRmluZ2VycHJpbnQiOiJmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmIiwiY2hlY2tzIjpbeyJmaWxlIjoidGVzdHMvaW50ZWdyYXRpb24vZzdfbWlkZGxld2FyZV90ZXN0LnBocCIsInN0YXR1cyI6InBhc3MiLCJzaGEyNTYiOiIyM2M2ZGFiZjcxZjRlM2ViMTM0NTE2NzlkYmFhZGQ5NmQwZjFiNzA5MmQwNTlmYzg2ODk1NzQ3NTRiYjg3NDIzIn0seyJmaWxlIjoidGVzdHMvaW50ZWdyYXRpb24vZzdfbWlkZGxld2FyZV90ZXN0LnBocCIsInN0YXR1cyI6InBhc3MiLCJzaGEyNTYiOiIyM2M2ZGFiZjcxZjRlM2ViMTM0NTE2NzlkYmFhZGQ5NmQwZjFiNzA5MmQwNTlmYzg2ODk1NzQ3NTRiYjg3NDIzIn0seyJmaWxlIjoidGVzdHMvaW50ZWdyYXRpb24vZzdfbWlkZGxld2FyZV90ZXN0LnBocCIsInN0YXR1cyI6InBhc3MiLCJzaGEyNTYiOiIyM2M2ZGFiZjcxZjRlM2ViMTM0NTE2NzlkYmFhZGQ5NmQwZjFiNzA5MmQwNTlmYzg2ODk1NzQ3NTRiYjg3NDIzIn0seyJmaWxlIjoidGVzdHMvaW50ZWdyYXRpb24vZzdfbWlkZGxld2FyZV90ZXN0LnBocCIsInN0YXR1cyI6InBhc3MiLCJzaGEyNTYiOiIyM2M2ZGFiZjcxZjRlM2ViMTM0NTE2NzlkYmFhZGQ5NmQwZjFiNzA5MmQwNTlmYzg2ODk1NzQ3NTRiYjg3NDIzIn0seyJmaWxlIjoidGVzdHMvaW50ZWdyYXRpb24vZzdfbWlkZGxld2FyZV90ZXN0LnBocCIsInN0YXR1cyI6InBhc3MiLCJzaGEyNTYiOiIyM2M2ZGFiZjcxZjRlM2ViMTM0NTE2NzlkYmFhZGQ5NmQwZjFiNzA5MmQwNTlmYzg2ODk1NzQ3NTRiYjg3NDIzIn0seyJmaWxlIjoidGVzdHMvaW50ZWdyYXRpb24vZzdfbWlkZGxld2FyZV90ZXN0LnBocCIsInN0YXR1cyI6InBhc3MiLCJzaGEyNTYiOiIyM2M2ZGFiZjcxZjRlM2ViMTM0NTE2NzlkYmFhZGQ5NmQwZjFiNzA5MmQwNTlmYzg2ODk1NzQ3NTRiYjg3NDIzIn1dfQ=="
+        },
+        {
+          "path": "tests/integration/g7_admin_security_test.php",
+          "base64": "dGVzdHMvaW50ZWdyYXRpb24vZzdfYWRtaW5fc2VjdXJpdHlfdGVzdC5waHA="
+        },
+        {
+          "path": "tests/integration/g7_image_subsystem_test.php",
+          "base64": "dGVzdHMvaW50ZWdyYXRpb24vZzdfaW1hZ2Vfc3Vic3lzdGVtX3Rlc3QucGhw"
+        },
+        {
+          "path": "tests/integration/g7_link_preview_test.php",
+          "base64": "dGVzdHMvaW50ZWdyYXRpb24vZzdfbGlua19wcmV2aWV3X3Rlc3QucGhw"
+        },
+        {
+          "path": "tests/integration/g7_media_subsystem_test.php",
+          "base64": "dGVzdHMvaW50ZWdyYXRpb24vZzdfbWVkaWFfc3Vic3lzdGVtX3Rlc3QucGhw"
+        },
+        {
+          "path": "tests/integration/g7_middleware_test.php",
+          "base64": "dGVzdHMvaW50ZWdyYXRpb24vZzdfbWlkZGxld2FyZV90ZXN0LnBocA=="
+        },
+        {
+          "path": "tests/integration/g7_settings_test.php",
+          "base64": "dGVzdHMvaW50ZWdyYXRpb24vZzdfc2V0dGluZ3NfdGVzdC5waHA="
+        },
+        {
+          "path": "tests/integration/g7_state_sync_test.mjs",
+          "base64": "dGVzdHMvaW50ZWdyYXRpb24vZzdfc3RhdGVfc3luY190ZXN0Lm1qcw=="
+        }
+      ],
+      "accepted": false,
+      "error": "integration coverage or test digest mismatch"
+    },
+    {
+      "name": "validateStableArtifact",
+      "args": [
+        {
+          "root": ".",
+          "version": "0.1.0-alpha.21",
+          "fingerprint": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "runtimeSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "imageEditorRuntimeSha256": "db125a8d24c09fbf4565b31b37eefebd1fce969bf272ac789043e48095091307",
+          "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "test-results/parity/integration.json"
+      ],
+      "files": [
+        {
+          "path": "dist/js/image-editor.iife.js",
+          "base64": "aW1hZ2UgZWRpdG9yIHJ1bnRpbWU="
+        },
+        {
+          "path": "test-results/parity/integration.json",
+          "base64": "eyJzdGF0dXMiOiJwYXNzIiwic291cmNlRmluZ2VycHJpbnQiOiJmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmIiwiY2hlY2tzIjpbeyJmaWxlIjoidGVzdHMvaW50ZWdyYXRpb24vZzdfbWlkZGxld2FyZV90ZXN0LnBocCIsInN0YXR1cyI6InBhc3MiLCJzaGEyNTYiOiIyM2M2ZGFiZjcxZjRlM2ViMTM0NTE2NzlkYmFhZGQ5NmQwZjFiNzA5MmQwNTlmYzg2ODk1NzQ3NTRiYjg3NDIzIn0seyJmaWxlIjoidGVzdHMvaW50ZWdyYXRpb24vZzdfc2V0dGluZ3NfdGVzdC5waHAiLCJzdGF0dXMiOiJwYXNzIiwic2hhMjU2IjoiOTJiMDAwNzk4YzI2YTRhMzAyNzg1M2Q0OTljYmY1MDdjOTliZmQ4M2Q3MzE1NDc5NjE4NDVhOTYyODFkZjM0NiJ9LHsiZmlsZSI6InRlc3RzL2ludGVncmF0aW9uL2c3X2FkbWluX3NlY3VyaXR5X3Rlc3QucGhwIiwic3RhdHVzIjoicGFzcyIsInNoYTI1NiI6ImNkNDA2ZmU5ZWI1NzVjMWI5ZWViMDNmZTg3NzkxZDhjZGIzY2JiZDdjM2Y0YjMxYThmNTkzYjk1MTgxY2Q0ZTcifSx7ImZpbGUiOiJ0ZXN0cy9pbnRlZ3JhdGlvbi9nN19pbWFnZV9zdWJzeXN0ZW1fdGVzdC5waHAiLCJzdGF0dXMiOiJwYXNzIiwic2hhMjU2IjoiZjBjODUzMTk3ZDZkYmVmMzE1ZDg0ZjA5NzM3ZWM3YjU0M2E5ZTY0YTdkZjM4NDUyMmIyYjc3OWMyMDdmODdmZSJ9LHsiZmlsZSI6InRlc3RzL2ludGVncmF0aW9uL2c3X21lZGlhX3N1YnN5c3RlbV90ZXN0LnBocCIsInN0YXR1cyI6InBhc3MiLCJzaGEyNTYiOiJjNTcyOWY4ODg2NjA4ODdiMjk0NDYwMzkzNDg1ZTczYTQ0ZjkxZmFjM2VlYzBjMTE3NTc3NWU1NjI5NmRkOGI0In0seyJmaWxlIjoidGVzdHMvaW50ZWdyYXRpb24vZzdfbGlua19wcmV2aWV3X3Rlc3QucGhwIiwic3RhdHVzIjoicGFzcyIsInNoYTI1NiI6ImIxMzc1MGNiYmQzYjk2MTBjZjQzZWFhNGMwOTNhODMzZTMwNzM3YTIyZjk4NTg0YjRiZDcyZTY0MDVhYjhkYmUifSx7ImZpbGUiOiJ0ZXN0cy9pbnRlZ3JhdGlvbi9nN19zdGF0ZV9zeW5jX3Rlc3QubWpzIiwic3RhdHVzIjoicGFzcyIsInNoYTI1NiI6IjQxM2M4YjNmZWU1NzY0NWM5NDRmOTZhNmM1YTA2YzA4Y2NhYzg5ZjJmYzAxNWRmZDhjYmRiYTQ5ZjMxZGZhOTAifV19"
+        },
+        {
+          "path": "tests/integration/g7_admin_security_test.php",
+          "base64": "dGVzdHMvaW50ZWdyYXRpb24vZzdfYWRtaW5fc2VjdXJpdHlfdGVzdC5waHA="
+        },
+        {
+          "path": "tests/integration/g7_image_subsystem_test.php",
+          "base64": "dGVzdHMvaW50ZWdyYXRpb24vZzdfaW1hZ2Vfc3Vic3lzdGVtX3Rlc3QucGhw"
+        },
+        {
+          "path": "tests/integration/g7_link_preview_test.php",
+          "base64": "dGVzdHMvaW50ZWdyYXRpb24vZzdfbGlua19wcmV2aWV3X3Rlc3QucGhw"
+        },
+        {
+          "path": "tests/integration/g7_media_subsystem_test.php",
+          "base64": "dGVzdHMvaW50ZWdyYXRpb24vZzdfbWVkaWFfc3Vic3lzdGVtX3Rlc3QucGhw"
+        },
+        {
+          "path": "tests/integration/g7_middleware_test.php",
+          "base64": "bW9kaWZpZWQgdGVzdA=="
+        },
+        {
+          "path": "tests/integration/g7_settings_test.php",
+          "base64": "dGVzdHMvaW50ZWdyYXRpb24vZzdfc2V0dGluZ3NfdGVzdC5waHA="
+        },
+        {
+          "path": "tests/integration/g7_state_sync_test.mjs",
+          "base64": "dGVzdHMvaW50ZWdyYXRpb24vZzdfc3RhdGVfc3luY190ZXN0Lm1qcw=="
+        }
+      ],
+      "accepted": false,
+      "error": "integration coverage or test digest mismatch"
+    },
+    {
+      "name": "validateStableArtifact",
+      "args": [
+        {
+          "root": ".",
+          "version": "0.1.0-alpha.21",
+          "fingerprint": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "runtimeSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "imageEditorRuntimeSha256": "db125a8d24c09fbf4565b31b37eefebd1fce969bf272ac789043e48095091307",
+          "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "test-results/parity/lifecycle/evidence.json"
+      ],
+      "files": [
+        {
+          "path": "dist/js/image-editor.iife.js",
+          "base64": "aW1hZ2UgZWRpdG9yIHJ1bnRpbWU="
+        },
+        {
+          "path": "test-results/parity/lifecycle/evidence.json",
+          "base64": "eyJzdGF0dXMiOiJwYXNzIiwidXBkYXRlIjp7InRvIjoiMC4xLjAtYWxwaGEuMjEiLCJhcnRpZmFjdFNoYTI1NiI6ImFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEifSwicmVzdG9yZWQiOnsidmVyc2lvbiI6IjAuMS4wLWFscGhhLjIxIn0sInJvbGxiYWNrIjp7ImNvbnRlbnRIYXNoZXNQcmVzZXJ2ZWQiOnRydWV9LCJjb25mbGljdEFjdGl2YXRpb25CbG9ja2VkIjp0cnVlfQ=="
+        }
+      ],
+      "accepted": false,
+      "error": "Command failed: /Users/neojins/.codex/worktrees/jw-editor-local-validation/jwsoft-tiptap-editor/.venv/bin/python -m harness.jw_harness validate-execution --root /private/var/folders/xf/jdln7xp96rs_yyl5c03rl68c0000gn/T/jwsoft-stable-evidence-dsWQ1M --artifact test-results/parity/lifecycle/evidence.json --fingerprint ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\n[jwsoft] BLOCKED: [Errno 2] No such file or directory: '/private/var/folders/xf/jdln7xp96rs_yyl5c03rl68c0000gn/T/jwsoft-stable-evidence-dsWQ1M/test-results/harness'\n"
+    },
+    {
+      "name": "validateStableArtifact",
+      "args": [
+        {
+          "root": ".",
+          "version": "0.1.0-alpha.21",
+          "fingerprint": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "runtimeSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "imageEditorRuntimeSha256": "db125a8d24c09fbf4565b31b37eefebd1fce969bf272ac789043e48095091307",
+          "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "test-results/parity/lifecycle/evidence.json"
+      ],
+      "files": [
+        {
+          "path": "dist/js/image-editor.iife.js",
+          "base64": "aW1hZ2UgZWRpdG9yIHJ1bnRpbWU="
+        },
+        {
+          "path": "test-results/parity/lifecycle/evidence.json",
+          "base64": "eyJzdGF0dXMiOiJwYXNzIiwidXBkYXRlIjp7InRvIjoiMC4xLjAtYWxwaGEuMjEiLCJhcnRpZmFjdFNoYTI1NiI6ImFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEifSwicmVzdG9yZWQiOnsidmVyc2lvbiI6IjAuMS4wLWFscGhhLjE4In0sInJvbGxiYWNrIjp7ImNvbnRlbnRIYXNoZXNQcmVzZXJ2ZWQiOnRydWV9LCJjb25mbGljdEFjdGl2YXRpb25CbG9ja2VkIjp0cnVlfQ=="
+        }
+      ],
+      "accepted": false,
+      "error": "lifecycle version is stale"
+    },
+    {
+      "name": "validateStableArtifact",
+      "args": [
+        {
+          "root": ".",
+          "version": "0.1.0-alpha.21",
+          "fingerprint": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "runtimeSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "imageEditorRuntimeSha256": "db125a8d24c09fbf4565b31b37eefebd1fce969bf272ac789043e48095091307",
+          "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "test-results/parity/lifecycle/evidence.json"
+      ],
+      "files": [
+        {
+          "path": "dist/js/image-editor.iife.js",
+          "base64": "aW1hZ2UgZWRpdG9yIHJ1bnRpbWU="
+        },
+        {
+          "path": "test-results/parity/lifecycle/evidence.json",
+          "base64": "eyJzdGF0dXMiOiJwYXNzIiwidXBkYXRlIjp7InRvIjoiMC4xLjAtYWxwaGEuMjEiLCJhcnRpZmFjdFNoYTI1NiI6ImRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQifSwicmVzdG9yZWQiOnsidmVyc2lvbiI6IjAuMS4wLWFscGhhLjIxIn0sInJvbGxiYWNrIjp7ImNvbnRlbnRIYXNoZXNQcmVzZXJ2ZWQiOnRydWV9LCJjb25mbGljdEFjdGl2YXRpb25CbG9ja2VkIjp0cnVlfQ=="
+        }
+      ],
+      "accepted": false,
+      "error": "evidence does not match a current reproducible package"
+    },
+    {
+      "name": "validateStableArtifact",
+      "args": [
+        {
+          "root": ".",
+          "version": "0.1.0-alpha.21",
+          "fingerprint": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "runtimeSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "imageEditorRuntimeSha256": "db125a8d24c09fbf4565b31b37eefebd1fce969bf272ac789043e48095091307",
+          "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "test-results/parity/lifecycle/evidence.json"
+      ],
+      "files": [
+        {
+          "path": "dist/js/image-editor.iife.js",
+          "base64": "aW1hZ2UgZWRpdG9yIHJ1bnRpbWU="
+        },
+        {
+          "path": "test-results/parity/lifecycle/evidence.json",
+          "base64": "eyJzdGF0dXMiOiJwYXNzIiwidXBkYXRlIjp7InRvIjoiMC4xLjAtYWxwaGEuMjEiLCJhcnRpZmFjdFNoYTI1NiI6ImFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEifSwicmVzdG9yZWQiOnsidmVyc2lvbiI6IjAuMS4wLWFscGhhLjIxIn0sInJvbGxiYWNrIjp7ImNvbnRlbnRIYXNoZXNQcmVzZXJ2ZWQiOnRydWV9LCJjb25mbGljdEFjdGl2YXRpb25CbG9ja2VkIjpmYWxzZX0="
+        }
+      ],
+      "accepted": false,
+      "error": "lifecycle rollback or conflict proof is missing"
+    },
+    {
+      "name": "currentPackage",
+      "args": [
+        {
+          "root": ".",
+          "version": "0.1.0-alpha.21",
+          "fingerprint": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "runtimeSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "imageEditorRuntimeSha256": "db125a8d24c09fbf4565b31b37eefebd1fce969bf272ac789043e48095091307",
+          "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "files": [
+        {
+          "path": ".build/test.zip",
+          "base64": "c3ludGhldGljIGFyY2hpdmU="
+        },
+        {
+          "path": "dist/js/image-editor.iife.js",
+          "base64": "aW1hZ2UgZWRpdG9yIHJ1bnRpbWU="
+        },
+        {
+          "path": "test-results/release/reproducibility.json",
+          "base64": "eyJzdGF0dXMiOiJwYXNzIiwidmVyc2lvbiI6IjAuMS4wLWFscGhhLjIxIiwic291cmNlRmluZ2VycHJpbnQiOiJmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmIiwicnVudGltZVNoYTI1NiI6ImJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmIiLCJpbWFnZUVkaXRvclJ1bnRpbWVTaGEyNTYiOiJkYjEyNWE4ZDI0YzA5ZmJmNDU2NWIzMWIzN2VlZmViZDFmY2U5NjliZjI3MmFjNzg5MDQzZTQ4MDk1MDkxMzA3IiwiYnVpbGRzIjoyLCJhcnRpZmFjdCI6Ii5idWlsZC90ZXN0LnppcCIsImFydGlmYWN0U2hhMjU2IjoiNzRhMDZlYTYxMTNiN2Y5OGQ3MGJhMjI4NmRkYWEyMWE5YTE3ZTI1ZWQyYmI4NzM2YTgyM2RiYzQ2MTc3ZWI0NCJ9"
+        }
+      ],
+      "accepted": true,
+      "result": "74a06ea6113b7f98d70ba2286ddaa21a9a17e25ed2bb8736a823dbc46177eb44"
+    },
+    {
+      "name": "currentPackage",
+      "args": [
+        {
+          "root": ".",
+          "version": "0.1.0-alpha.21",
+          "fingerprint": "different",
+          "runtimeSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "imageEditorRuntimeSha256": "db125a8d24c09fbf4565b31b37eefebd1fce969bf272ac789043e48095091307",
+          "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "files": [
+        {
+          "path": ".build/test.zip",
+          "base64": "c3ludGhldGljIGFyY2hpdmU="
+        },
+        {
+          "path": "dist/js/image-editor.iife.js",
+          "base64": "aW1hZ2UgZWRpdG9yIHJ1bnRpbWU="
+        },
+        {
+          "path": "test-results/release/reproducibility.json",
+          "base64": "eyJzdGF0dXMiOiJwYXNzIiwidmVyc2lvbiI6IjAuMS4wLWFscGhhLjIxIiwic291cmNlRmluZ2VycHJpbnQiOiJmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmIiwicnVudGltZVNoYTI1NiI6ImJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmIiLCJpbWFnZUVkaXRvclJ1bnRpbWVTaGEyNTYiOiJkYjEyNWE4ZDI0YzA5ZmJmNDU2NWIzMWIzN2VlZmViZDFmY2U5NjliZjI3MmFjNzg5MDQzZTQ4MDk1MDkxMzA3IiwiYnVpbGRzIjoyLCJhcnRpZmFjdCI6Ii5idWlsZC90ZXN0LnppcCIsImFydGlmYWN0U2hhMjU2IjoiNzRhMDZlYTYxMTNiN2Y5OGQ3MGJhMjI4NmRkYWEyMWE5YTE3ZTI1ZWQyYmI4NzM2YTgyM2RiYzQ2MTc3ZWI0NCJ9"
+        }
+      ],
+      "accepted": false,
+      "error": "reproducibility source/version is stale"
+    },
+    {
+      "name": "currentPackage",
+      "args": [
+        {
+          "root": ".",
+          "version": "0.1.0-alpha.21",
+          "fingerprint": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "runtimeSha256": "different",
+          "imageEditorRuntimeSha256": "db125a8d24c09fbf4565b31b37eefebd1fce969bf272ac789043e48095091307",
+          "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "files": [
+        {
+          "path": ".build/test.zip",
+          "base64": "c3ludGhldGljIGFyY2hpdmU="
+        },
+        {
+          "path": "dist/js/image-editor.iife.js",
+          "base64": "aW1hZ2UgZWRpdG9yIHJ1bnRpbWU="
+        },
+        {
+          "path": "test-results/release/reproducibility.json",
+          "base64": "eyJzdGF0dXMiOiJwYXNzIiwidmVyc2lvbiI6IjAuMS4wLWFscGhhLjIxIiwic291cmNlRmluZ2VycHJpbnQiOiJmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmIiwicnVudGltZVNoYTI1NiI6ImJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmIiLCJpbWFnZUVkaXRvclJ1bnRpbWVTaGEyNTYiOiJkYjEyNWE4ZDI0YzA5ZmJmNDU2NWIzMWIzN2VlZmViZDFmY2U5NjliZjI3MmFjNzg5MDQzZTQ4MDk1MDkxMzA3IiwiYnVpbGRzIjoyLCJhcnRpZmFjdCI6Ii5idWlsZC90ZXN0LnppcCIsImFydGlmYWN0U2hhMjU2IjoiNzRhMDZlYTYxMTNiN2Y5OGQ3MGJhMjI4NmRkYWEyMWE5YTE3ZTI1ZWQyYmI4NzM2YTgyM2RiYzQ2MTc3ZWI0NCJ9"
+        }
+      ],
+      "accepted": false,
+      "error": "reproducible runtime bundle is stale"
+    },
+    {
+      "name": "currentPackage",
+      "args": [
+        {
+          "root": ".",
+          "version": "0.1.0-alpha.21",
+          "fingerprint": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "runtimeSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "imageEditorRuntimeSha256": "db125a8d24c09fbf4565b31b37eefebd1fce969bf272ac789043e48095091307",
+          "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "files": [
+        {
+          "path": ".build/test.zip",
+          "base64": "Y2hhbmdlZCBhcmNoaXZl"
+        },
+        {
+          "path": "dist/js/image-editor.iife.js",
+          "base64": "aW1hZ2UgZWRpdG9yIHJ1bnRpbWU="
+        },
+        {
+          "path": "test-results/release/reproducibility.json",
+          "base64": "eyJzdGF0dXMiOiJwYXNzIiwidmVyc2lvbiI6IjAuMS4wLWFscGhhLjIxIiwic291cmNlRmluZ2VycHJpbnQiOiJmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmIiwicnVudGltZVNoYTI1NiI6ImJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmIiLCJpbWFnZUVkaXRvclJ1bnRpbWVTaGEyNTYiOiJkYjEyNWE4ZDI0YzA5ZmJmNDU2NWIzMWIzN2VlZmViZDFmY2U5NjliZjI3MmFjNzg5MDQzZTQ4MDk1MDkxMzA3IiwiYnVpbGRzIjoyLCJhcnRpZmFjdCI6Ii5idWlsZC90ZXN0LnppcCIsImFydGlmYWN0U2hhMjU2IjoiNzRhMDZlYTYxMTNiN2Y5OGQ3MGJhMjI4NmRkYWEyMWE5YTE3ZTI1ZWQyYmI4NzM2YTgyM2RiYzQ2MTc3ZWI0NCJ9"
+        }
+      ],
+      "accepted": false,
+      "error": "reproducible archive digest mismatch"
+    },
+    {
+      "name": "validateStableArtifact",
+      "args": [
+        {
+          "root": ".",
+          "version": "0.1.0-alpha.21",
+          "fingerprint": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "runtimeSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "imageEditorRuntimeSha256": "db125a8d24c09fbf4565b31b37eefebd1fce969bf272ac789043e48095091307",
+          "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "test-results/release/license.json"
+      ],
+      "files": [
+        {
+          "path": "dist/js/image-editor.iife.js",
+          "base64": "aW1hZ2UgZWRpdG9yIHJ1bnRpbWU="
+        },
+        {
+          "path": "test-results/release/license.json",
+          "base64": "eyJzdGF0dXMiOiJwYXNzIiwiYXJ0aWZhY3RDaGVja2VkIjp0cnVlLCJzb3VyY2VGaW5nZXJwcmludCI6ImZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmYiLCJhcnRpZmFjdFNoYTI1NiI6ImFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEifQ=="
+        }
+      ],
+      "accepted": true
+    },
+    {
+      "name": "validateStableArtifact",
+      "args": [
+        {
+          "root": ".",
+          "version": "0.1.0-alpha.21",
+          "fingerprint": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "runtimeSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "imageEditorRuntimeSha256": "db125a8d24c09fbf4565b31b37eefebd1fce969bf272ac789043e48095091307",
+          "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "test-results/release/license.json"
+      ],
+      "files": [
+        {
+          "path": "dist/js/image-editor.iife.js",
+          "base64": "aW1hZ2UgZWRpdG9yIHJ1bnRpbWU="
+        },
+        {
+          "path": "test-results/release/license.json",
+          "base64": "eyJzdGF0dXMiOiJwYXNzIiwiYXJ0aWZhY3RDaGVja2VkIjpmYWxzZSwic291cmNlRmluZ2VycHJpbnQiOiJmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmIiwiYXJ0aWZhY3RTaGEyNTYiOiJhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn0="
+        }
+      ],
+      "accepted": false,
+      "error": "artifact license check is missing or stale"
+    },
+    {
+      "name": "validateStableArtifact",
+      "args": [
+        {
+          "root": ".",
+          "version": "0.1.0-rc.1",
+          "fingerprint": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "runtimeSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "imageEditorRuntimeSha256": "db125a8d24c09fbf4565b31b37eefebd1fce969bf272ac789043e48095091307",
+          "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "test-results/deploy/production.json"
+      ],
+      "files": [
+        {
+          "path": "dist/js/image-editor.iife.js",
+          "base64": "aW1hZ2UgZWRpdG9yIHJ1bnRpbWU="
+        },
+        {
+          "path": "test-results/deploy/production.json",
+          "base64": "eyJzdGF0dXMiOiJwYXNzIiwiZW52aXJvbm1lbnQiOiJwcm9kdWN0aW9uIiwicGx1Z2luVmVyc2lvbiI6IjAuMS4wLXJjLjEiLCJhcnRpZmFjdCI6eyJzaGEyNTYiOiJhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn0sInNhbWVBc1N0YWdpbmciOnRydWUsInRhcmdldEZpbmdlcnByaW50IjoiZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZSIsImFwcGxpZWRBdCI6IjIwMjYtMDgtMzBUMDE6MDA6MDBaIiwic2FtZVRhcmdldEFzU3RhZ2luZyI6dHJ1ZSwic2FtZVRhcmdldFByb21vdGlvbkFwcHJvdmVkIjp0cnVlfQ=="
+        }
+      ],
+      "accepted": false,
+      "error": "missing or out-of-root evidence: test-results/deploy/staging.json"
+    },
+    {
+      "name": "validateStableArtifact",
+      "args": [
+        {
+          "root": ".",
+          "version": "0.1.0-rc.1",
+          "fingerprint": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "runtimeSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "imageEditorRuntimeSha256": "db125a8d24c09fbf4565b31b37eefebd1fce969bf272ac789043e48095091307",
+          "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "test-results/deploy/production.json"
+      ],
+      "files": [
+        {
+          "path": "dist/js/image-editor.iife.js",
+          "base64": "aW1hZ2UgZWRpdG9yIHJ1bnRpbWU="
+        },
+        {
+          "path": "test-results/deploy/production.json",
+          "base64": "eyJzdGF0dXMiOiJwYXNzIiwiZW52aXJvbm1lbnQiOiJwcm9kdWN0aW9uIiwicGx1Z2luVmVyc2lvbiI6IjAuMS4wLXJjLjEiLCJhcnRpZmFjdCI6eyJzaGEyNTYiOiJhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn0sInNhbWVBc1N0YWdpbmciOnRydWUsInRhcmdldEZpbmdlcnByaW50IjoiZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZSIsImFwcGxpZWRBdCI6IjIwMjYtMDgtMzBUMDE6MDA6MDBaIiwic2FtZVRhcmdldEFzU3RhZ2luZyI6dHJ1ZSwic2FtZVRhcmdldFByb21vdGlvbkFwcHJvdmVkIjp0cnVlLCJzdGFnaW5nRXZpZGVuY2VTaGEyNTYiOiI0N2I5MTBjZGJhZTEwYzgwYTgzZWM2NjdkZGU3ZDk5ZDI2ZjkzZDA1MGYxYzdiYmY4ZDZlNzcwYzE1MDFhZjk5In0="
+        },
+        {
+          "path": "test-results/deploy/staging.json",
+          "base64": "eyJzdGF0dXMiOiJwYXNzIiwiZW52aXJvbm1lbnQiOiJzdGFnaW5nIiwicGx1Z2luVmVyc2lvbiI6IjAuMS4wLXJjLjEiLCJhcnRpZmFjdCI6eyJzaGEyNTYiOiJhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn0sInNhbWVBc1N0YWdpbmciOnRydWUsInRhcmdldEZpbmdlcnByaW50IjoiZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZSIsImFwcGxpZWRBdCI6IjIwMjYtMDgtMzBUMDA6MDA6MDBaIiwic2FtZVRhcmdldEFzU3RhZ2luZyI6dHJ1ZSwic2FtZVRhcmdldFByb21vdGlvbkFwcHJvdmVkIjp0cnVlfQ=="
+        }
+      ],
+      "accepted": false,
+      "error": "Command failed: /Users/neojins/.codex/worktrees/jw-editor-local-validation/jwsoft-tiptap-editor/.venv/bin/python -m harness.jw_harness validate-execution --root /private/var/folders/xf/jdln7xp96rs_yyl5c03rl68c0000gn/T/jwsoft-stable-evidence-x5a1R2 --artifact test-results/deploy/production.json --fingerprint ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\n[jwsoft] BLOCKED: [Errno 2] No such file or directory: '/private/var/folders/xf/jdln7xp96rs_yyl5c03rl68c0000gn/T/jwsoft-stable-evidence-x5a1R2/test-results/harness'\n"
+    },
+    {
+      "name": "validateStableArtifact",
+      "args": [
+        {
+          "root": ".",
+          "version": "0.1.0-rc.1",
+          "fingerprint": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "runtimeSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "imageEditorRuntimeSha256": "db125a8d24c09fbf4565b31b37eefebd1fce969bf272ac789043e48095091307",
+          "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "test-results/deploy/production.json"
+      ],
+      "files": [
+        {
+          "path": "dist/js/image-editor.iife.js",
+          "base64": "aW1hZ2UgZWRpdG9yIHJ1bnRpbWU="
+        },
+        {
+          "path": "test-results/deploy/production.json",
+          "base64": "eyJzdGF0dXMiOiJwYXNzIiwiZW52aXJvbm1lbnQiOiJwcm9kdWN0aW9uIiwicGx1Z2luVmVyc2lvbiI6IjAuMS4wLXJjLjEiLCJhcnRpZmFjdCI6eyJzaGEyNTYiOiJhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn0sInNhbWVBc1N0YWdpbmciOnRydWUsInRhcmdldEZpbmdlcnByaW50IjoiZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZSIsImFwcGxpZWRBdCI6IjIwMjYtMDgtMzBUMDE6MDA6MDBaIiwic2FtZVRhcmdldEFzU3RhZ2luZyI6dHJ1ZSwic2FtZVRhcmdldFByb21vdGlvbkFwcHJvdmVkIjpmYWxzZSwic3RhZ2luZ0V2aWRlbmNlU2hhMjU2IjoiNDdiOTEwY2RiYWUxMGM4MGE4M2VjNjY3ZGRlN2Q5OWQyNmY5M2QwNTBmMWM3YmJmOGQ2ZTc3MGMxNTAxYWY5OSJ9"
+        },
+        {
+          "path": "test-results/deploy/staging.json",
+          "base64": "eyJzdGF0dXMiOiJwYXNzIiwiZW52aXJvbm1lbnQiOiJzdGFnaW5nIiwicGx1Z2luVmVyc2lvbiI6IjAuMS4wLXJjLjEiLCJhcnRpZmFjdCI6eyJzaGEyNTYiOiJhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn0sInNhbWVBc1N0YWdpbmciOnRydWUsInRhcmdldEZpbmdlcnByaW50IjoiZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZSIsImFwcGxpZWRBdCI6IjIwMjYtMDgtMzBUMDA6MDA6MDBaIiwic2FtZVRhcmdldEFzU3RhZ2luZyI6dHJ1ZSwic2FtZVRhcmdldFByb21vdGlvbkFwcHJvdmVkIjp0cnVlfQ=="
+        }
+      ],
+      "accepted": false,
+      "error": "production is not bound to the approved staging artifact"
+    },
+    {
+      "name": "validateStableArtifact",
+      "args": [
+        {
+          "root": ".",
+          "version": "0.1.0-rc.1",
+          "fingerprint": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "runtimeSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "imageEditorRuntimeSha256": "db125a8d24c09fbf4565b31b37eefebd1fce969bf272ac789043e48095091307",
+          "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "test-results/deploy/production.json"
+      ],
+      "files": [
+        {
+          "path": "dist/js/image-editor.iife.js",
+          "base64": "aW1hZ2UgZWRpdG9yIHJ1bnRpbWU="
+        },
+        {
+          "path": "test-results/deploy/production.json",
+          "base64": "eyJzdGF0dXMiOiJwYXNzIiwiZW52aXJvbm1lbnQiOiJwcm9kdWN0aW9uIiwicGx1Z2luVmVyc2lvbiI6IjAuMS4wLXJjLjEiLCJhcnRpZmFjdCI6eyJzaGEyNTYiOiJhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn0sInNhbWVBc1N0YWdpbmciOnRydWUsInRhcmdldEZpbmdlcnByaW50IjoiZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZSIsImFwcGxpZWRBdCI6IjIwMjYtMDgtMzBUMDA6MDA6MDBaIiwic2FtZVRhcmdldEFzU3RhZ2luZyI6dHJ1ZSwic2FtZVRhcmdldFByb21vdGlvbkFwcHJvdmVkIjp0cnVlLCJzdGFnaW5nRXZpZGVuY2VTaGEyNTYiOiI0N2I5MTBjZGJhZTEwYzgwYTgzZWM2NjdkZGU3ZDk5ZDI2ZjkzZDA1MGYxYzdiYmY4ZDZlNzcwYzE1MDFhZjk5In0="
+        },
+        {
+          "path": "test-results/deploy/staging.json",
+          "base64": "eyJzdGF0dXMiOiJwYXNzIiwiZW52aXJvbm1lbnQiOiJzdGFnaW5nIiwicGx1Z2luVmVyc2lvbiI6IjAuMS4wLXJjLjEiLCJhcnRpZmFjdCI6eyJzaGEyNTYiOiJhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn0sInNhbWVBc1N0YWdpbmciOnRydWUsInRhcmdldEZpbmdlcnByaW50IjoiZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZSIsImFwcGxpZWRBdCI6IjIwMjYtMDgtMzBUMDA6MDA6MDBaIiwic2FtZVRhcmdldEFzU3RhZ2luZyI6dHJ1ZSwic2FtZVRhcmdldFByb21vdGlvbkFwcHJvdmVkIjp0cnVlfQ=="
+        }
+      ],
+      "accepted": false,
+      "error": "production is not bound to the approved staging artifact"
+    },
+    {
+      "name": "validateStableArtifact",
+      "args": [
+        {
+          "root": ".",
+          "version": "0.1.0-rc.1",
+          "fingerprint": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "runtimeSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "imageEditorRuntimeSha256": "db125a8d24c09fbf4565b31b37eefebd1fce969bf272ac789043e48095091307",
+          "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "test-results/deploy/production.json"
+      ],
+      "files": [
+        {
+          "path": "dist/js/image-editor.iife.js",
+          "base64": "aW1hZ2UgZWRpdG9yIHJ1bnRpbWU="
+        },
+        {
+          "path": "test-results/deploy/production.json",
+          "base64": "eyJzdGF0dXMiOiJwYXNzIiwiZW52aXJvbm1lbnQiOiJwcm9kdWN0aW9uIiwicGx1Z2luVmVyc2lvbiI6IjAuMS4wLXJjLjEiLCJhcnRpZmFjdCI6eyJzaGEyNTYiOiJhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn0sInNhbWVBc1N0YWdpbmciOnRydWUsInRhcmdldEZpbmdlcnByaW50IjoiZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZSIsImFwcGxpZWRBdCI6IjIwMjYtMDgtMzBUMDE6MDA6MDBaIiwic2FtZVRhcmdldEFzU3RhZ2luZyI6dHJ1ZSwic2FtZVRhcmdldFByb21vdGlvbkFwcHJvdmVkIjp0cnVlLCJzdGFnaW5nRXZpZGVuY2VTaGEyNTYiOiJmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmIn0="
+        },
+        {
+          "path": "test-results/deploy/staging.json",
+          "base64": "eyJzdGF0dXMiOiJwYXNzIiwiZW52aXJvbm1lbnQiOiJzdGFnaW5nIiwicGx1Z2luVmVyc2lvbiI6IjAuMS4wLXJjLjEiLCJhcnRpZmFjdCI6eyJzaGEyNTYiOiJhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn0sInNhbWVBc1N0YWdpbmciOnRydWUsInRhcmdldEZpbmdlcnByaW50IjoiZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZSIsImFwcGxpZWRBdCI6IjIwMjYtMDgtMzBUMDA6MDA6MDBaIiwic2FtZVRhcmdldEFzU3RhZ2luZyI6dHJ1ZSwic2FtZVRhcmdldFByb21vdGlvbkFwcHJvdmVkIjp0cnVlfQ=="
+        }
+      ],
+      "accepted": false,
+      "error": "production is not bound to the approved staging artifact"
+    },
+    {
+      "name": "validateStableArtifact",
+      "args": [
+        {
+          "root": ".",
+          "version": "0.1.0-rc.1",
+          "fingerprint": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "runtimeSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "imageEditorRuntimeSha256": "db125a8d24c09fbf4565b31b37eefebd1fce969bf272ac789043e48095091307",
+          "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "test-results/deploy/production.json"
+      ],
+      "files": [
+        {
+          "path": "dist/js/image-editor.iife.js",
+          "base64": "aW1hZ2UgZWRpdG9yIHJ1bnRpbWU="
+        },
+        {
+          "path": "test-results/deploy/production.json",
+          "base64": "eyJzdGF0dXMiOiJwYXNzIiwiZW52aXJvbm1lbnQiOiJwcm9kdWN0aW9uIiwicGx1Z2luVmVyc2lvbiI6IjAuMS4wLXJjLjEiLCJhcnRpZmFjdCI6eyJzaGEyNTYiOiJhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn0sInNhbWVBc1N0YWdpbmciOnRydWUsInRhcmdldEZpbmdlcnByaW50IjoiZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZSIsImFwcGxpZWRBdCI6IjIwMjYtMDgtMzBUMDE6MDA6MDBaIiwic2FtZVRhcmdldEFzU3RhZ2luZyI6dHJ1ZSwic2FtZVRhcmdldFByb21vdGlvbkFwcHJvdmVkIjp0cnVlLCJzdGFnaW5nRXZpZGVuY2VTaGEyNTYiOiI0N2I5MTBjZGJhZTEwYzgwYTgzZWM2NjdkZGU3ZDk5ZDI2ZjkzZDA1MGYxYzdiYmY4ZDZlNzcwYzE1MDFhZjk5In0="
+        },
+        {
+          "path": "test-results/deploy/staging.json",
+          "base64": "eyJzdGF0dXMiOiJwYXNzIiwiZW52aXJvbm1lbnQiOiJzdGFnaW5nIiwicGx1Z2luVmVyc2lvbiI6IjAuMS4wLXJjLjEiLCJhcnRpZmFjdCI6eyJzaGEyNTYiOiJkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkIn0sInNhbWVBc1N0YWdpbmciOnRydWUsInRhcmdldEZpbmdlcnByaW50IjoiZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZSIsImFwcGxpZWRBdCI6IjIwMjYtMDgtMzBUMDE6MDA6MDBaIiwic2FtZVRhcmdldEFzU3RhZ2luZyI6dHJ1ZSwic2FtZVRhcmdldFByb21vdGlvbkFwcHJvdmVkIjp0cnVlLCJzdGFnaW5nRXZpZGVuY2VTaGEyNTYiOiI0N2I5MTBjZGJhZTEwYzgwYTgzZWM2NjdkZGU3ZDk5ZDI2ZjkzZDA1MGYxYzdiYmY4ZDZlNzcwYzE1MDFhZjk5In0="
+        }
+      ],
+      "accepted": false,
+      "error": "production is not bound to the approved staging artifact"
+    },
+    {
+      "name": "validateStableArtifact",
+      "args": [
+        {
+          "root": ".",
+          "version": "0.1.0-rc.1",
+          "fingerprint": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "runtimeSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "imageEditorRuntimeSha256": "db125a8d24c09fbf4565b31b37eefebd1fce969bf272ac789043e48095091307",
+          "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "test-results/deploy/production.json"
+      ],
+      "files": [
+        {
+          "path": "dist/js/image-editor.iife.js",
+          "base64": "aW1hZ2UgZWRpdG9yIHJ1bnRpbWU="
+        },
+        {
+          "path": "test-results/deploy/production.json",
+          "base64": "eyJzdGF0dXMiOiJwYXNzIiwiZW52aXJvbm1lbnQiOiJwcm9kdWN0aW9uIiwicGx1Z2luVmVyc2lvbiI6IjAuMS4wLXJjLjEiLCJhcnRpZmFjdCI6eyJzaGEyNTYiOiJhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn0sInNhbWVBc1N0YWdpbmciOnRydWUsInRhcmdldEZpbmdlcnByaW50IjoiZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZSIsImFwcGxpZWRBdCI6IjIwMjYtMDgtMzBUMDE6MDA6MDBaIiwic2FtZVRhcmdldEFzU3RhZ2luZyI6dHJ1ZSwic2FtZVRhcmdldFByb21vdGlvbkFwcHJvdmVkIjp0cnVlLCJzdGFnaW5nRXZpZGVuY2VTaGEyNTYiOiI0N2I5MTBjZGJhZTEwYzgwYTgzZWM2NjdkZGU3ZDk5ZDI2ZjkzZDA1MGYxYzdiYmY4ZDZlNzcwYzE1MDFhZjk5In0="
+        },
+        {
+          "path": "test-results/deploy/staging.json",
+          "base64": "eyJzdGF0dXMiOiJwYXNzIiwiZW52aXJvbm1lbnQiOiJwcm9kdWN0aW9uIiwicGx1Z2luVmVyc2lvbiI6IjAuMS4wLXJjLjEiLCJhcnRpZmFjdCI6eyJzaGEyNTYiOiJhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn0sInNhbWVBc1N0YWdpbmciOnRydWUsInRhcmdldEZpbmdlcnByaW50IjoiZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZSIsImFwcGxpZWRBdCI6IjIwMjYtMDgtMzBUMDE6MDA6MDBaIiwic2FtZVRhcmdldEFzU3RhZ2luZyI6dHJ1ZSwic2FtZVRhcmdldFByb21vdGlvbkFwcHJvdmVkIjp0cnVlLCJzdGFnaW5nRXZpZGVuY2VTaGEyNTYiOiI0N2I5MTBjZGJhZTEwYzgwYTgzZWM2NjdkZGU3ZDk5ZDI2ZjkzZDA1MGYxYzdiYmY4ZDZlNzcwYzE1MDFhZjk5In0="
+        }
+      ],
+      "accepted": false,
+      "error": "production is not bound to the approved staging artifact"
+    }
+  ]
+}

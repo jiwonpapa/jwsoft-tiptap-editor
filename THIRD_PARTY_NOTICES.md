@@ -14,12 +14,12 @@ DOMPurify declares `MPL-2.0 OR Apache-2.0`; this distribution uses the Apache-2.
 | `@babel/code-frame/node_modules/js-tokens@4.0.0`                      | `MIT`                     |
 | `@babel/compat-data@7.29.7`                                           | `MIT`                     |
 | `@babel/core@7.29.7`                                                  | `MIT`                     |
-| `@babel/core/node_modules/semver@6.3.1`                               | `ISC`                     |
+| `@babel/core/node_modules/semver@6.3.2`                               | `ISC`                     |
 | `@babel/generator@7.29.8`                                             | `MIT`                     |
 | `@babel/helper-annotate-as-pure@7.29.7`                               | `MIT`                     |
 | `@babel/helper-compilation-targets@7.29.7`                            | `MIT`                     |
 | `@babel/helper-compilation-targets/node_modules/lru-cache@5.1.1`      | `ISC`                     |
-| `@babel/helper-compilation-targets/node_modules/semver@6.3.1`         | `ISC`                     |
+| `@babel/helper-compilation-targets/node_modules/semver@6.3.2`         | `ISC`                     |
 | `@babel/helper-globals@7.29.7`                                        | `MIT`                     |
 | `@babel/helper-module-imports@7.29.7`                                 | `MIT`                     |
 | `@babel/helper-module-transforms@7.29.7`                              | `MIT`                     |
@@ -91,7 +91,7 @@ DOMPurify declares `MPL-2.0 OR Apache-2.0`; this distribution uses the Apache-2.
 | `css-to-react-native@3.2.0`                                           | `MIT`                     |
 | `csstype@3.2.3`                                                       | `MIT`                     |
 | `debug@4.4.3`                                                         | `MIT`                     |
-| `dompurify@3.4.14`                                                    | `(MPL-2.0 OR Apache-2.0)` |
+| `dompurify@3.5.2`                                                     | `(MPL-2.0 OR Apache-2.0)` |
 | `electron-to-chromium@1.5.423`                                        | `ISC`                     |
 | `escalade@3.2.0`                                                      | `MIT`                     |
 | `filerobot-image-editor@5.0.0`                                        | `MIT`                     |
@@ -154,13 +154,13 @@ DOMPurify declares `MPL-2.0 OR Apache-2.0`; this distribution uses the Apache-2.
 
 | Package                                | License |
 | -------------------------------------- | ------- |
-| `league/uri@7.8.1`                     | `MIT`   |
-| `league/uri-interfaces@7.8.1`          | `MIT`   |
-| `masterminds/html5@2.11.0`             | `MIT`   |
+| `league/uri@7.10.1`                    | `MIT`   |
+| `league/uri-interfaces@7.10.1`         | `MIT`   |
+| `masterminds/html5@2.13.0`             | `MIT`   |
 | `psr/http-factory@1.1.0`               | `MIT`   |
 | `psr/http-message@2.0`                 | `MIT`   |
-| `symfony/deprecation-contracts@v3.7.1` | `MIT`   |
-| `symfony/html-sanitizer@v7.4.14`       | `MIT`   |
+| `symfony/deprecation-contracts@v3.8.1` | `MIT`   |
+| `symfony/html-sanitizer@v7.4.27`       | `MIT`   |
 
 ## Principal attribution
 
