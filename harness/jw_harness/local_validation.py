@@ -9,6 +9,13 @@ from .process import run
 HOOK = "jw-editor-local-validation"
 COMMAND = "./scripts/local-verify.sh"
 EVENTS = ["pre-commit", "pre-push"]
+DISPATCH_INPUT = [
+    "    inputs:",
+    "      validation_run_id:",
+    "        description: Completed full validation run ID; leave empty to run validation",
+    "        required: false",
+    "        type: string",
+]
 
 
 def git(root: Path, *args: str) -> list[str]:
@@ -68,6 +75,32 @@ def validation_job(text: str) -> str:
     return match[0].rstrip()
 
 
+def reporting_boundary(text: str) -> None:
+    reporter = text.split("  report_validate:\n", 1)[1].split("\n  validate:\n", 1)[0]
+    permissions = (
+        "    permissions:\n      contents: read\n      actions: read\n      statuses: write\n"
+    )
+    if permissions not in reporter or text.count("statuses: write") != 1:
+        raise ValueError("Only the isolated reporter may write commit status")
+    required = (
+        "persist-credentials: false",
+        "ref: ${{ github.workflow_sha }}",
+        "sparse-checkout-cone-mode: false",
+        "python3 -I -c",
+        'runpy.run_module("harness.jw_harness.manual_status"',
+        "GITHUB_TOKEN: ${{ github.token }}",
+        "needs: report_validate",
+        "inputs.validation_run_id == ''",
+        "name: verification-evidence-${{ github.run_id }}-${{ github.run_attempt }}",
+    )
+    if any(item not in text for item in required):
+        raise ValueError("Manual status isolation or same-attempt evidence binding is missing")
+    if any(item in reporter for item in ("npm ", "composer ", "make ", "pull_request_target")):
+        raise ValueError("The write-enabled reporter must not execute product tests")
+    if "permissions:" in validation_job(text) or "GITHUB_TOKEN:" in validation_job(text):
+        raise ValueError("Validation execution must remain read-only")
+
+
 def workflows(root: Path) -> None:
     directory = root / ".github/workflows"
     if {p.name for p in directory.iterdir()} != {"ci.yml", "release.yml"}:
@@ -75,12 +108,16 @@ def workflows(root: Path) -> None:
     for name in ("ci.yml", "release.yml"):
         text = (directory / name).read_text()
         lines = text.splitlines()
-        if lines[2:5] != ["on:", "  workflow_dispatch:", ""]:
+        if lines[2:4] != ["on:", "  workflow_dispatch:"]:
             raise ValueError("Only canonical workflow_dispatch is allowed")
         event_end = next(
             (i for i in range(3, len(lines)) if lines[i] and not lines[i][0].isspace()), len(lines)
         )
-        if [line for line in lines[2:event_end] if line.strip()] != ["on:", "  workflow_dispatch:"]:
+        event_lines = [line for line in lines[2:event_end] if line.strip()]
+        if event_lines not in (
+            ["on:", "  workflow_dispatch:"],
+            ["on:", "  workflow_dispatch:", *DISPATCH_INPUT],
+        ):
             raise ValueError("Additional workflow event or dispatch configuration forbidden")
         for index, line in enumerate(lines):
             key = line.strip().split(":", 1)[0].strip("\"'")
@@ -97,6 +134,8 @@ def workflows(root: Path) -> None:
             }:
                 raise ValueError("Automatic or indirect workflow event forbidden")
         validation_job(text)
+        if "  report_validate:\n" in text:
+            reporting_boundary(text)
     if validation_job((directory / "ci.yml").read_text()) != validation_job(
         (directory / "release.yml").read_text()
     ):

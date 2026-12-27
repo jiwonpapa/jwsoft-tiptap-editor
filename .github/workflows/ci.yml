@@ -2,12 +2,45 @@ name: CI
 
 on:
   workflow_dispatch:
+    inputs:
+      validation_run_id:
+        description: Completed full validation run ID; leave empty to run validation
+        required: false
+        type: string
 
 permissions:
   contents: read
 
 jobs:
+  report_validate:
+    if: startsWith(github.ref, 'refs/heads/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      statuses: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.workflow_sha }}
+          path: .validation-reporter
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /harness/jw_harness/manual_http.py
+            /harness/jw_harness/manual_evidence.py
+            /harness/jw_harness/manual_runs.py
+            /harness/jw_harness/manual_status.py
+      - name: Report verified manual validation
+        working-directory: .validation-reporter
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          VALIDATION_RUN_ID: ${{ inputs.validation_run_id }}
+        run: python3 -I -c 'import runpy,sys;sys.path.insert(0,".");runpy.run_module("harness.jw_harness.manual_status",run_name="__main__")'
+
   validate:
+    needs: report_validate
+    if: always() && inputs.validation_run_id == '' && (needs.report_validate.result == 'success' || needs.report_validate.result == 'skipped')
     runs-on: ubuntu-latest
     env:
       # Keep the 100-mount leak test's 10s budget independent of other JSDOM suites.
@@ -44,7 +77,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: verification-evidence
+          name: verification-evidence-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             test-results/executions
             test-results/parity
