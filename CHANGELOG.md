@@ -5,7 +5,7 @@
 ### Security
 
 - DOMPurify 3.5.2 및 Symfony HtmlSanitizer 7.4.27과 호환되는 잠금 의존성으로 보안 공지를 해결하고 PHP 8.2 최소 환경을 유지
-- JSON Schema 검사는 Python 표준 라이브러리 패키지로 이전하며 외부 스키마 참조와 기존 실행 HTML·속성·인라인 미디어 금지 정책을 차단
+- JSON Schema 검사는 Python `jsonschema` 패키지로 이전하며 외부 스키마 참조와 기존 실행 HTML·속성·인라인 미디어 금지 정책을 차단
 
 ### Maintenance
 
